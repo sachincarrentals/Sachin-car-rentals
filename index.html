@@ -210,32 +210,35 @@
     .rev-tag { align-self: flex-start; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: #f3f4f6; padding: 3px 8px; border-radius: 999px; }
     .show-more-wrap { text-align: center; margin-top: 20px; }
 
-    /* Booking */
+    /* Booking (Compact) */
     .booking-box {
-      background: var(--dark); color: #fff; border-radius: 28px;
-      padding: 44px; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 44px; align-items: start;
+      background: var(--dark); color: #fff; border-radius: 24px;
+      padding: 32px; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 32px; align-items: center;
     }
     .booking-box .eyebrow { color: #aeb4bc; }
-    .booking-box h2 { font-size: clamp(30px, 3.8vw, 42px); line-height: 1.05; letter-spacing: -0.045em; margin: 10px 0 12px; }
-    .booking-box p { color: #b4bac1; font-size: 14px; margin: 0; }
-    .contact-mini { margin-top: 26px; display: grid; gap: 10px; font-size: 13px; color: #e4e6e8; }
+    .booking-box h2 { font-size: clamp(26px, 3.2vw, 34px); line-height: 1.06; letter-spacing: -0.04em; margin: 8px 0 8px; }
+    .booking-box p { color: #b4bac1; font-size: 13px; margin: 0; }
+    .contact-mini { margin-top: 18px; display: grid; gap: 7px; font-size: 12.5px; color: #e4e6e8; }
     .contact-mini span { color: #8f96a0; margin-right: 6px; }
     .contact-mini a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
     .contact-mini a:hover { color: #25D366; }
-    form {
-      background: #fff; color: var(--ink); padding: 24px; border-radius: 20px;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 13px;
+    .docs-inline {
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 11px; color: #cbd1d8; font-weight: 600;
     }
-    .field { display: grid; gap: 5px; }
+    form {
+      background: #fff; color: var(--ink); padding: 18px; border-radius: 18px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .field { display: grid; gap: 4px; }
     .field.full { grid-column: 1 / -1; }
-    label { font-size: 10px; font-weight: 800; color: var(--muted); letter-spacing: 0.06em; }
+    label { font-size: 9.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.06em; }
     input, select, textarea {
-      width: 100%; border: 1px solid #e2e4e8; border-radius: 10px;
-      padding: 11px 12px; outline: none; background: #fff; color: var(--ink); font-size: 13px;
+      width: 100%; border: 1px solid #e2e4e8; border-radius: 9px;
+      padding: 9px 10px; outline: none; background: #fff; color: var(--ink); font-size: 12.5px;
     }
     input:focus, select:focus, textarea:focus { border-color: #111315; }
-    textarea { min-height: 68px; resize: vertical; }
-    form .btn { grid-column: 1 / -1; width: 100%; padding: 13px; }
+    form .btn { grid-column: 1 / -1; width: 100%; padding: 11px; font-size: 13px; margin-top: 2px; }
     .form-note { grid-column: 1 / -1; margin: 0; text-align: center; font-size: 10px; color: var(--muted); }
 
     /* Compact FAQ */
@@ -330,8 +333,7 @@
       .hero { padding: 24px 0 28px; }
       .hero-card, .booking-box { padding: 22px; border-radius: 22px; }
       section { padding: 36px 0; }
-      form { grid-template-columns: 1fr; padding: 18px; }
-      .field.full, form .btn, .form-note { grid-column: 1; }
+      form { grid-template-columns: 1fr 1fr; padding: 15px; gap: 9px; }
       .gallery-strip { grid-template-columns: repeat(2, 1fr); gap: 8px; }
       .footer-row { flex-direction: column; align-items: flex-start; }
     }
@@ -486,32 +488,29 @@
       </div>
     </section>
 
-    <!-- Booking -->
+    <!-- Booking (Compact) -->
     <section id="contact">
       <div class="wrap">
-        <div class="docs-strip">
-          <div class="docs-title">Required for Pickup</div>
-          <div class="docs-items">
-            <span>🪪 Original Driving Licence</span>
-            <span>📄 Aadhaar / PAN Card</span>
-            <span>🔞 Min. Age 21+</span>
-            <span>₹ Refundable Deposit</span>
-          </div>
-        </div>
         <div class="booking-box">
           <div>
             <div class="eyebrow">Quick Enquiry</div>
             <h2>Have a trip in mind?</h2>
-            <p>Pick your car, dates, and times. Your enquiry opens directly in WhatsApp for instant confirmation.</p>
+            <p>Select your trip details to open directly in WhatsApp.</p>
             <div class="contact-mini">
               <div><span>WhatsApp</span><strong>+91 85915 72715</strong></div>
-              <div><span>Area</span><a href="https://maps.app.goo.gl/f6ZHrT7vgaEQxBbc8?g_st=iw" target="_blank" rel="noopener"><strong>Thane, Maharashtra — View on Google Maps ↗</strong></a></div>
+              <div><span>Location</span><a href="https://maps.app.goo.gl/f6ZHrT7vgaEQxBbc8?g_st=iw" target="_blank" rel="noopener"><strong>Thane — Google Maps ↗</strong></a></div>
               <div><span>Plans</span><strong>Hourly · Daily · Weekly · Monthly</strong></div>
+            </div>
+            <div class="docs-inline">
+              <span>🪪 Original DL</span>
+              <span>📄 Aadhaar/PAN</span>
+              <span>🔞 Age 21+</span>
+              <span>₹ Refundable Deposit</span>
             </div>
           </div>
           <form id="bookingForm">
             <div class="field">
-              <label for="car">SELECT CAR</label>
+              <label for="car">CAR</label>
               <select id="car" required>
                 <option value="">Choose a car</option>
                 <option>Maruti Suzuki XL6</option>
@@ -520,7 +519,7 @@
               </select>
             </div>
             <div class="field">
-              <label for="plan">BOOKING PLAN</label>
+              <label for="plan">PLAN</label>
               <select id="plan" required>
                 <option value="Daily">Daily</option>
                 <option value="Hourly">Hourly</option>
@@ -533,11 +532,11 @@
             <div class="field"><label for="dropoff">RETURN DATE</label><input id="dropoff" type="date" required></div>
             <div class="field"><label for="dropoffTime">DROP TIME</label><input id="dropoffTime" type="time" required></div>
             <div class="duration-badge" id="durationBadge"></div>
-            <div class="field"><label for="name">YOUR NAME</label><input id="name" type="text" placeholder="Enter your name" required></div>
-            <div class="field"><label for="phone">PHONE NUMBER</label><input id="phone" type="tel" placeholder="Enter mobile number" required></div>
-            <div class="field full"><label for="message">DETAILS (OPTIONAL)</label><textarea id="message" placeholder="Pickup location or destination"></textarea></div>
+            <div class="field"><label for="name">NAME</label><input id="name" type="text" placeholder="Your name" required></div>
+            <div class="field"><label for="phone">PHONE</label><input id="phone" type="tel" placeholder="Mobile number" required></div>
+            <div class="field full"><label for="message">LOCATION / NOTES (OPTIONAL)</label><input id="message" type="text" placeholder="Pickup area or destination"></div>
             <button class="btn" type="submit">Send enquiry on WhatsApp ↗</button>
-            <p class="form-note">Enquiry only — booking is confirmed once availability and terms are agreed.</p>
+            <p class="form-note">Enquiry only — confirmed on WhatsApp.</p>
           </form>
         </div>
       </div>
