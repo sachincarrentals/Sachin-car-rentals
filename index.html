@@ -183,6 +183,8 @@
     .booking-box p { color: #b4bac1; font-size: 14px; margin: 0; }
     .contact-mini { margin-top: 26px; display: grid; gap: 10px; font-size: 13px; color: #e4e6e8; }
     .contact-mini span { color: #8f96a0; margin-right: 6px; }
+    .contact-mini a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    .contact-mini a:hover { color: #25D366; }
     form {
       background: #fff; color: var(--ink); padding: 24px; border-radius: 20px;
       display: grid; grid-template-columns: 1fr 1fr; gap: 13px;
@@ -214,12 +216,13 @@
     /* Floating WhatsApp */
     .wa-float {
       position: fixed; right: 18px; bottom: 18px; z-index: 30;
-      width: 52px; height: 52px; border-radius: 50%;
-      background: var(--dark); color: #fff; border: 1px solid rgba(255,255,255,0.18);
-      display: grid; place-items: center; font-size: 20px;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.22); transition: 0.2s ease;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #25D366; color: #fff; border: 0;
+      display: grid; place-items: center;
+      box-shadow: 0 10px 26px rgba(37,211,102,0.38); transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .wa-float:hover { transform: translateY(-2px); }
+    .wa-float:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 14px 32px rgba(37,211,102,0.48); }
+    .wa-float svg { width: 30px; height: 30px; display: block; fill: currentColor; }
 
     /* Lightbox */
     .lightbox {
@@ -421,7 +424,7 @@
             <p>Pick your car, dates, and times. Your enquiry opens directly in WhatsApp for instant confirmation.</p>
             <div class="contact-mini">
               <div><span>WhatsApp</span><strong>+91 85915 72715</strong></div>
-              <div><span>Area</span><strong>Thane, Maharashtra</strong></div>
+              <div><span>Area</span><a href="https://maps.app.goo.gl/f6ZHrT7vgaEQxBbc8?g_st=iw" target="_blank" rel="noopener"><strong>Thane, Maharashtra — View on Google Maps ↗</strong></a></div>
               <div><span>Plans</span><strong>Hourly · Weekly · Monthly</strong></div>
             </div>
           </div>
@@ -470,12 +473,16 @@
 
   <footer>
     <div class="wrap footer-row">
-      <div><div class="footer-brand">SACHIN CAR RENTALS</div><div>Self-drive car rentals · Thane, Maharashtra</div></div>
+      <div><div class="footer-brand">SACHIN CAR RENTALS</div><div>Self-drive car rentals · <a href="https://maps.app.goo.gl/f6ZHrT7vgaEQxBbc8?g_st=iw" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 3px;">Thane, Maharashtra (Google Maps ↗)</a></div></div>
       <div>© <span id="year"></span> Sachin Car Rentals</div>
     </div>
   </footer>
 
-  <a class="wa-float" href="https://wa.me/918591572715?text=Hi%20Sachin%20Car%20Rentals%2C%20I%27d%20like%20to%20enquire%20about%20a%20self-drive%20car." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
+  <a class="wa-float" href="https://wa.me/918591572715?text=Hi%20Sachin%20Car%20Rentals%2C%20I%27d%20like%20to%20enquire%20about%20a%20self-drive%20car." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16.002 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.256.588 4.458 1.706 6.398L3.1 28.8l6.584-1.727a12.74 12.74 0 0 0 6.318 1.662h.005c7.068 0 12.798-5.73 12.798-12.8 0-3.42-1.332-6.636-3.751-9.054A12.72 12.72 0 0 0 16.002 3.2zm0 23.35h-.004a10.58 10.58 0 0 1-5.397-1.477l-.387-.23-3.908 1.025 1.043-3.81-.252-.4a10.58 10.58 0 0 1-1.622-5.658c0-5.847 4.756-10.602 10.606-10.602 2.832 0 5.494 1.104 7.496 3.108a10.53 10.53 0 0 1 3.102 7.5c0 5.847-4.756 10.602-10.677 10.602zm5.816-7.94c-.318-.16-1.883-.93-2.175-1.035-.292-.106-.504-.16-.716.16-.212.318-.822 1.035-1.008 1.247-.186.212-.372.24-.69.08-.318-.16-1.344-.495-2.56-1.58-.946-.844-1.585-1.886-1.77-2.204-.186-.318-.02-.49.14-.65.143-.142.318-.372.478-.558.16-.186.212-.318.318-.53.106-.212.053-.398-.027-.558-.08-.16-.716-1.725-.98-2.362-.26-.62-.522-.536-.717-.546-.186-.01-.398-.012-.61-.012s-.558.08-.85.398c-.292.318-1.114 1.088-1.114 2.654 0 1.566 1.14 3.079 1.3 3.291.16.212 2.244 3.427 5.436 4.805.76.328 1.352.524 1.814.67.762.242 1.456.208 2.005.126.612-.091 1.883-.77 2.148-1.513.265-.743.265-1.38.186-1.513-.08-.133-.292-.212-.61-.372z"/>
+    </svg>
+  </a>
 
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
