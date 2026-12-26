@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Book a self-drive car in Thane with Sachin Car Rentals. Maruti Suzuki XL6 & Mahindra Thar ROXX — clean, private-plate cars with minimal deposit.">
   <meta name="theme-color" content="#111315">
+  <!-- WhatsApp / Social Link Preview (Open Graph) -->
+  <meta property="og:title" content="Sachin Car Rentals | Self-Drive Cars in Thane">
+  <meta property="og:description" content="Book clean, private-plate Maruti Suzuki XL6 & Mahindra Thar ROXX in Thane. Hourly, daily, weekly & monthly plans with minimal refundable deposit.">
+  <meta property="og:image" content="https://sachincarrentals.github.io/Sachin-car-rentals/thar-roxx-rain.png">
+  <meta property="og:url" content="https://sachincarrentals.github.io/Sachin-car-rentals/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Sachin Car Rentals | Self-Drive Cars in Thane</title>
   <style>
     :root {
@@ -213,7 +220,26 @@
     .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--line); padding-top: 22px; }
     .footer-brand { color: var(--ink); font-weight: 800; font-size: 14px; }
 
-    /* Floating WhatsApp */
+    /* Documents Checklist Strip */
+    .docs-strip {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 18px; padding: 16px 20px; margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .docs-title { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .docs-items { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 12.5px; font-weight: 650; color: var(--ink); }
+    .docs-items span { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Live Trip Duration Indicator */
+    .duration-badge {
+      grid-column: 1 / -1; background: #f3f5f7; border: 1px solid var(--line);
+      color: var(--ink); border-radius: 10px; padding: 9px 12px;
+      font-size: 12px; font-weight: 700; display: none; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .duration-badge.show { display: flex; }
+    .duration-badge.error { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+
+    /* Floating Action Buttons (Call + WhatsApp) */
     .wa-float {
       position: fixed; right: 18px; bottom: 18px; z-index: 30;
       width: 56px; height: 56px; border-radius: 50%;
@@ -223,6 +249,15 @@
     }
     .wa-float:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 14px 32px rgba(37,211,102,0.48); }
     .wa-float svg { width: 30px; height: 30px; display: block; fill: currentColor; }
+    .call-float {
+      position: fixed; right: 18px; bottom: 84px; z-index: 30;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--dark); color: #fff; border: 1px solid rgba(255,255,255,0.18);
+      display: grid; place-items: center;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.22); transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .call-float:hover { transform: translateY(-2px) scale(1.04); }
+    .call-float svg { width: 24px; height: 24px; display: block; fill: currentColor; }
 
     /* Lightbox */
     .lightbox {
@@ -417,6 +452,15 @@
     <!-- Booking -->
     <section id="contact">
       <div class="wrap">
+        <div class="docs-strip">
+          <div class="docs-title">Required for Pickup</div>
+          <div class="docs-items">
+            <span>🪪 Original Driving Licence</span>
+            <span>📄 Aadhaar / PAN Card</span>
+            <span>🔞 Min. Age 21+</span>
+            <span>₹ Refundable Deposit</span>
+          </div>
+        </div>
         <div class="booking-box">
           <div>
             <div class="eyebrow">Quick Enquiry</div>
@@ -451,6 +495,7 @@
             <div class="field"><label for="pickupTime">PICK-UP TIME</label><input id="pickupTime" type="time" required></div>
             <div class="field"><label for="dropoff">RETURN DATE</label><input id="dropoff" type="date" required></div>
             <div class="field"><label for="dropoffTime">DROP TIME</label><input id="dropoffTime" type="time" required></div>
+            <div class="duration-badge" id="durationBadge"></div>
             <div class="field"><label for="name">YOUR NAME</label><input id="name" type="text" placeholder="Enter your name" required></div>
             <div class="field"><label for="phone">PHONE NUMBER</label><input id="phone" type="tel" placeholder="Enter mobile number" required></div>
             <div class="field full"><label for="message">DETAILS (OPTIONAL)</label><textarea id="message" placeholder="Pickup location or destination"></textarea></div>
@@ -486,6 +531,12 @@
       <div>© <span id="year"></span> Sachin Car Rentals</div>
     </div>
   </footer>
+
+  <a class="call-float" href="tel:+918591572715" aria-label="Call Sachin Car Rentals">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.07 21 3 13.93 3 5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>
+    </svg>
+  </a>
 
   <a class="wa-float" href="https://wa.me/918591572715?text=Hi%20Sachin%20Car%20Rentals%2C%20I%27d%20like%20to%20enquire%20about%20a%20self-drive%20car." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
     <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -639,12 +690,54 @@
     const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split("T")[0];
     document.getElementById("pickup").min = localToday;
     document.getElementById("dropoff").min = localToday;
-    document.getElementById("pickup").addEventListener("change", e => {
-      document.getElementById("dropoff").min = e.target.value || localToday;
-      if (document.getElementById("dropoff").value && document.getElementById("dropoff").value < e.target.value) {
-        document.getElementById("dropoff").value = "";
+    const pickupEl = document.getElementById("pickup");
+    const pickupTimeEl = document.getElementById("pickupTime");
+    const dropoffEl = document.getElementById("dropoff");
+    const dropoffTimeEl = document.getElementById("dropoffTime");
+    const durationBadge = document.getElementById("durationBadge");
+
+    function getTripDurationText() {
+      const pDate = pickupEl.value;
+      const pTime = pickupTimeEl.value;
+      const dDate = dropoffEl.value;
+      const dTime = dropoffTimeEl.value;
+      if (!pDate || !dDate || !pTime || !dTime) {
+        durationBadge.classList.remove("show", "error");
+        return "";
       }
+      const start = new Date(`${pDate}T${pTime}`);
+      const end = new Date(`${dDate}T${dTime}`);
+      const diffMs = end - start;
+      if (diffMs <= 0) {
+        durationBadge.textContent = "Drop date & time must be after pick-up.";
+        durationBadge.classList.add("show", "error");
+        return "";
+      }
+      const totalMins = Math.round(diffMs / 60000);
+      const totalHours = Math.floor(totalMins / 60);
+      const days = Math.floor(totalHours / 24);
+      const hours = totalHours % 24;
+      const parts = [];
+      if (days > 0) parts.push(`${days} day${days > 1 ? "s" : ""}`);
+      if (hours > 0) parts.push(`${hours} hour${hours > 1 ? "s" : ""}`);
+      if (parts.length === 0) parts.push(`${totalMins} mins`);
+      const label = parts.join(", ");
+      durationBadge.innerHTML = `<span>Estimated trip duration</span><strong>${label}</strong>`;
+      durationBadge.classList.remove("error");
+      durationBadge.classList.add("show");
+      return label;
+    }
+
+    pickupEl.addEventListener("change", e => {
+      dropoffEl.min = e.target.value || localToday;
+      if (dropoffEl.value && dropoffEl.value < e.target.value) {
+        dropoffEl.value = "";
+      }
+      getTripDurationText();
     });
+    pickupTimeEl.addEventListener("input", getTripDurationText);
+    dropoffEl.addEventListener("change", getTripDurationText);
+    dropoffTimeEl.addEventListener("input", getTripDurationText);
 
     document.getElementById("bookingForm").addEventListener("submit", event => {
       event.preventDefault();
@@ -672,6 +765,7 @@
         "Plan: " + plan,
         "Pick-up: " + pickup + " at " + pickupTime,
         "Drop / Return: " + dropoff + " at " + dropoffTime,
+        getTripDurationText() ? "Duration: " + getTripDurationText() : "",
         "Name: " + name,
         "Phone: " + phone,
         message ? "Additional details: " + message : "",
