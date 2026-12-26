@@ -179,40 +179,49 @@
     }
     .car-card.matched .match-badge { display: inline-flex; align-items: center; gap: 5px; }
 
-    /* Fleet Cards */
-    .fleet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    /* Fleet Cards (Clean & Subtle Editorial Aesthetic) */
+    .fleet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .car-card {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: var(--radius); overflow: hidden; transition: 0.2s ease;
+      background: var(--surface); border: 1px solid rgba(17, 19, 21, 0.07);
+      border-radius: 22px; overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-    .car-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(0,0,0,0.06); }
-    .car-img { aspect-ratio: 16/10; position: relative; overflow: hidden; background: #eef0f2; cursor: pointer; }
-    .car-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
-    .car-card:hover .car-img img { transform: scale(1.03); }
+    .car-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(17, 19, 21, 0.14);
+      box-shadow: 0 20px 44px rgba(17, 19, 21, 0.06);
+    }
+    .car-img { aspect-ratio: 16/10; position: relative; overflow: hidden; background: #f1f2f4; cursor: pointer; }
+    .car-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .car-card:hover .car-img img { transform: scale(1.035); }
     .badge {
       position: absolute; top: 14px; left: 14px;
-      background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
-      padding: 6px 11px; border-radius: 999px; font-size: 10px; font-weight: 800;
-      letter-spacing: 0.08em; text-transform: uppercase; z-index: 2;
+      background: rgba(255,255,255,0.88); backdrop-filter: blur(10px);
+      color: var(--ink); padding: 5px 11px; border-radius: 999px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      z-index: 2; border: 1px solid rgba(255,255,255,0.6);
     }
     .photo-count {
       position: absolute; bottom: 12px; right: 12px;
-      background: rgba(17,19,21,0.78); backdrop-filter: blur(8px); color: #fff;
-      padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: rgba(17,19,21,0.68); backdrop-filter: blur(10px); color: #fff;
+      padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 600;
       display: inline-flex; align-items: center; gap: 5px; z-index: 2;
+      transition: background 0.2s ease;
     }
-    .car-body { padding: 20px; }
-    .car-title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-    .car-body h3 { margin: 0; font-size: 21px; letter-spacing: -0.03em; }
-    .rating-chip { font-size: 12px; font-weight: 700; white-space: nowrap; }
-    .rating-chip span { color: var(--gold); }
-    .car-body p { margin: 6px 0 12px; color: var(--muted); font-size: 13px; }
-    .spec-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
-    .spec-tag {
-      background: #f3f4f6; border: 1px solid #e6e8ec;
-      color: #2f343a; font-size: 11px; font-weight: 650;
-      padding: 4px 9px; border-radius: 999px;
+    .car-img:hover .photo-count { background: rgba(17,19,21,0.88); }
+    .car-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+    .car-title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .car-body h3 { margin: 0; font-size: 20px; font-weight: 750; letter-spacing: -0.03em; color: var(--ink); }
+    .rating-chip { font-size: 12px; font-weight: 650; color: var(--muted); white-space: nowrap; }
+    .rating-chip span { color: var(--gold); margin-right: 2px; }
+    .car-body p { margin: 5px 0 14px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .spec-meta {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+      font-size: 12px; color: #4b5158; font-weight: 500;
+      padding: 12px 0; border-top: 1px solid #f0f1f3; border-bottom: 1px solid #f0f1f3;
+      margin: 0 0 18px;
     }
+    .spec-meta span.sep { color: #c7cbd1; font-size: 10px; }
     .share-btn {
       display: inline-flex; align-items: center; gap: 6px;
       background: var(--surface); color: var(--ink); border: 1px solid var(--line);
@@ -220,9 +229,17 @@
       cursor: pointer; transition: 0.18s ease;
     }
     .share-btn:hover { background: #f2f3f5; }
-    .car-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--line); gap: 10px; }
-    .car-foot .small-link { font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; background: none; border: 0; padding: 0; }
-    .car-foot .small-link:hover { color: var(--ink); }
+    .car-foot {
+      margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center;
+    }
+    .car-foot .avail-btn, .car-foot .btn {
+      width: 100%; justify-content: center; padding: 10px 14px; font-size: 12.5px; font-weight: 650;
+      border-radius: 999px;
+    }
+    .car-foot .avail-btn {
+      background: transparent; color: var(--ink); border: 1px solid #e2e4e8;
+    }
+    .car-foot .avail-btn:hover { background: #f4f5f6; border-color: #d2d6dc; }
 
     /* Interactive Gallery */
     .gallery-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -627,63 +644,56 @@
         <div class="fleet-grid">
           <article class="car-card" id="card-xl6">
             <div class="car-img" onclick="openCarGallery('xl6', 0)">
-              <span class="badge">Comfort & Space</span>
+              <span class="badge">Comfort · 6-Seater</span>
               <span class="match-badge">★ Best match</span>
               <img src="xl6-front-angle.png" alt="Maruti Suzuki XL6">
-              <span class="photo-count">1 / 6 photos</span>
+              <span class="photo-count">View 6 photos ↗</span>
             </div>
             <div class="car-body">
               <div class="car-title-row">
                 <h3>Maruti Suzuki XL6</h3>
                 <div class="rating-chip"><span>★</span> 4.95 (21)</div>
               </div>
-              <p>Spacious 6-seater built for family trips and smooth highway cruising.</p>
-              <div class="spec-list">
-                <span class="spec-tag">Manual</span>
-                <span class="spec-tag">Petrol</span>
-                <span class="spec-tag">6 Seats</span>
-                <span class="spec-tag">Captain Seats</span>
-                <span class="spec-tag">Front &amp; Rear Dashcams</span>
-                <span class="spec-tag">Fog Lights</span>
-                <span class="spec-tag">Tools &amp; Kit</span>
+              <p>Spacious family cruiser with captain seats and highway comfort.</p>
+              <div class="spec-meta">
+                <span>Manual</span><span class="sep">•</span>
+                <span>Petrol</span><span class="sep">•</span>
+                <span>6 Captain Seats</span><span class="sep">•</span>
+                <span>Front &amp; Rear Dashcams</span><span class="sep">•</span>
+                <span>Fog Lights</span><span class="sep">•</span>
+                <span>Tools &amp; Kit</span>
               </div>
               <div class="car-foot">
-                <button class="small-link" type="button" onclick="openCarGallery('xl6', 0)">View 6 photos →</button>
-                <div class="car-foot-actions">
-                  <button class="avail-btn" type="button" onclick="openAvailabilityModal('xl6')">📅 Availability</button>
-                  <a class="btn" href="#contact" data-car="Maruti Suzuki XL6">Enquire ↗</a>
-                </div>
+                <button class="avail-btn" type="button" onclick="openAvailabilityModal('xl6')">Availability</button>
+                <a class="btn" href="#contact" data-car="Maruti Suzuki XL6">Enquire ↗</a>
               </div>
             </div>
           </article>
 
           <article class="car-card" id="card-thar">
             <div class="car-img" onclick="openCarGallery('thar', 0)">
-              <span class="badge">Bold & Adventurous</span>
+              <span class="badge">SUV · Automatic</span>
               <span class="match-badge">★ Best match</span>
               <img src="thar-roxx-rain.png" alt="Mahindra Thar ROXX">
-              <span class="photo-count">1 / 4 photos</span>
+              <span class="photo-count">View 4 photos ↗</span>
             </div>
             <div class="car-body">
               <div class="car-title-row">
                 <h3>Mahindra Thar ROXX</h3>
                 <div class="rating-chip"><span>★</span> 4.9 (16)</div>
               </div>
-              <p>Head-turning SUV for weekend getaways, road trips, and city drives.</p>
-              <div class="spec-list">
-                <span class="spec-tag">Automatic</span>
-                <span class="spec-tag">Diesel</span>
-                <span class="spec-tag">5 Seats</span>
-                <span class="spec-tag">Ventilated Seats</span>
-                <span class="spec-tag">Fog Lights</span>
-                <span class="spec-tag">Tools &amp; Kit</span>
+              <p>Bold SUV built for weekend escapes and relaxed city driving.</p>
+              <div class="spec-meta">
+                <span>Automatic</span><span class="sep">•</span>
+                <span>Diesel</span><span class="sep">•</span>
+                <span>5 Seats</span><span class="sep">•</span>
+                <span>Ventilated Seats</span><span class="sep">•</span>
+                <span>Fog Lights</span><span class="sep">•</span>
+                <span>Tools &amp; Kit</span>
               </div>
               <div class="car-foot">
-                <button class="small-link" type="button" onclick="openCarGallery('thar', 0)">View 4 photos →</button>
-                <div class="car-foot-actions">
-                  <button class="avail-btn" type="button" onclick="openAvailabilityModal('thar')">📅 Availability</button>
-                  <a class="btn" href="#contact" data-car="Mahindra Thar ROXX">Enquire ↗</a>
-                </div>
+                <button class="avail-btn" type="button" onclick="openAvailabilityModal('thar')">Availability</button>
+                <a class="btn" href="#contact" data-car="Mahindra Thar ROXX">Enquire ↗</a>
               </div>
             </div>
           </article>
