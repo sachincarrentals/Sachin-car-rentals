@@ -70,8 +70,8 @@
     .price small { display:block; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.1em; }
     .price strong { font-size:15px; }
     .text-link { font-size:12px; font-weight:800; border-bottom:1px solid #9da2a8; padding-bottom:3px; }
-    .gallery-subhead { margin: 36px 0 16px; font-size: 18px; letter-spacing: -.03em; }
-    .gallery-subhead:first-of-type { margin-top: 0; }
+    .gallery-subhead, .reviews-subhead { margin: 36px 0 16px; font-size: 18px; letter-spacing: -.03em; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .gallery-subhead:first-of-type, .reviews-subhead:first-of-type { margin-top: 0; }
     .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
     .gallery-grid-2 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
     .gallery-item { position:relative; aspect-ratio:4/3; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:var(--soft); cursor:pointer; }
@@ -90,7 +90,7 @@
     .review-meta { color:var(--muted); font-size:11px; margin-top:2px; }
     .review-stars { color:#d49b17; font-size:13px; letter-spacing:1px; white-space:nowrap; }
     .review-text { margin:0; color:#4b5158; font-size:13px; line-height:1.5; }
-    .review-summary { display:inline-flex; align-items:center; gap:8px; background:var(--soft); border:1px solid var(--line); padding:8px 14px; border-radius:999px; font-size:12px; font-weight:700; color:var(--ink); }
+    .review-summary { display:inline-flex; align-items:center; gap:8px; background:white; border:1px solid var(--line); padding:7px 13px; border-radius:999px; font-size:12px; font-weight:700; color:var(--ink); }
     .why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:34px; }
     .why { padding:23px; border:1px solid var(--line); border-radius:16px; }
     .why-icon { width:38px; height:38px; display:grid; place-items:center; border-radius:12px; background:var(--soft); font-size:17px; }
@@ -246,10 +246,106 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Thar ROXX Reviews</div>
+            <div class="eyebrow">Customer Reviews</div>
             <h2>Loved by drivers.</h2>
           </div>
-          <div class="review-summary"><span style="color:#d49b17;">★</span> 4.9 / 5 · 16 verified Zoomcar trips</div>
+          <p>Verified ratings and trip feedback from real Zoomcar bookings.</p>
+        </div>
+
+        <div class="reviews-subhead">
+          <span>Maruti Suzuki XL6</span>
+          <span class="review-summary"><span style="color:#d49b17;">★</span> 4.95 / 5 · 21 verified reviews</span>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Krishna K Chhabria</div><div class="review-meta">Dec 2026 · 1 Day</div></div><div class="review-stars">★★★★★</div></div>
+            <p class="review-text">If you're looking for a very well maintained and family-comfort oriented car, this is the one to go. Host is very supportive and friendly. Overall an amazing ex...</p>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Jayesh Sewlani</div><div class="review-meta">Dec 2026 · 1 Day</div></div><div class="review-stars">★★★★★</div></div>
+            <p class="review-text">Very Good in condition</p>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Deepak Ravasia</div><div class="review-meta">Nov 2026 · 5 Days</div></div><div class="review-stars">★★★★★</div></div>
+            <p class="review-text">Super host and car was perfect</p>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Sonu Devang G K</div><div class="review-meta">Aug 2026 · 3 Days</div></div><div class="review-stars">★★★★★</div></div>
+            <p class="review-text">car was good well maintained we took it for 4 days host was very polite and responsive value for money it's a new car i definitely suggest everyone ...</p>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Deepak</div><div class="review-meta">Aug 2026 · 1 Day</div></div><div class="review-stars">★★★★★</div></div>
+            <p class="review-text">Really very Supportive Person Mr Raj. Vehical Condition is very good.</p>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Deepak Kumar G</div><div class="review-meta">Jul 2026 · 3 Days</div></div><div class="review-stars">★★★★★</div></div>
+            <p class="review-text">he was very cool and nice to pick up and drop. the whole experience was good with the car. I was 5star Rating for this person and the car..</p>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Gajanan S Hegde</div><div class="review-meta">Jul 2026 · 2 Days</div></div><div class="review-stars">★★★★★</div></div>
+            <p class="review-text">very well maintained car</p>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Pritham Upadhye</div><div class="review-meta">Jul 2026 · 5 Days</div></div><div class="review-stars">★★★★★</div></div>
+            <p class="review-text">Booked the car for 5 days for a trip. Loved the experience.</p>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Bhoopathi Raj J</div><div class="review-meta">Jun 2026 · 4 Days</div></div><div class="review-stars">★★★★★</div></div>
+            <p class="review-text">it's nice car for travelling long rides and nice comfort and host is so friendly</p>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Rahul Kumar</div><div class="review-meta">Jun 2026 · 22 Hours</div></div><div class="review-stars">★★★★★</div></div>
+            <p class="review-text">I had a great experience with this car and its owner. The vehicle was clean, well-maintained, and drove smoothly throughout the trip. Everything worked per...</p>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Raghunandan B N</div><div class="review-meta">Jun 2026 · 1 Day</div></div><div class="review-stars">★★★★★</div></div>
+            <p class="review-text">Excellent host. Amazing experience...</p>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Mohamad Junaid M</div><div class="review-meta">Jun 2026 · 5 Days</div></div><div class="review-stars">★★★★★</div></div>
+            <p class="review-text">The car was amazing more than expected the host was so coperative felt like we are using our own vehicle it didn't felt like we have rented it out A big kudos to Ra...</p>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Namrata Kale</div><div class="review-meta">May 2026 · 3 Days</div></div><div class="review-stars">★★★★★</div></div>
+            <p class="review-text">It was a very smooth experience</p>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Shakpa Raymond Ng</div><div class="review-meta">May 2026 · 5 Days</div></div><div class="review-stars">★★★★★</div></div>
+            <p class="review-text">Had a great experience renting the car from Raj, from pick up to drop off everything was dealt professionally, car was clean and well maintained, wa...</p>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Dharani Dharan A</div><div class="review-meta">May 2026 · 2 Days</div></div><div class="review-stars">★★★★★</div></div>
+            <p class="review-text">The car was in excellent condition, it was nearly brand new. Everything was working perfectly, and we specifically wanted a 6 seater for the much better co...</p>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Kartikeya Singh</div><div class="review-meta">Apr 2026 · 5 Days</div></div><div class="review-stars">★★★★★</div></div>
+            <p class="review-text">Raj was extremely polite and helpful. The car was in excellent condition and made our journey very comfortable. I would highly recommend this and expr...</p>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Chandan Kumar G</div><div class="review-meta">Apr 2026 · 18 Hours</div></div><div class="review-stars">★★★★★</div></div>
+            <p class="review-text">Excellent</p>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Tejas B R</div><div class="review-meta">Apr 2026 · 8 Hours</div></div><div class="review-stars">★★★★★</div></div>
+            <p class="review-text">Excellent</p>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Sagar P Patil</div><div class="review-meta">Mar 2026 · 20 Hours</div></div><div class="review-stars">★★★★★</div></div>
+            <p class="review-text">car was nice and good</p>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Vishal A</div><div class="review-meta">Feb 2026 · 1 Day</div></div><div class="review-stars">★★★★☆</div></div>
+            <p class="review-text">car was clean and well maintained over all experience was great.</p>
+          </article>
+          <article class="review-card">
+            <div class="review-top"><div><div class="review-name">Sudheendra K</div><div class="review-meta">Feb 2026 · 1 Day</div></div><div class="review-stars">★★★★★</div></div>
+            <p class="review-text">Wonderful car and wonder experience with Raj</p>
+          </article>
+        </div>
+
+        <div class="reviews-subhead">
+          <span>Mahindra Thar ROXX</span>
+          <span class="review-summary"><span style="color:#d49b17;">★</span> 4.9 / 5 · 16 verified reviews</span>
         </div>
         <div class="reviews-grid">
           <article class="review-card">
