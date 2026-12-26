@@ -499,6 +499,48 @@
       .cal-card { padding: 14px; }
       .cal-frame-wrap { height: 400px; }
     }
+
+    /* Per-Car Availability Calendar Modal (v22) */
+    .cal-modal {
+      position: fixed; inset: 0; z-index: 65;
+      background: rgba(10, 12, 14, 0.78); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .cal-modal.open { display: flex; }
+    .cal-modal-box {
+      width: min(760px, 96vw); background: var(--surface);
+      border-radius: 22px; padding: 20px; border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .cal-modal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .cal-modal-head h3 {
+      margin: 0; font-size: 18px; letter-spacing: -0.03em;
+    }
+    .cal-modal-head span {
+      display: block; font-size: 11.5px; color: var(--muted); font-weight: 600;
+    }
+    .cal-modal-close {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--line); background: #f3f4f6; color: var(--ink);
+      font-size: 20px; cursor: pointer; display: grid; place-items: center;
+    }
+    .cal-modal-close:hover { background: #e5e7eb; }
+    .cal-modal .cal-frame-wrap { height: 420px; }
+    .car-foot-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .avail-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #f3f4f6; color: var(--ink); border: 1px solid #e2e4e8;
+      padding: 8px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: 0.18s ease;
+    }
+    .avail-btn:hover { background: #e8eaed; }
+    @media (max-width: 520px) {
+      .cal-modal-box { padding: 14px; }
+      .cal-modal .cal-frame-wrap { height: 370px; }
+    }
   </style>
 </head>
 <body>
@@ -511,7 +553,6 @@
       </a>
       <nav class="navlinks">
         <a href="#fleet">Cars</a>
-        <a href="#availability">Availability</a>
         <a href="#reviews">Reviews</a>
         <a href="#rules">Rules</a>
         <a href="#faq">FAQ</a>
@@ -608,7 +649,10 @@
               </div>
               <div class="car-foot">
                 <button class="small-link" type="button" onclick="openCarGallery('xl6', 0)">View 6 photos →</button>
-                <a class="btn" href="#contact" data-car="Maruti Suzuki XL6">Enquire ↗</a>
+                <div class="car-foot-actions">
+                  <button class="avail-btn" type="button" onclick="openAvailabilityModal('xl6')">📅 Availability</button>
+                  <a class="btn" href="#contact" data-car="Maruti Suzuki XL6">Enquire ↗</a>
+                </div>
               </div>
             </div>
           </article>
@@ -636,7 +680,10 @@
               </div>
               <div class="car-foot">
                 <button class="small-link" type="button" onclick="openCarGallery('thar', 0)">View 4 photos →</button>
-                <a class="btn" href="#contact" data-car="Mahindra Thar ROXX">Enquire ↗</a>
+                <div class="car-foot-actions">
+                  <button class="avail-btn" type="button" onclick="openAvailabilityModal('thar')">📅 Availability</button>
+                  <a class="btn" href="#contact" data-car="Mahindra Thar ROXX">Enquire ↗</a>
+                </div>
               </div>
             </div>
           </article>
@@ -663,41 +710,6 @@
           <button class="btn btn-ghost" type="button" style="padding:8px 14px;font-size:12px;" onclick="scrollReviews(-1)">← Prev</button>
           <span style="font-size:11px;color:var(--muted);font-weight:600;" id="revScrollHint">Swipe to read more</span>
           <button class="btn btn-ghost" type="button" style="padding:8px 14px;font-size:12px;" onclick="scrollReviews(1)">Next →</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Real-Time Availability Calendar -->
-    <section id="availability" class="reveal">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <div class="eyebrow">Live Schedule</div>
-            <h2>Check car availability.</h2>
-          </div>
-          <p>See open and booked dates in real time before sending your booking request. Open slots are ready to book.</p>
-        </div>
-        <div class="cal-card">
-          <div class="cal-topbar">
-            <div class="tabs" role="tablist" aria-label="Filter availability by car">
-              <button class="tab-btn active" type="button" data-cal="all" onclick="switchCalendar('all')">All Cars</button>
-              <button class="tab-btn" type="button" data-cal="xl6" onclick="switchCalendar('xl6')">XL6</button>
-              <button class="tab-btn" type="button" data-cal="thar" onclick="switchCalendar('thar')">Thar ROXX</button>
-            </div>
-            <div class="cal-legend">
-              <span><i class="cal-dot" style="background:#1a73e8;"></i>XL6 Booked</span>
-              <span><i class="cal-dot" style="background:#111315;"></i>Thar ROXX Booked</span>
-              <span><i class="cal-dot" style="background:#e9eaed;border:1px solid #cfd3d9;"></i>Open = Available</span>
-            </div>
-          </div>
-          <div class="cal-frame-wrap">
-            <!-- Replace the Calendar IDs in calendarSources below with your actual public Google Calendar IDs -->
-            <iframe id="availabilityFrame" title="Sachin Car Rentals Availability Calendar" loading="lazy" scrolling="no" src=""></iframe>
-          </div>
-          <div class="cal-note">
-            <span>Times shown in IST (Asia/Kolkata). Calendar updates automatically from Google Calendar.</span>
-            <a href="#contact" style="font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Found an open date? Book now ↗</a>
-          </div>
         </div>
       </div>
     </section>
@@ -867,6 +879,29 @@
     <img id="lightboxImg" src="" alt="Expanded photo">
     <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">›</button>
     <div class="lightbox-counter" id="lightboxCounter"></div>
+  </div>
+
+
+  <div class="cal-modal" id="calModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="calModalTitle">
+    <div class="cal-modal-box">
+      <div class="cal-modal-head">
+        <div>
+          <h3 id="calModalTitle">Availability</h3>
+          <span>Open slots are available · Times in IST (Asia/Kolkata)</span>
+        </div>
+        <button class="cal-modal-close" type="button" onclick="closeAvailabilityModal()" aria-label="Close availability calendar">×</button>
+      </div>
+      <div class="cal-frame-wrap">
+        <iframe id="calModalFrame" title="Car Availability Calendar" loading="lazy" scrolling="no" src=""></iframe>
+      </div>
+      <div class="cal-note">
+        <span class="cal-legend">
+          <span><i class="cal-dot" id="calModalDot" style="background:#1a73e8;"></i>Booked</span>
+          <span><i class="cal-dot" style="background:#e9eaed;border:1px solid #cfd3d9;"></i>Open = Available</span>
+        </span>
+        <a class="btn" id="calModalBookBtn" href="#contact" style="padding:8px 15px;font-size:12px;">Book this car ↗</a>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1251,14 +1286,40 @@
       return base + "?" + params.join("&");
     }
 
-    function switchCalendar(view) {
-      document.querySelectorAll("[data-cal]").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.cal === view);
-      });
-      const frame = document.getElementById("availabilityFrame");
-      if (frame) frame.src = buildCalendarUrl(view);
+    const calModal = document.getElementById("calModal");
+    const calModalTitle = document.getElementById("calModalTitle");
+    const calModalFrame = document.getElementById("calModalFrame");
+    const calModalDot = document.getElementById("calModalDot");
+    const calModalBookBtn = document.getElementById("calModalBookBtn");
+
+    function openAvailabilityModal(carKey) {
+      const isXl6 = carKey === "xl6";
+      const carName = isXl6 ? "Maruti Suzuki XL6" : "Mahindra Thar ROXX";
+      calModalTitle.textContent = carName + " — Availability";
+      calModalDot.style.background = isXl6 ? "#1a73e8" : "#111315";
+      calModalFrame.src = buildCalendarUrl(carKey);
+      calModalBookBtn.onclick = () => {
+        document.getElementById("car").value = carName;
+        closeAvailabilityModal();
+      };
+      calModal.classList.add("open");
+      calModal.setAttribute("aria-hidden", "false");
     }
-    switchCalendar("all");
+
+    function closeAvailabilityModal() {
+      calModal.classList.remove("open");
+      calModal.setAttribute("aria-hidden", "true");
+      calModalFrame.src = "";
+    }
+
+    calModal.addEventListener("click", e => {
+      if (e.target === calModal) closeAvailabilityModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && calModal.classList.contains("open")) {
+        closeAvailabilityModal();
+      }
+    });
   </script>
 </body>
 </html>
