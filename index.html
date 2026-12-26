@@ -3,536 +3,622 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Book a self-drive car in Thane with Sachin Car Rentals. Explore the Maruti Suzuki XL6 and Mahindra Thar ROXX.">
-  <meta name="theme-color" content="#17191c">
+  <meta name="description" content="Book a self-drive car in Thane with Sachin Car Rentals. Maruti Suzuki XL6 & Mahindra Thar ROXX — clean, private-plate cars with minimal deposit.">
+  <meta name="theme-color" content="#111315">
   <title>Sachin Car Rentals | Self-Drive Cars in Thane</title>
   <style>
     :root {
-      --ink: #191b1f; --muted: #70757d; --line: #e8e9eb;
-      --paper: #fff; --soft: #f5f6f7; --accent: #c7cbd0;
-      --dark: #17191c; --radius: 18px; --max: 1160px;
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --ink: #121417;
+      --muted: #656b73;
+      --line: #e9eaed;
+      --dark: #111315;
+      --gold: #d49b17;
+      --radius: 20px;
+      --max: 1120px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; color: var(--ink); background: var(--paper); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.55; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font: inherit; }
-    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
-    .topbar { background: var(--dark); color: #dfe1e4; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
-    .topbar .wrap { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; }
-    header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -.04em; font-size: 18px; }
-    .brand-mark { width: 38px; height: 38px; border-radius: 12px; background: var(--dark); color: white; display: grid; place-items: center; font-size: 17px; }
-    .brand small { display: block; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; margin-top: -2px; }
-    .navlinks { display: flex; align-items: center; gap: 28px; color: #555b63; font-size: 13px; font-weight: 650; }
-    .navlinks a:hover { color: #000; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid var(--dark); background: var(--dark); color: white; padding: 13px 19px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; transition: .2s ease; }
-    .btn:hover { background: #35393e; transform: translateY(-1px); }
-    .btn-outline { background: transparent; color: var(--ink); border-color: #cfd2d6; }
-    .btn-outline:hover { background: var(--soft); }
-    .hero { padding: 76px 0 66px; background: radial-gradient(circle at 82% 35%, #eceef0 0, #f7f8f9 26%, #fff 62%); overflow: hidden; }
-    .hero-grid { display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: 38px; }
-    .eyebrow { color: #737982; font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
-    .eyebrow:before { content: ""; width: 27px; height: 1px; background: #737982; }
-    h1 { font-size: clamp(42px, 6vw, 72px); line-height: .99; letter-spacing: -.065em; margin: 20px 0; max-width: 660px; }
-    h1 span { color: #858b93; }
-    .hero-copy { color: #686e76; font-size: 16px; max-width: 480px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
-    .hero-note { margin-top: 26px; display: flex; gap: 10px; align-items: center; color: #737982; font-size: 12px; }
-    .hero-note b { color: var(--ink); }
-    .hero-visual { min-height: 350px; position: relative; display: flex; align-items: center; justify-content: center; }
-    .visual-card { width: 100%; min-height: 330px; border-radius: 28px; background: linear-gradient(145deg,#262a2f,#101215); position: relative; overflow: hidden; color: white; padding: 28px; box-shadow: 0 30px 70px rgba(18,20,23,.16); }
-    .visual-card:before { content:""; position:absolute; width:420px; height:420px; border:1px solid rgba(255,255,255,.13); border-radius:50%; right:-100px; top:-160px; }
-    .visual-card:after { content:""; position:absolute; width:300px; height:300px; border:1px solid rgba(255,255,255,.10); border-radius:50%; right:-40px; top:-100px; }
-    .visual-top { position:relative; z-index:1; display:flex; justify-content:space-between; color:#c6c9cd; font-size:10px; letter-spacing:.15em; text-transform:uppercase; }
-    .car-illustration { position:absolute; z-index:1; left:5%; right:5%; bottom:34px; height:170px; display:flex; align-items:center; justify-content:center; }
-    .car-illustration svg { width:100%; max-width:550px; filter: drop-shadow(0 18px 15px rgba(0,0,0,.35)); }
-    .visual-caption { position:absolute; z-index:2; left:28px; bottom:22px; font-size:12px; color:#c6c9cd; }
-    .visual-caption strong { display:block; color:white; font-size:20px; letter-spacing:-.04em; }
-    section { padding: 82px 0; }
-    .section-head { display:flex; justify-content:space-between; align-items:end; gap:25px; margin-bottom:30px; }
-    .section-head h2 { margin:10px 0 0; font-size: clamp(30px,4vw,43px); letter-spacing:-.055em; line-height:1.08; }
-    .section-head p { color:var(--muted); max-width:390px; margin:0; font-size:14px; }
-    .fleet { background:#f7f8f9; }
-    .cars { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
-    .car-card { background:white; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; transition:.2s ease; }
-    .car-card:hover { transform:translateY(-4px); box-shadow:0 18px 40px rgba(20,22,25,.07); }
-    .car-art { height:240px; background:linear-gradient(145deg,#e8eaec,#f7f8f9); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
-    .car-art:before { content:""; position:absolute; width:270px; height:270px; border:1px solid #d7dade; border-radius:50%; }
-    .car-art svg { width:90%; max-width:440px; position:relative; z-index:1; }
-    .car-art img { width:100%; height:100%; object-fit:cover; position:relative; z-index:1; display:block; }
-    .tag { position:absolute; z-index:2; left:18px; top:17px; background:white; border:1px solid #e5e7e9; padding:7px 11px; border-radius:999px; font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
-    .car-info { padding:22px; }
-    .car-info h3 { margin:0; font-size:22px; letter-spacing:-.04em; }
-    .car-info p { margin:7px 0 18px; color:var(--muted); font-size:13px; }
-    .car-bottom { display:flex; justify-content:space-between; align-items:center; gap:12px; border-top:1px solid var(--line); padding-top:16px; }
-    .price small { display:block; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.1em; }
-    .price strong { font-size:15px; }
-    .text-link { font-size:12px; font-weight:800; border-bottom:1px solid #9da2a8; padding-bottom:3px; }
-    .gallery-subhead, .reviews-subhead { margin: 36px 0 16px; font-size: 18px; letter-spacing: -.03em; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .gallery-subhead:first-of-type, .reviews-subhead:first-of-type { margin-top: 0; }
-    .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-    .gallery-grid-2 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-    .gallery-item { position:relative; aspect-ratio:4/3; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:var(--soft); cursor:pointer; }
-    .gallery-item img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease; }
-    .gallery-item:hover img { transform:scale(1.04); }
-    .lightbox { position:fixed; inset:0; z-index:50; background:rgba(17,19,22,.92); display:none; align-items:center; justify-content:center; padding:20px; }
-    .lightbox.open { display:flex; }
-    .lightbox img { max-width:95vw; max-height:88vh; border-radius:12px; object-fit:contain; box-shadow:0 20px 60px rgba(0,0,0,.5); }
-    .lightbox-close { position:absolute; top:20px; right:24px; background:rgba(255,255,255,.15); color:#fff; border:1px solid rgba(255,255,255,.3); border-radius:999px; width:42px; height:42px; font-size:22px; cursor:pointer; display:grid; place-items:center; }
-    .lightbox-close:hover { background:rgba(255,255,255,.28); }
-    .reviews-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-    .review-card { background:white; border:1px solid var(--line); border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:10px; transition:.2s ease; }
-    .review-card:hover { transform:translateY(-3px); box-shadow:0 12px 30px rgba(20,22,25,.05); }
-    .review-top { display:flex; justify-content:space-between; align-items:start; gap:10px; }
-    .review-name { font-weight:750; font-size:14px; letter-spacing:-.02em; }
-    .review-meta { color:var(--muted); font-size:11px; margin-top:2px; }
-    .review-stars { color:#d49b17; font-size:13px; letter-spacing:1px; white-space:nowrap; }
-    .review-text { margin:0; color:#4b5158; font-size:13px; line-height:1.5; }
-    .review-summary { display:inline-flex; align-items:center; gap:8px; background:white; border:1px solid var(--line); padding:7px 13px; border-radius:999px; font-size:12px; font-weight:700; color:var(--ink); }
-    .highlights-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-    .why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:34px; }
-    .why { padding:23px; border:1px solid var(--line); border-radius:16px; }
-    .why-icon { width:38px; height:38px; display:grid; place-items:center; border-radius:12px; background:var(--soft); font-size:17px; }
-    .why h3 { margin:15px 0 6px; font-size:16px; }
-    .why p { margin:0; color:var(--muted); font-size:13px; }
-    .booking { background:var(--dark); color:white; }
-    .booking .eyebrow { color:#aeb4bb; }
-    .booking .eyebrow:before { background:#aeb4bb; }
-    .booking-grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:60px; align-items:start; }
-    .booking h2 { font-size:clamp(34px,4vw,48px); line-height:1.04; letter-spacing:-.055em; margin:14px 0; }
-    .booking-copy { color:#b4bac1; font-size:14px; max-width:390px; }
-    .contact-lines { margin-top:30px; display:grid; gap:13px; color:#e4e6e8; font-size:13px; }
-    .contact-lines span { color:#aeb4bb; margin-right:8px; }
-    form { background:white; color:var(--ink); padding:26px; border-radius:20px; display:grid; grid-template-columns:1fr 1fr; gap:15px; }
-    .field { display:grid; gap:7px; }
-    .field.full { grid-column:1/-1; }
-    label { font-size:11px; font-weight:800; color:#555b63; letter-spacing:.04em; }
-    input,select,textarea { width:100%; border:1px solid #e0e2e5; border-radius:10px; padding:12px 13px; outline:none; background:#fff; color:var(--ink); font-size:13px; }
-    input:focus,select:focus,textarea:focus { border-color:#737982; box-shadow:0 0 0 3px rgba(115,121,130,.1); }
-    textarea { min-height:82px; resize:vertical; }
-    form .btn { grid-column:1/-1; width:100%; margin-top:3px; }
-    .form-note { grid-column:1/-1; color:#858b93; font-size:10px; margin:0; text-align:center; }
-    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:55px; align-items:center; }
-    .about-panel { min-height:270px; background:#f1f2f3; border-radius:22px; display:flex; align-items:center; justify-content:center; padding:35px; text-align:center; }
-    .about-panel strong { display:block; font-size:48px; letter-spacing:-.07em; }
-    .about-panel span { color:var(--muted); font-size:11px; letter-spacing:.16em; text-transform:uppercase; }
-    .about-copy h2 { font-size:clamp(32px,4vw,44px); letter-spacing:-.055em; line-height:1.05; margin:12px 0; }
-    .about-copy p { color:var(--muted); font-size:14px; }
-    .faq { background:#f7f8f9; }
-    details { border-bottom:1px solid #e1e3e5; padding:18px 0; }
-    summary { cursor:pointer; font-weight:750; font-size:14px; }
-    details p { color:var(--muted); font-size:13px; margin-bottom:0; }
-    footer { background:#111316; color:#c5c9ce; padding:32px 0; font-size:12px; }
-    .footer-row { display:flex; justify-content:space-between; align-items:center; gap:20px; }
-    .footer-brand { color:white; font-weight:800; font-size:15px; }
-    .wa-float { position:fixed; z-index:20; right:20px; bottom:20px; width:54px; height:54px; border-radius:50%; display:grid; place-items:center; background:#202428; color:white; box-shadow:0 10px 30px rgba(0,0,0,.2); font-size:22px; border:1px solid rgba(255,255,255,.2); }
-    .wa-float:hover { transform:translateY(-3px); }
-    @media(max-width:800px) {
-      .navlinks { display:none; } .hero { padding:55px 0 45px; }
-      .hero-grid,.booking-grid,.about-grid { grid-template-columns:1fr; gap:30px; }
-      .hero-visual { min-height:290px; } .visual-card { min-height:280px; }
-      .section-head { display:block; } .section-head p, .section-head .review-summary { margin-top:12px; }
-      .cars, .reviews-grid, .why-grid, .highlights-grid { grid-template-columns:1fr; }
-      .gallery-grid, .gallery-grid-2 { grid-template-columns:repeat(2,1fr); }
-      section { padding:62px 0; } .booking-grid { gap:25px; }
+    .wrap { width: min(var(--max), calc(100% - 36px)); margin: auto; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 250, 250, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
     }
-    @media(max-width:480px) {
-      .wrap { width:min(100% - 28px,var(--max)); }
-      .topbar .wrap { font-size:9px; }
-      .nav { min-height:66px; } .brand { font-size:16px; }
-      .nav > .btn { padding:10px 13px; font-size:11px; }
-      h1 { font-size:48px; }
-      .hero-visual { min-height:245px; } .visual-card { min-height:245px; padding:20px; }
-      .car-illustration { bottom:25px; } .visual-caption { left:20px; bottom:15px; }
-      .gallery-grid, .gallery-grid-2 { grid-template-columns:1fr; }
-      form { grid-template-columns:1fr; padding:20px; } .field.full,.form-note,form .btn { grid-column:1; }
-      .footer-row { align-items:flex-start; flex-direction:column; }
+    .nav {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.03em; font-size: 16px; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--dark); color: #fff;
+      display: grid; place-items: center; font-size: 14px; font-weight: 800;
+    }
+    .brand small { display: block; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-top: -2px; }
+    .navlinks { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .navlinks a:hover { color: var(--ink); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--dark); color: #fff; border: 1px solid var(--dark);
+      padding: 11px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .btn:hover { background: #2a2d32; transform: translateY(-1px); }
+    .btn-ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+    .btn-ghost:hover { background: #f2f3f5; }
+
+    /* Hero */
+    .hero { padding: 48px 0 36px; }
+    .hero-card {
+      background: linear-gradient(135deg, #171a1e 0%, #0d0f12 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 36px;
+      align-items: center;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(17, 19, 21, 0.14);
+    }
+    .eyebrow {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--muted); display: inline-flex; align-items: center; gap: 8px;
+    }
+    .hero .eyebrow { color: #aeb4bc; }
+    .hero h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.02; letter-spacing: -0.05em; margin: 14px 0 16px; }
+    .hero h1 span { color: #9097a0; }
+    .hero p { color: #b9bfc7; font-size: 15px; max-width: 440px; margin: 0 0 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero .btn { background: #fff; color: var(--dark); border-color: #fff; }
+    .hero .btn:hover { background: #e8eaed; }
+    .hero .btn-ghost { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.18); }
+    .hero .btn-ghost:hover { background: rgba(255,255,255,0.15); }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 12px; color: #aeb4bc; }
+    .hero-stats strong { display: block; color: #fff; font-size: 18px; letter-spacing: -0.03em; }
+    .hero-visual { position: relative; aspect-ratio: 4/3; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); }
+    .hero-visual img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.35s ease; }
+
+    /* Highlight Pills */
+    .pills { padding: 0 0 42px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .pill {
+      background: var(--surface); border: 1px solid var(--line);
+      padding: 9px 15px; border-radius: 999px; font-size: 12px; font-weight: 650;
+      color: #2f343a; display: inline-flex; align-items: center; gap: 7px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 24px; flex-wrap: wrap; }
+    .sec-head h2 { margin: 6px 0 0; font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -0.045em; line-height: 1.08; }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 14px; max-width: 380px; }
+
+    /* Tabs */
+    .tabs { display: inline-flex; background: #eceef1; padding: 4px; border-radius: 999px; gap: 4px; }
+    .tab-btn {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: 0.18s ease;
+    }
+    .tab-btn.active { background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+    /* Fleet Cards */
+    .fleet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .car-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); overflow: hidden; transition: 0.2s ease;
+    }
+    .car-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(0,0,0,0.06); }
+    .car-img { aspect-ratio: 16/10; position: relative; overflow: hidden; background: #eef0f2; cursor: pointer; }
+    .car-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .car-card:hover .car-img img { transform: scale(1.03); }
+    .badge {
+      position: absolute; top: 14px; left: 14px;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+      padding: 6px 11px; border-radius: 999px; font-size: 10px; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .car-body { padding: 20px; }
+    .car-title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .car-body h3 { margin: 0; font-size: 21px; letter-spacing: -0.03em; }
+    .rating-chip { font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .rating-chip span { color: var(--gold); }
+    .car-body p { margin: 6px 0 16px; color: var(--muted); font-size: 13px; }
+    .car-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--line); gap: 10px; }
+    .car-foot .small-link { font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; background: none; border: 0; padding: 0; }
+    .car-foot .small-link:hover { color: var(--ink); }
+
+    /* Interactive Gallery */
+    .gallery-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .g-item { aspect-ratio: 4/3; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #eceef1; cursor: pointer; }
+    .g-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+    .g-item:hover img { transform: scale(1.04); }
+    .hidden { display: none !important; }
+
+    /* Interactive Reviews */
+    .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .rev-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .rev-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+    .rev-name { font-weight: 750; font-size: 13px; }
+    .rev-meta { font-size: 11px; color: var(--muted); }
+    .rev-stars { color: var(--gold); font-size: 12px; letter-spacing: 1px; white-space: nowrap; }
+    .rev-text { margin: 0; font-size: 13px; color: #3c4147; }
+    .rev-tag { align-self: flex-start; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: #f3f4f6; padding: 3px 8px; border-radius: 999px; }
+    .show-more-wrap { text-align: center; margin-top: 20px; }
+
+    /* Booking */
+    .booking-box {
+      background: var(--dark); color: #fff; border-radius: 28px;
+      padding: 44px; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 44px; align-items: start;
+    }
+    .booking-box .eyebrow { color: #aeb4bc; }
+    .booking-box h2 { font-size: clamp(30px, 3.8vw, 42px); line-height: 1.05; letter-spacing: -0.045em; margin: 10px 0 12px; }
+    .booking-box p { color: #b4bac1; font-size: 14px; margin: 0; }
+    .contact-mini { margin-top: 26px; display: grid; gap: 10px; font-size: 13px; color: #e4e6e8; }
+    .contact-mini span { color: #8f96a0; margin-right: 6px; }
+    form {
+      background: #fff; color: var(--ink); padding: 24px; border-radius: 20px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 13px;
+    }
+    .field { display: grid; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 10px; font-weight: 800; color: var(--muted); letter-spacing: 0.06em; }
+    input, select, textarea {
+      width: 100%; border: 1px solid #e2e4e8; border-radius: 10px;
+      padding: 11px 12px; outline: none; background: #fff; color: var(--ink); font-size: 13px;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #111315; }
+    textarea { min-height: 68px; resize: vertical; }
+    form .btn { grid-column: 1 / -1; width: 100%; padding: 13px; }
+    .form-note { grid-column: 1 / -1; margin: 0; text-align: center; font-size: 10px; color: var(--muted); }
+
+    /* Compact FAQ */
+    .faq-list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 22px; }
+    details { border-bottom: 1px solid var(--line); padding: 15px 0; }
+    details:last-child { border-bottom: 0; }
+    summary { cursor: pointer; font-weight: 700; font-size: 14px; }
+    details p { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+
+    /* Footer */
+    footer { padding: 32px 0 40px; color: var(--muted); font-size: 12px; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--line); padding-top: 22px; }
+    .footer-brand { color: var(--ink); font-weight: 800; font-size: 14px; }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed; right: 18px; bottom: 18px; z-index: 30;
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--dark); color: #fff; border: 1px solid rgba(255,255,255,0.18);
+      display: grid; place-items: center; font-size: 20px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.22); transition: 0.2s ease;
+    }
+    .wa-float:hover { transform: translateY(-2px); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(10, 12, 14, 0.92); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 86vh; border-radius: 14px; object-fit: contain; }
+    .lightbox-close {
+      position: absolute; top: 18px; right: 20px;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,0.16); color: #fff; border: 0;
+      font-size: 22px; cursor: pointer; display: grid; place-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .navlinks { display: none; }
+      .hero-card, .booking-box { grid-template-columns: 1fr; padding: 28px; }
+      .fleet-grid, .rev-grid { grid-template-columns: 1fr; }
+      .gallery-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 24px, var(--max)); }
+      .hero { padding: 24px 0 28px; }
+      .hero-card, .booking-box { padding: 22px; border-radius: 22px; }
+      section { padding: 36px 0; }
+      form { grid-template-columns: 1fr; padding: 18px; }
+      .field.full, form .btn, .form-note { grid-column: 1; }
+      .gallery-strip { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .footer-row { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
 <body>
-  <div class="topbar"><div class="wrap"><span>Self-drive car rentals · Thane</span><span>Easy enquiries on WhatsApp</span></div></div>
+
   <header>
     <div class="wrap nav">
-      <a class="brand" href="#home"><span class="brand-mark">SC</span><span>SACHIN CAR RENTALS<small>SELF-DRIVE · THANE</small></span></a>
-      <nav class="navlinks"><a href="#fleet">Our cars</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#about">About</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav>
-      <a class="btn" href="#contact">Enquire now <span>↗</span></a>
+      <a class="brand" href="#home">
+        <span class="brand-mark">SC</span>
+        <span>SACHIN CAR RENTALS<small>SELF-DRIVE · THANE</small></span>
+      </a>
+      <nav class="navlinks">
+        <a href="#fleet">Cars</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn" href="#contact">Book now ↗</a>
     </div>
   </header>
 
   <main>
+    <!-- Hero -->
     <section class="hero" id="home">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow">Your drive, your plans</div>
-          <h1>Find your<br><span>freedom</span> on wheels.</h1>
-          <p class="hero-copy">Explore Thane and beyond at your own pace. Choose your ride from Sachin Car Rentals and make your next journey your own.</p>
-          <div class="hero-actions"><a class="btn" href="#fleet">Explore our cars <span>↓</span></a><a class="btn btn-outline" href="#contact">Enquire on WhatsApp</a></div>
-          <div class="hero-note"><b>●</b> Self-drive rentals in Thane <span>·</span> Booking by enquiry</div>
-        </div>
-        <div class="hero-visual">
-          <div class="visual-card">
-            <div class="visual-top"><span>Sachin Car Rentals</span><span>THANE / MH</span></div>
-            <div class="car-illustration">
-              <svg viewBox="0 0 620 210" role="img" aria-label="Stylised car illustration">
-                <defs><linearGradient id="body" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f5f6f7"/><stop offset="1" stop-color="#9da3aa"/></linearGradient></defs>
-                <path d="M75 135 L105 113 Q130 102 166 97 L225 47 Q242 33 269 33 L414 33 Q438 34 455 54 L510 105 L550 119 Q568 126 572 145 L568 163 L48 163 L48 146 Q51 137 75 135Z" fill="url(#body)" stroke="#fff" stroke-width="3"/>
-                <path d="M185 94 L235 51 Q245 43 267 43 L323 43 L323 96Z" fill="#333940"/><path d="M336 43 L412 43 Q430 44 443 61 L475 96 L336 96Z" fill="#333940"/>
-                <path d="M334 43 L334 96" stroke="#737a82" stroke-width="3"/><path d="M93 133 L527 133" stroke="#737a82" stroke-width="2" opacity=".7"/>
-                <rect x="66" y="126" width="37" height="12" rx="5" fill="#f4f5f6"/><rect x="518" y="126" width="33" height="12" rx="5" fill="#b7c0c8"/>
-                <circle cx="163" cy="160" r="32" fill="#15181c" stroke="#777f87" stroke-width="5"/><circle cx="163" cy="160" r="13" fill="#c7ccd1"/>
-                <circle cx="464" cy="160" r="32" fill="#15181c" stroke="#777f87" stroke-width="5"/><circle cx="464" cy="160" r="13" fill="#c7ccd1"/>
-                <path d="M50 177 H570" stroke="#fff" stroke-width="2" opacity=".35"/>
-              </svg>
+      <div class="wrap">
+        <div class="hero-card">
+          <div>
+            <div class="eyebrow">Thane · Self-Drive Rentals</div>
+            <h1>Drive your way,<br><span>no compromises.</span></h1>
+            <p>Clean, well-maintained private-plate cars ready for hourly, weekly, or monthly trips — with doorstep pickup & drop.</p>
+            <div class="hero-actions">
+              <a class="btn" href="#contact">Check availability ↗</a>
+              <a class="btn btn-ghost" href="#fleet">View cars</a>
             </div>
-            <div class="visual-caption"><strong>Make the miles yours.</strong>Pick a car. Plan a trip. Drive.</div>
+            <div class="hero-stats">
+              <div><strong>4.9★</strong>37 verified reviews</div>
+              <div><strong>2 Cars</strong>XL6 & Thar ROXX</div>
+              <div><strong>White Plate</strong>Private & FASTag ready</div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img id="heroSlide" src="thar-roxx-rain.png" alt="Sachin Car Rentals fleet showcase">
           </div>
         </div>
       </div>
     </section>
 
-    <section class="fleet" id="fleet">
+    <!-- Highlights Strip -->
+    <div class="pills">
+      <div class="wrap pill-row">
+        <span class="pill">🚗 Pickup & drop service</span>
+        <span class="pill">₹ Minimal refundable deposit</span>
+        <span class="pill">◷ Hourly, weekly & monthly</span>
+        <span class="pill">✦ Neat & clean interiors</span>
+        <span class="pill">⚡ FASTag ready</span>
+        <span class="pill">● Private number plates</span>
+        <span class="pill">✓ Smooth & well-maintained</span>
+      </div>
+    </div>
+
+    <!-- Fleet -->
+    <section id="fleet">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">The fleet</div><h2>Choose your ride.</h2></div><p>Two distinctive ways to get out there. Select a car and send us your dates to check availability and pricing.</p></div>
-        <div class="cars">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">The Fleet</div>
+            <h2>Pick your ride.</h2>
+          </div>
+          <p>Tap a car to pre-select it in the booking form or browse its photos.</p>
+        </div>
+        <div class="fleet-grid">
           <article class="car-card">
-            <div class="car-art"><span class="tag">Comfort & space</span>
-              <img src="xl6-front-angle.png" alt="Maruti Suzuki XL6 self-drive rental car">
+            <div class="car-img" data-lightbox="xl6-front-angle.png">
+              <span class="badge">Comfort & Space</span>
+              <img src="xl6-front-angle.png" alt="Maruti Suzuki XL6">
             </div>
-            <div class="car-info"><h3>Maruti Suzuki XL6</h3><p>A comfortable, spacious choice for family outings and longer drives.</p><div class="car-bottom"><div class="price"><small>Rental price</small><strong>Ask for a quote</strong></div><a class="text-link" href="#contact" data-car="Maruti Suzuki XL6">Enquire ↗</a></div></div>
+            <div class="car-body">
+              <div class="car-title-row">
+                <h3>Maruti Suzuki XL6</h3>
+                <div class="rating-chip"><span>★</span> 4.95 (21)</div>
+              </div>
+              <p>Spacious 6-seater built for family trips and smooth highway cruising.</p>
+              <div class="car-foot">
+                <button class="small-link" type="button" onclick="switchGallery('xl6', true)">View photos →</button>
+                <a class="btn" href="#contact" data-car="Maruti Suzuki XL6">Enquire ↗</a>
+              </div>
+            </div>
           </article>
+
           <article class="car-card">
-            <div class="car-art"><span class="tag">Bold & adventurous</span>
-              <img src="thar-roxx-rain.png" alt="Mahindra Thar ROXX self-drive rental SUV">
+            <div class="car-img" data-lightbox="thar-roxx-rain.png">
+              <span class="badge">Bold & Adventurous</span>
+              <img src="thar-roxx-rain.png" alt="Mahindra Thar ROXX">
             </div>
-            <div class="car-info"><h3>Mahindra Thar ROXX</h3><p>A bold SUV for road trips, weekend escapes and memorable drives.</p><div class="car-bottom"><div class="price"><small>Rental price</small><strong>Ask for a quote</strong></div><a class="text-link" href="#contact" data-car="Mahindra Thar ROXX">Enquire ↗</a></div></div>
+            <div class="car-body">
+              <div class="car-title-row">
+                <h3>Mahindra Thar ROXX</h3>
+                <div class="rating-chip"><span>★</span> 4.9 (16)</div>
+              </div>
+              <p>Head-turning SUV for weekend getaways, road trips, and city drives.</p>
+              <div class="car-foot">
+                <button class="small-link" type="button" onclick="switchGallery('thar', true)">View photos →</button>
+                <a class="btn" href="#contact" data-car="Mahindra Thar ROXX">Enquire ↗</a>
+              </div>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- Tabbed Gallery -->
     <section id="gallery">
       <div class="wrap">
-        <div class="section-head">
+        <div class="sec-head">
           <div>
-            <div class="eyebrow">Photo Gallery</div>
-            <h2>Explore our cars.</h2>
+            <div class="eyebrow">Gallery</div>
+            <h2>Real photos.</h2>
           </div>
-          <p>Tap any photo to view it full screen.</p>
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" type="button" data-gtab="all" onclick="switchGallery('all')">All (10)</button>
+            <button class="tab-btn" type="button" data-gtab="xl6" onclick="switchGallery('xl6')">XL6 (6)</button>
+            <button class="tab-btn" type="button" data-gtab="thar" onclick="switchGallery('thar')">Thar ROXX (4)</button>
+          </div>
         </div>
-
-        <h3 class="gallery-subhead">Maruti Suzuki XL6</h3>
-        <div class="gallery-grid">
-          <div class="gallery-item"><img src="xl6-front-angle.png" alt="Maruti Suzuki XL6 front three-quarter view" loading="lazy"></div>
-          <div class="gallery-item"><img src="xl6-rear-angle.png" alt="Maruti Suzuki XL6 rear three-quarter view" loading="lazy"></div>
-          <div class="gallery-item"><img src="xl6-front.png" alt="Maruti Suzuki XL6 front view" loading="lazy"></div>
-          <div class="gallery-item"><img src="xl6-rear.png" alt="Maruti Suzuki XL6 rear view" loading="lazy"></div>
-          <div class="gallery-item"><img src="xl6-side.png" alt="Maruti Suzuki XL6 side profile" loading="lazy"></div>
-          <div class="gallery-item"><img src="xl6-action.png" alt="Maruti Suzuki XL6 forest action shot" loading="lazy"></div>
-        </div>
-
-        <h3 class="gallery-subhead">Mahindra Thar ROXX</h3>
-        <div class="gallery-grid-2">
-          <div class="gallery-item"><img src="thar-roxx-rain.png" alt="Mahindra Thar ROXX rainy road front shot" loading="lazy"></div>
-          <div class="gallery-item"><img src="thar-roxx-showroom-angle.png" alt="Mahindra Thar ROXX showroom front three-quarter view" loading="lazy"></div>
-          <div class="gallery-item"><img src="thar-roxx-grille-closeup.png" alt="Mahindra Thar ROXX grille and headlamp close-up" loading="lazy"></div>
-          <div class="gallery-item"><img src="thar-roxx-front.png" alt="Mahindra Thar ROXX straight-on front shot" loading="lazy"></div>
+        <div class="gallery-strip" id="galleryGrid">
+          <div class="g-item" data-cat="xl6"><img src="xl6-front-angle.png" alt="XL6 front angle" loading="lazy"></div>
+          <div class="g-item" data-cat="thar"><img src="thar-roxx-rain.png" alt="Thar ROXX rainy road" loading="lazy"></div>
+          <div class="g-item" data-cat="xl6"><img src="xl6-front.png" alt="XL6 front" loading="lazy"></div>
+          <div class="g-item" data-cat="thar"><img src="thar-roxx-showroom-angle.png" alt="Thar ROXX showroom angle" loading="lazy"></div>
+          <div class="g-item" data-cat="xl6"><img src="xl6-rear-angle.png" alt="XL6 rear angle" loading="lazy"></div>
+          <div class="g-item" data-cat="thar"><img src="thar-roxx-front.png" alt="Thar ROXX front" loading="lazy"></div>
+          <div class="g-item" data-cat="xl6"><img src="xl6-side.png" alt="XL6 side profile" loading="lazy"></div>
+          <div class="g-item" data-cat="xl6"><img src="xl6-rear.png" alt="XL6 rear" loading="lazy"></div>
+          <div class="g-item" data-cat="xl6"><img src="xl6-action.png" alt="XL6 action shot" loading="lazy"></div>
+          <div class="g-item" data-cat="thar"><img src="thar-roxx-grille-closeup.png" alt="Thar ROXX grille close-up" loading="lazy"></div>
         </div>
       </div>
     </section>
 
-    <section id="reviews" class="fleet">
+    <!-- Tabbed Compact Reviews -->
+    <section id="reviews">
       <div class="wrap">
-        <div class="section-head">
+        <div class="sec-head">
           <div>
-            <div class="eyebrow">Customer Reviews</div>
+            <div class="eyebrow">Verified Zoomcar Reviews</div>
             <h2>Loved by drivers.</h2>
           </div>
-          <p>Verified ratings and trip feedback from real Zoomcar bookings.</p>
-        </div>
-
-        <div class="reviews-subhead">
-          <span>Maruti Suzuki XL6</span>
-          <span class="review-summary"><span style="color:#d49b17;">★</span> 4.95 / 5 · 21 verified reviews</span>
-        </div>
-        <div class="reviews-grid">
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Krishna K Chhabria</div><div class="review-meta">Dec 2026 · 1 Day</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">If you're looking for a very well maintained and family-comfort oriented car, this is the one to go. Host is very supportive and friendly. Overall an amazing ex...</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Jayesh Sewlani</div><div class="review-meta">Dec 2026 · 1 Day</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">Very Good in condition</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Deepak Ravasia</div><div class="review-meta">Nov 2026 · 5 Days</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">Super host and car was perfect</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Sonu Devang G K</div><div class="review-meta">Aug 2026 · 3 Days</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">car was good well maintained we took it for 4 days host was very polite and responsive value for money it's a new car i definitely suggest everyone ...</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Deepak</div><div class="review-meta">Aug 2026 · 1 Day</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">Really very Supportive Person Mr Raj. Vehical Condition is very good.</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Deepak Kumar G</div><div class="review-meta">Jul 2026 · 3 Days</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">he was very cool and nice to pick up and drop. the whole experience was good with the car. I was 5star Rating for this person and the car..</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Gajanan S Hegde</div><div class="review-meta">Jul 2026 · 2 Days</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">very well maintained car</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Pritham Upadhye</div><div class="review-meta">Jul 2026 · 5 Days</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">Booked the car for 5 days for a trip. Loved the experience.</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Bhoopathi Raj J</div><div class="review-meta">Jun 2026 · 4 Days</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">it's nice car for travelling long rides and nice comfort and host is so friendly</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Rahul Kumar</div><div class="review-meta">Jun 2026 · 22 Hours</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">I had a great experience with this car and its owner. The vehicle was clean, well-maintained, and drove smoothly throughout the trip. Everything worked per...</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Raghunandan B N</div><div class="review-meta">Jun 2026 · 1 Day</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">Excellent host. Amazing experience...</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Mohamad Junaid M</div><div class="review-meta">Jun 2026 · 5 Days</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">The car was amazing more than expected the host was so coperative felt like we are using our own vehicle it didn't felt like we have rented it out A big kudos to Ra...</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Namrata Kale</div><div class="review-meta">May 2026 · 3 Days</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">It was a very smooth experience</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Shakpa Raymond Ng</div><div class="review-meta">May 2026 · 5 Days</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">Had a great experience renting the car from Raj, from pick up to drop off everything was dealt professionally, car was clean and well maintained, wa...</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Dharani Dharan A</div><div class="review-meta">May 2026 · 2 Days</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">The car was in excellent condition, it was nearly brand new. Everything was working perfectly, and we specifically wanted a 6 seater for the much better co...</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Kartikeya Singh</div><div class="review-meta">Apr 2026 · 5 Days</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">Raj was extremely polite and helpful. The car was in excellent condition and made our journey very comfortable. I would highly recommend this and expr...</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Chandan Kumar G</div><div class="review-meta">Apr 2026 · 18 Hours</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">Excellent</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Tejas B R</div><div class="review-meta">Apr 2026 · 8 Hours</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">Excellent</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Sagar P Patil</div><div class="review-meta">Mar 2026 · 20 Hours</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">car was nice and good</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Vishal A</div><div class="review-meta">Feb 2026 · 1 Day</div></div><div class="review-stars">★★★★☆</div></div>
-            <p class="review-text">car was clean and well maintained over all experience was great.</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Sudheendra K</div><div class="review-meta">Feb 2026 · 1 Day</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">Wonderful car and wonder experience with Raj</p>
-          </article>
-        </div>
-
-        <div class="reviews-subhead">
-          <span>Mahindra Thar ROXX</span>
-          <span class="review-summary"><span style="color:#d49b17;">★</span> 4.9 / 5 · 16 verified reviews</span>
-        </div>
-        <div class="reviews-grid">
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Prince Dinesh Pal</div><div class="review-meta">Dec 2026 · 1 Day</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">All Good</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Suhel Chogle Abdul</div><div class="review-meta">Dec 2026 · 1 Day</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">Excellent rental car service! Mr. Sachin was very cooperative and helpful. The car was in excellent condition, clean and well-maintained. Highly recomm...</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Mousuf Shaikh</div><div class="review-meta">Dec 2026 · 11 Hours</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">Good car and a very cooperative host. Got the car on time and had no issues during the trip. Would definitely book again.</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Shubham Munot</div><div class="review-meta">Nov 2026 · 19 Hours</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">Amazing experience! The car was in excellent condition, clean, and very well maintained. Had a fantastic drive and a smooth overall experience. Highl...</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Mohammad Zaid I Shaikh</div><div class="review-meta">Nov 2026 · 9 Hours</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">EXCELLENT HOST AND The host was really good, and the car was in excellent condition. The owner was extremely helpful and supportive throughout the enti...</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Guttula Karthik</div><div class="review-meta">Nov 2026 · 8 Hours</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">Great car in good condition. Very welcoming host.</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Sumedh Ambekar</div><div class="review-meta">Oct 2026 · 1 Month</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">The driving experience was really nice. And communication with Sachin was even smoother!</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Dashrathsingh H Rajput</div><div class="review-meta">Sep 2026 · 12 Hours</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">Great host! Very friendly, reliable, and a genuinely good person. Smooth experience from start to finish. Highly recommended!</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Harsh Naresh Mankar</div><div class="review-meta">Sep 2026 · 9 Hours</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">He was very polite and had kept welcoming gifts for the ride and the car gives a very premium feel too</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Harsh Naresh Mankar</div><div class="review-meta">Aug 2026 · 7 Hours</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">Rly nice experience</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Manan Anil Salvi</div><div class="review-meta">Aug 2026 · 16 Hours</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">amazing car</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Chandrashekhar Bale</div><div class="review-meta">Aug 2026 · 1 Day</div></div><div class="review-stars">★★★☆☆</div></div>
-            <p class="review-text">The car itself is brand new and runs great, but the overall experience was disappointing due to delivery issues. The host delivered the car two hours late, whi...</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Ayush Singh</div><div class="review-meta">Jul 2026 · 1 Month</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">Sachin ji ek excellent host hain. Unki Black Thar ROXX Star Edition dekhte hi premium feel deti hai. Car bilkul showroom condition mein thi—spotless, well-maintai...</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Kshitij N Jadhav</div><div class="review-meta">Jul 2026 · 15 Hours</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">Best car for trip and host was very good with helpful throughout the trip</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Thanugula Sriyagnya</div><div class="review-meta">Jul 2026 · 6 Hours</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">Very smooth experience</p>
-          </article>
-          <article class="review-card">
-            <div class="review-top"><div><div class="review-name">Kishan Santosh Singh</div><div class="review-meta">Jul 2026 · 1 Day</div></div><div class="review-stars">★★★★★</div></div>
-            <p class="review-text">Sachin is very good host and the car is very smooth and very reliable and Interioir is so clean and the host give me welcome gift is very unique car is superb rec...</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="highlights">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Why choose us</div>
-            <h2>Built for a smooth drive.</h2>
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" type="button" data-rtab="all" onclick="switchReviews('all')">All (37)</button>
+            <button class="tab-btn" type="button" data-rtab="xl6" onclick="switchReviews('xl6')">XL6 (21)</button>
+            <button class="tab-btn" type="button" data-rtab="thar" onclick="switchReviews('thar')">Thar ROXX (16)</button>
           </div>
-          <p>Flexible packages, transparent terms, and well-kept cars ready when you are.</p>
         </div>
-        <div class="highlights-grid">
-          <div class="why"><div class="why-icon">🚗</div><h3>Pickup & drop service</h3><p>Doorstep pickup and drop service available for your convenience.</p></div>
-          <div class="why"><div class="why-icon">₹</div><h3>Minimal refundable deposit</h3><p>Simple bookings with a minimal, fully refundable security deposit.</p></div>
-          <div class="why"><div class="why-icon">◷</div><h3>Hourly, weekly & monthly</h3><p>Flexible rental packages available from hourly trips to weekly and monthly plans.</p></div>
-          <div class="why"><div class="why-icon">✦</div><h3>Neat & clean interiors</h3><p>Every car is handed over with neat, clean, and fresh interiors.</p></div>
-          <div class="why"><div class="why-icon">⚡</div><h3>FASTag ready</h3><p>All our cars are FASTag ready for smooth highway toll crossings.</p></div>
-          <div class="why"><div class="why-icon">●</div><h3>Private number plates</h3><p>Drive with private (white) number plates—no commercial plates.</p></div>
-          <div class="why"><div class="why-icon">✓</div><h3>Well-maintained & smooth</h3><p>Regularly serviced vehicles that run smoothly on city roads and highways.</p></div>
+        <div class="rev-grid" id="reviewsGrid"></div>
+        <div class="show-more-wrap">
+          <button class="btn btn-ghost" type="button" id="toggleReviewsBtn" onclick="toggleMoreReviews()">Show all reviews</button>
         </div>
       </div>
     </section>
 
-    <section class="fleet">
+    <!-- Booking -->
+    <section id="contact">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">A simpler way to travel</div><h2>Your journey starts here.</h2></div><p>Get in touch with our team to discuss your trip, dates and the right car for your plans.</p></div>
-        <div class="why-grid">
-          <div class="why" style="background:#fff;"><div class="why-icon">01</div><h3>Choose your car</h3><p>Explore our available self-drive options and select the car that suits your journey.</p></div>
-          <div class="why" style="background:#fff;"><div class="why-icon">02</div><h3>Send an enquiry</h3><p>Share your travel dates and details with us through a quick WhatsApp message.</p></div>
-          <div class="why" style="background:#fff;"><div class="why-icon">03</div><h3>Confirm your booking</h3><p>We'll discuss availability, rental charges and the applicable booking requirements with you.</p></div>
+        <div class="booking-box">
+          <div>
+            <div class="eyebrow">Quick Enquiry</div>
+            <h2>Have a trip in mind?</h2>
+            <p>Pick your car, dates, and times. Your enquiry opens directly in WhatsApp for instant confirmation.</p>
+            <div class="contact-mini">
+              <div><span>WhatsApp</span><strong>+91 85915 72715</strong></div>
+              <div><span>Area</span><strong>Thane, Maharashtra</strong></div>
+              <div><span>Plans</span><strong>Hourly · Weekly · Monthly</strong></div>
+            </div>
+          </div>
+          <form id="bookingForm">
+            <div class="field full">
+              <label for="car">SELECT CAR</label>
+              <select id="car" required>
+                <option value="">Choose a car</option>
+                <option>Maruti Suzuki XL6</option>
+                <option>Mahindra Thar ROXX</option>
+                <option>Not decided yet</option>
+              </select>
+            </div>
+            <div class="field"><label for="pickup">PICK-UP DATE</label><input id="pickup" type="date" required></div>
+            <div class="field"><label for="pickupTime">PICK-UP TIME</label><input id="pickupTime" type="time" required></div>
+            <div class="field"><label for="dropoff">RETURN DATE</label><input id="dropoff" type="date" required></div>
+            <div class="field"><label for="dropoffTime">DROP TIME</label><input id="dropoffTime" type="time" required></div>
+            <div class="field"><label for="name">YOUR NAME</label><input id="name" type="text" placeholder="Enter your name" required></div>
+            <div class="field"><label for="phone">PHONE NUMBER</label><input id="phone" type="tel" placeholder="Enter mobile number" required></div>
+            <div class="field full"><label for="message">DETAILS (OPTIONAL)</label><textarea id="message" placeholder="Pickup location or destination"></textarea></div>
+            <button class="btn" type="submit">Send enquiry on WhatsApp ↗</button>
+            <p class="form-note">Enquiry only — booking is confirmed once availability and terms are agreed.</p>
+          </form>
         </div>
       </div>
     </section>
 
-    <section class="booking" id="contact">
-      <div class="wrap booking-grid">
-        <div>
-          <div class="eyebrow">Let's get you moving</div>
-          <h2>Have a trip in mind?</h2>
-          <p class="booking-copy">Tell us a little about your plan. Your enquiry will open in WhatsApp so we can help you with availability and a rental quote.</p>
-          <div class="contact-lines"><div><span>WhatsApp / Phone</span><strong>+91 85915 72715</strong></div><div><span>Service area</span><strong>Thane, Maharashtra</strong></div><div><span>Rental type</span><strong>Self-drive cars</strong></div></div>
-        </div>
-        <form id="bookingForm">
-          <div class="field full"><label for="car">SELECT A CAR</label><select id="car" required><option value="">Choose a car</option><option>Maruti Suzuki XL6</option><option>Mahindra Thar ROXX</option><option>Not decided yet</option></select></div>
-          <div class="field"><label for="pickup">PICK-UP DATE</label><input id="pickup" type="date" required></div>
-          <div class="field"><label for="pickupTime">PICK-UP TIME</label><input id="pickupTime" type="time" required></div>
-          <div class="field"><label for="dropoff">RETURN DATE</label><input id="dropoff" type="date" required></div>
-          <div class="field"><label for="dropoffTime">DROP TIME</label><input id="dropoffTime" type="time" required></div>
-          <div class="field"><label for="name">YOUR NAME</label><input id="name" type="text" placeholder="Enter your name" required></div>
-          <div class="field"><label for="phone">YOUR PHONE NUMBER</label><input id="phone" type="tel" placeholder="Enter mobile number" required></div>
-          <div class="field full"><label for="message">ADDITIONAL DETAILS (OPTIONAL)</label><textarea id="message" placeholder="Pickup location, destination or any questions"></textarea></div>
-          <button class="btn" type="submit">Send enquiry on WhatsApp <span>↗</span></button>
-          <p class="form-note">This is an enquiry only. Your booking is confirmed only after availability and terms are agreed with us.</p>
-        </form>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="wrap about-grid">
-        <div class="about-panel"><div><strong>SC.</strong><span>Drive at your own pace</span></div></div>
-        <div class="about-copy"><div class="eyebrow">About us</div><h2>Good drives begin with the right ride.</h2><p>Sachin Car Rentals offers self-drive car rental enquiries in Thane. Whether you're planning a family outing, a weekend escape or a longer road trip, explore our XL6 and Thar ROXX options and contact us to plan your rental.</p><a class="btn btn-outline" href="#contact">Talk to us <span>↗</span></a></div>
-      </div>
-    </section>
-
-    <section class="faq" id="faq">
+    <!-- Compact FAQ -->
+    <section id="faq">
       <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">A few helpful details</div><h2>Frequently asked questions.</h2></div></div>
-        <details><summary>How do I book a car?</summary><p>Choose a car, submit the enquiry form or message us on WhatsApp. We'll confirm availability and share the rental details.</p></details>
-        <details><summary>Where do you provide rentals?</summary><p>Sachin Car Rentals is based in Thane, Maharashtra. Contact us to confirm pickup and drop-off arrangements.</p></details>
-        <details><summary>What are the rental charges?</summary><p>Rental prices are currently shared on enquiry. Message us with your dates and preferred car for a quote.</p></details>
-        <details><summary>What documents or requirements are needed?</summary><p>Please contact us before booking to confirm the valid driving licence, identity verification, security deposit and other applicable requirements.</p></details>
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">FAQ</div>
+            <h2>Quick answers.</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details><summary>Do you offer pickup and drop service?</summary><p>Yes, we provide pickup and drop service for convenience. Share your location on WhatsApp to confirm.</p></details>
+          <details><summary>What are the rental packages and deposit?</summary><p>We offer hourly, weekly, and monthly packages with a minimal refundable security deposit. Message us with your dates for a quote.</p></details>
+          <details><summary>Are the cars private plate and FASTag ready?</summary><p>Yes — all our cars have private (white) number plates, neat interiors, and are FASTag ready.</p></details>
+          <details><summary>What documents are needed?</summary><p>A valid driving licence and ID verification are required. We'll share the exact checklist when you enquire.</p></details>
+        </div>
       </div>
     </section>
   </main>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button>
-    <img id="lightboxImg" src="" alt="Expanded view">
-  </div>
+  <footer>
+    <div class="wrap footer-row">
+      <div><div class="footer-brand">SACHIN CAR RENTALS</div><div>Self-drive car rentals · Thane, Maharashtra</div></div>
+      <div>© <span id="year"></span> Sachin Car Rentals</div>
+    </div>
+  </footer>
 
-  <footer><div class="wrap footer-row"><div><div class="footer-brand">SACHIN CAR RENTALS</div><div>Self-drive car rentals · Thane, Maharashtra</div></div><div>© <span id="year"></span> Sachin Car Rentals. All rights reserved.</div></div></footer>
   <a class="wa-float" href="https://wa.me/918591572715?text=Hi%20Sachin%20Car%20Rentals%2C%20I%27d%20like%20to%20enquire%20about%20a%20self-drive%20car." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <img id="lightboxImg" src="" alt="Expanded photo">
+  </div>
 
   <script>
     const whatsappNumber = "918591572715";
     document.getElementById("year").textContent = new Date().getFullYear();
 
+    // Auto-rotating hero image
+    const heroImages = ["thar-roxx-rain.png", "xl6-front-angle.png", "thar-roxx-showroom-angle.png", "xl6-action.png"];
+    let heroIdx = 0;
+    const heroSlide = document.getElementById("heroSlide");
+    setInterval(() => {
+      heroIdx = (heroIdx + 1) % heroImages.length;
+      heroSlide.style.opacity = "0";
+      setTimeout(() => {
+        heroSlide.src = heroImages[heroIdx];
+        heroSlide.style.opacity = "1";
+      }, 280);
+    }, 3800);
+
+    // Pre-select car from fleet buttons
     document.querySelectorAll("[data-car]").forEach(link => {
       link.addEventListener("click", () => {
-        const select = document.getElementById("car");
-        select.value = link.dataset.car;
+        document.getElementById("car").value = link.dataset.car;
       });
     });
 
+    // Gallery filter tabs
+    function switchGallery(cat, scroll = false) {
+      document.querySelectorAll("[data-gtab]").forEach(b => b.classList.toggle("active", b.dataset.gtab === cat));
+      document.querySelectorAll("#galleryGrid .g-item").forEach(item => {
+        item.classList.toggle("hidden", cat !== "all" && item.dataset.cat !== cat);
+      });
+      if (scroll) document.getElementById("gallery").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Lightbox
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
-    const lightboxClose = document.getElementById("lightboxClose");
-    document.querySelectorAll(".gallery-item img").forEach(img => {
-      img.addEventListener("click", () => {
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightbox.classList.add("open");
-        lightbox.setAttribute("aria-hidden", "false");
-      });
-    });
+    function openLightbox(src, alt) {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || "Car photo";
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    }
     function closeLightbox() {
       lightbox.classList.remove("open");
       lightbox.setAttribute("aria-hidden", "true");
       lightboxImg.src = "";
     }
-    lightboxClose.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", e => {
-      if (e.target === lightbox) closeLightbox();
+    document.querySelectorAll("#galleryGrid img").forEach(img => {
+      img.addEventListener("click", () => openLightbox(img.src, img.alt));
     });
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeLightbox();
+    document.querySelectorAll("[data-lightbox]").forEach(el => {
+      el.addEventListener("click", () => openLightbox(el.dataset.lightbox, el.querySelector("img").alt));
     });
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
 
+    // Reviews data + compact toggle
+    const reviewsData = [
+      { car: "xl6", label: "XL6", name: "Krishna K Chhabria", meta: "Dec 2026 · 1 Day", stars: "★★★★★", text: "If you're looking for a very well maintained and family-comfort oriented car, this is the one to go. Host is very supportive and friendly. Overall an amazing ex..." },
+      { car: "thar", label: "Thar ROXX", name: "Suhel Chogle Abdul", meta: "Dec 2026 · 1 Day", stars: "★★★★★", text: "Excellent rental car service! Mr. Sachin was very cooperative and helpful. The car was in excellent condition, clean and well-maintained. Highly recomm..." },
+      { car: "xl6", label: "XL6", name: "Deepak Ravasia", meta: "Nov 2026 · 5 Days", stars: "★★★★★", text: "Super host and car was perfect" },
+      { car: "thar", label: "Thar ROXX", name: "Mousuf Shaikh", meta: "Dec 2026 · 11 Hours", stars: "★★★★★", text: "Good car and a very cooperative host. Got the car on time and had no issues during the trip. Would definitely book again." },
+      { car: "xl6", label: "XL6", name: "Sonu Devang G K", meta: "Aug 2026 · 3 Days", stars: "★★★★★", text: "car was good well maintained we took it for 4 days host was very polite and responsive value for money it's a new car i definitely suggest everyone ..." },
+      { car: "thar", label: "Thar ROXX", name: "Dashrathsingh H Rajput", meta: "Sep 2026 · 12 Hours", stars: "★★★★★", text: "Great host! Very friendly, reliable, and a genuinely good person. Smooth experience from start to finish. Highly recommended!" },
+      { car: "xl6", label: "XL6", name: "Jayesh Sewlani", meta: "Dec 2026 · 1 Day", stars: "★★★★★", text: "Very Good in condition" },
+      { car: "xl6", label: "XL6", name: "Deepak", meta: "Aug 2026 · 1 Day", stars: "★★★★★", text: "Really very Supportive Person Mr Raj. Vehical Condition is very good." },
+      { car: "xl6", label: "XL6", name: "Deepak Kumar G", meta: "Jul 2026 · 3 Days", stars: "★★★★★", text: "he was very cool and nice to pick up and drop. the whole experience was good with the car. I was 5star Rating for this person and the car.." },
+      { car: "xl6", label: "XL6", name: "Gajanan S Hegde", meta: "Jul 2026 · 2 Days", stars: "★★★★★", text: "very well maintained car" },
+      { car: "xl6", label: "XL6", name: "Pritham Upadhye", meta: "Jul 2026 · 5 Days", stars: "★★★★★", text: "Booked the car for 5 days for a trip. Loved the experience." },
+      { car: "xl6", label: "XL6", name: "Bhoopathi Raj J", meta: "Jun 2026 · 4 Days", stars: "★★★★★", text: "it's nice car for travelling long rides and nice comfort and host is so friendly" },
+      { car: "xl6", label: "XL6", name: "Rahul Kumar", meta: "Jun 2026 · 22 Hours", stars: "★★★★★", text: "I had a great experience with this car and its owner. The vehicle was clean, well-maintained, and drove smoothly throughout the trip. Everything worked per..." },
+      { car: "xl6", label: "XL6", name: "Raghunandan B N", meta: "Jun 2026 · 1 Day", stars: "★★★★★", text: "Excellent host. Amazing experience..." },
+      { car: "xl6", label: "XL6", name: "Mohamad Junaid M", meta: "Jun 2026 · 5 Days", stars: "★★★★★", text: "The car was amazing more than expected the host was so coperative felt like we are using our own vehicle it didn't felt like we have rented it out A big kudos to Ra..." },
+      { car: "xl6", label: "XL6", name: "Namrata Kale", meta: "May 2026 · 3 Days", stars: "★★★★★", text: "It was a very smooth experience" },
+      { car: "xl6", label: "XL6", name: "Shakpa Raymond Ng", meta: "May 2026 · 5 Days", stars: "★★★★★", text: "Had a great experience renting the car from Raj, from pick up to drop off everything was dealt professionally, car was clean and well maintained, wa..." },
+      { car: "xl6", label: "XL6", name: "Dharani Dharan A", meta: "May 2026 · 2 Days", stars: "★★★★★", text: "The car was in excellent condition, it was nearly brand new. Everything was working perfectly, and we specifically wanted a 6 seater for the much better co..." },
+      { car: "xl6", label: "XL6", name: "Kartikeya Singh", meta: "Apr 2026 · 5 Days", stars: "★★★★★", text: "Raj was extremely polite and helpful. The car was in excellent condition and made our journey very comfortable. I would highly recommend this and expr..." },
+      { car: "xl6", label: "XL6", name: "Chandan Kumar G", meta: "Apr 2026 · 18 Hours", stars: "★★★★★", text: "Excellent" },
+      { car: "xl6", label: "XL6", name: "Tejas B R", meta: "Apr 2026 · 8 Hours", stars: "★★★★★", text: "Excellent" },
+      { car: "xl6", label: "XL6", name: "Sagar P Patil", meta: "Mar 2026 · 20 Hours", stars: "★★★★★", text: "car was nice and good" },
+      { car: "xl6", label: "XL6", name: "Vishal A", meta: "Feb 2026 · 1 Day", stars: "★★★★☆", text: "car was clean and well maintained over all experience was great." },
+      { car: "xl6", label: "XL6", name: "Sudheendra K", meta: "Feb 2026 · 1 Day", stars: "★★★★★", text: "Wonderful car and wonder experience with Raj" },
+      { car: "thar", label: "Thar ROXX", name: "Prince Dinesh Pal", meta: "Dec 2026 · 1 Day", stars: "★★★★★", text: "All Good" },
+      { car: "thar", label: "Thar ROXX", name: "Shubham Munot", meta: "Nov 2026 · 19 Hours", stars: "★★★★★", text: "Amazing experience! The car was in excellent condition, clean, and very well maintained. Had a fantastic drive and a smooth overall experience. Highl..." },
+      { car: "thar", label: "Thar ROXX", name: "Mohammad Zaid I Shaikh", meta: "Nov 2026 · 9 Hours", stars: "★★★★★", text: "EXCELLENT HOST AND The host was really good, and the car was in excellent condition. The owner was extremely helpful and supportive throughout the enti..." },
+      { car: "thar", label: "Thar ROXX", name: "Guttula Karthik", meta: "Nov 2026 · 8 Hours", stars: "★★★★★", text: "Great car in good condition. Very welcoming host." },
+      { car: "thar", label: "Thar ROXX", name: "Sumedh Ambekar", meta: "Oct 2026 · 1 Month", stars: "★★★★★", text: "The driving experience was really nice. And communication with Sachin was even smoother!" },
+      { car: "thar", label: "Thar ROXX", name: "Harsh Naresh Mankar", meta: "Sep 2026 · 9 Hours", stars: "★★★★★", text: "He was very polite and had kept welcoming gifts for the ride and the car gives a very premium feel too" },
+      { car: "thar", label: "Thar ROXX", name: "Harsh Naresh Mankar", meta: "Aug 2026 · 7 Hours", stars: "★★★★★", text: "Rly nice experience" },
+      { car: "thar", label: "Thar ROXX", name: "Manan Anil Salvi", meta: "Aug 2026 · 16 Hours", stars: "★★★★★", text: "amazing car" },
+      { car: "thar", label: "Thar ROXX", name: "Chandrashekhar Bale", meta: "Aug 2026 · 1 Day", stars: "★★★☆☆", text: "The car itself is brand new and runs great, but the overall experience was disappointing due to delivery issues. The host delivered the car two hours late, whi..." },
+      { car: "thar", label: "Thar ROXX", name: "Ayush Singh", meta: "Jul 2026 · 1 Month", stars: "★★★★★", text: "Sachin ji ek excellent host hain. Unki Black Thar ROXX Star Edition dekhte hi premium feel deti hai. Car bilkul showroom condition mein thi—spotless, well-maintai..." },
+      { car: "thar", label: "Thar ROXX", name: "Kshitij N Jadhav", meta: "Jul 2026 · 15 Hours", stars: "★★★★★", text: "Best car for trip and host was very good with helpful throughout the trip" },
+      { car: "thar", label: "Thar ROXX", name: "Thanugula Sriyagnya", meta: "Jul 2026 · 6 Hours", stars: "★★★★★", text: "Very smooth experience" },
+      { car: "thar", label: "Thar ROXX", name: "Kishan Santosh Singh", meta: "Jul 2026 · 1 Day", stars: "★★★★★", text: "Sachin is very good host and the car is very smooth and very reliable and Interioir is so clean and the host give me welcome gift is very unique car is superb rec..." }
+    ];
+
+    let activeReviewCat = "all";
+    let showAllReviews = false;
+
+    function renderReviews() {
+      const filtered = activeReviewCat === "all" ? reviewsData : reviewsData.filter(r => r.car === activeReviewCat);
+      const visible = showAllReviews ? filtered : filtered.slice(0, 6);
+      document.getElementById("reviewsGrid").innerHTML = visible.map(r => `
+        <article class="rev-card">
+          <div class="rev-top">
+            <div><div class="rev-name">${r.name}</div><div class="rev-meta">${r.meta}</div></div>
+            <div class="rev-stars">${r.stars}</div>
+          </div>
+          <p class="rev-text">${r.text}</p>
+          <span class="rev-tag">${r.label}</span>
+        </article>
+      `).join("");
+      const btn = document.getElementById("toggleReviewsBtn");
+      if (filtered.length <= 6) {
+        btn.classList.add("hidden");
+      } else {
+        btn.classList.remove("hidden");
+        btn.textContent = showAllReviews ? "Show fewer reviews" : `Show all ${filtered.length} reviews`;
+      }
+    }
+
+    function switchReviews(cat) {
+      activeReviewCat = cat;
+      showAllReviews = false;
+      document.querySelectorAll("[data-rtab]").forEach(b => b.classList.toggle("active", b.dataset.rtab === cat));
+      renderReviews();
+    }
+
+    function toggleMoreReviews() {
+      showAllReviews = !showAllReviews;
+      renderReviews();
+    }
+    renderReviews();
+
+    // Date & Time booking validation
     const today = new Date();
     const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split("T")[0];
     document.getElementById("pickup").min = localToday;
