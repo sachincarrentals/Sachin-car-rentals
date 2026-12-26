@@ -283,7 +283,7 @@
           <div>
             <div class="eyebrow">Thane · Self-Drive Rentals</div>
             <h1>Drive your way,<br><span>no compromises.</span></h1>
-            <p>Clean, well-maintained private-plate cars ready for hourly, weekly, or monthly trips — with doorstep pickup & drop.</p>
+            <p>Clean, well-maintained private-plate cars ready for hourly, daily, weekly, or monthly trips — with doorstep pickup & drop.</p>
             <div class="hero-actions">
               <a class="btn" href="#contact">Check availability ↗</a>
               <a class="btn btn-ghost" href="#fleet">View cars</a>
@@ -306,7 +306,7 @@
       <div class="wrap pill-row">
         <span class="pill">🚗 Pickup & drop service</span>
         <span class="pill">₹ Minimal refundable deposit</span>
-        <span class="pill">◷ Hourly, weekly & monthly</span>
+        <span class="pill">◷ Hourly, daily, weekly & monthly</span>
         <span class="pill">✦ Neat & clean interiors</span>
         <span class="pill">⚡ FASTag ready</span>
         <span class="pill">● Private number plates</span>
@@ -425,17 +425,26 @@
             <div class="contact-mini">
               <div><span>WhatsApp</span><strong>+91 85915 72715</strong></div>
               <div><span>Area</span><a href="https://maps.app.goo.gl/f6ZHrT7vgaEQxBbc8?g_st=iw" target="_blank" rel="noopener"><strong>Thane, Maharashtra — View on Google Maps ↗</strong></a></div>
-              <div><span>Plans</span><strong>Hourly · Weekly · Monthly</strong></div>
+              <div><span>Plans</span><strong>Hourly · Daily · Weekly · Monthly</strong></div>
             </div>
           </div>
           <form id="bookingForm">
-            <div class="field full">
+            <div class="field">
               <label for="car">SELECT CAR</label>
               <select id="car" required>
                 <option value="">Choose a car</option>
                 <option>Maruti Suzuki XL6</option>
                 <option>Mahindra Thar ROXX</option>
                 <option>Not decided yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="plan">BOOKING PLAN</label>
+              <select id="plan" required>
+                <option value="Daily">Daily</option>
+                <option value="Hourly">Hourly</option>
+                <option value="Weekly">Weekly</option>
+                <option value="Monthly">Monthly</option>
               </select>
             </div>
             <div class="field"><label for="pickup">PICK-UP DATE</label><input id="pickup" type="date" required></div>
@@ -463,7 +472,7 @@
         </div>
         <div class="faq-list">
           <details><summary>Do you offer pickup and drop service?</summary><p>Yes, we provide pickup and drop service for convenience. Share your location on WhatsApp to confirm.</p></details>
-          <details><summary>What are the rental packages and deposit?</summary><p>We offer hourly, weekly, and monthly packages with a minimal refundable security deposit. Message us with your dates for a quote.</p></details>
+          <details><summary>What are the rental packages and deposit?</summary><p>We offer hourly, daily, weekly, and monthly packages with a minimal refundable security deposit. Message us with your dates for a quote.</p></details>
           <details><summary>Are the cars private plate and FASTag ready?</summary><p>Yes — all our cars have private (white) number plates, neat interiors, and are FASTag ready.</p></details>
           <details><summary>What documents are needed?</summary><p>A valid driving licence and ID verification are required. We'll share the exact checklist when you enquire.</p></details>
         </div>
@@ -640,6 +649,7 @@
     document.getElementById("bookingForm").addEventListener("submit", event => {
       event.preventDefault();
       const car = document.getElementById("car").value;
+      const plan = document.getElementById("plan").value;
       const pickup = document.getElementById("pickup").value;
       const pickupTime = document.getElementById("pickupTime").value;
       const dropoff = document.getElementById("dropoff").value;
@@ -659,6 +669,7 @@
         "Hello Sachin Car Rentals! I'd like to enquire about a self-drive rental.",
         "",
         "Car: " + car,
+        "Plan: " + plan,
         "Pick-up: " + pickup + " at " + pickupTime,
         "Drop / Return: " + dropoff + " at " + dropoffTime,
         "Name: " + name,
