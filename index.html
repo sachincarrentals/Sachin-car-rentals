@@ -337,6 +337,89 @@
       .gallery-strip { grid-template-columns: repeat(2, 1fr); gap: 8px; }
       .footer-row { flex-direction: column; align-items: flex-start; }
     }
+
+    /* Aesthetic & Interactive Enhancements (v17) */
+    body {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(212, 155, 23, 0.05) 0%, transparent 32%),
+        radial-gradient(circle at 88% 12%, rgba(17, 19, 21, 0.04) 0%, transparent 28%),
+        #f7f7f5;
+    }
+    .hero-card {
+      position: relative;
+      background: linear-gradient(135deg, #16181c 0%, #0d0f12 65%, #1c1f24 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-badge-live {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(37, 211, 102, 0.14); color: #6ee7a0;
+      border: 1px solid rgba(37, 211, 102, 0.28);
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #25D366;
+      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.65); }
+      70% { box-shadow: 0 0 0 7px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+    .hero-visual {
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .hero-slide-label {
+      position: absolute; bottom: 12px; left: 12px;
+      background: rgba(17, 19, 21, 0.76); backdrop-filter: blur(8px);
+      color: #fff; padding: 5px 11px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    /* Interactive Rules Section */
+    .rules-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+    .rule-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 18px; padding: 18px; display: flex; gap: 13px; align-items: flex-start;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .rule-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(17, 19, 21, 0.06);
+      border-color: #d6d9df;
+    }
+    .rule-icon {
+      flex: 0 0 38px; height: 38px; border-radius: 12px;
+      background: #f3f4f6; display: grid; place-items: center; font-size: 17px;
+      border: 1px solid #e6e8ec;
+    }
+    .rule-card h3 { margin: 0 0 4px; font-size: 14px; font-weight: 750; letter-spacing: -0.02em; }
+    .rule-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+    /* Terms acknowledgment checkbox inside booking form */
+    .rules-check {
+      grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 8px;
+      font-size: 11px; color: #4b5158; background: #f8f9fa; border: 1px solid var(--line);
+      padding: 8px 10px; border-radius: 10px; cursor: pointer;
+    }
+    .rules-check input { width: auto; margin: 2px 0 0; accent-color: #111315; }
+    .rules-check a { text-decoration: underline; font-weight: 700; color: var(--ink); }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .rules-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .rules-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -350,6 +433,7 @@
       <nav class="navlinks">
         <a href="#fleet">Cars</a>
         <a href="#reviews">Reviews</a>
+        <a href="#rules">Rules</a>
         <a href="#faq">FAQ</a>
       </nav>
       <a class="btn" href="#contact">Book now ↗</a>
@@ -362,7 +446,8 @@
       <div class="wrap">
         <div class="hero-card">
           <div>
-            <div class="eyebrow">Thane · Self-Drive Rentals</div>
+            <div class="hero-badge-live"><span class="pulse-dot"></span>Available for booking · Thane</div>
+            <div class="eyebrow">Self-Drive Car Rentals</div>
             <h1>Drive your way,<br><span>no compromises.</span></h1>
             <p>Clean, well-maintained private-plate cars ready for hourly, daily, weekly, or monthly trips — with doorstep pickup & drop.</p>
             <div class="hero-actions">
@@ -378,6 +463,7 @@
           </div>
           <div class="hero-visual">
             <img id="heroSlide" src="thar-roxx-rain.png" alt="Sachin Car Rentals fleet showcase">
+            <span class="hero-slide-label" id="heroLabel">Mahindra Thar ROXX · Auto Diesel</span>
           </div>
         </div>
       </div>
@@ -397,7 +483,7 @@
     </div>
 
     <!-- Fleet -->
-    <section id="fleet">
+    <section id="fleet" class="reveal">
       <div class="wrap">
         <div class="sec-head">
           <div>
@@ -466,7 +552,7 @@
     </section>
 
     <!-- Tabbed Compact Reviews -->
-    <section id="reviews">
+    <section id="reviews" class="reveal">
       <div class="wrap">
         <div class="sec-head">
           <div>
@@ -488,8 +574,65 @@
       </div>
     </section>
 
+    <!-- Rental Rules -->
+    <section id="rules" class="reveal">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">Rental Guidelines</div>
+            <h2>Simple house rules.</h2>
+          </div>
+          <p>To keep every car clean, safe, and ready for the next driver, please follow these basic guidelines.</p>
+        </div>
+        <div class="rules-grid">
+          <div class="rule-card">
+            <div class="rule-icon">🚭</div>
+            <div>
+              <h3>No smoking or drinking</h3>
+              <p>Smoking and drinking are strictly prohibited inside the cars to maintain a fresh, hygienic cabin.</p>
+            </div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-icon">✨</div>
+            <div>
+              <h3>Return in original condition</h3>
+              <p>Please return the car in the same neat, clean, and undamaged condition it was handed over in.</p>
+            </div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-icon">⚖️</div>
+            <div>
+              <h3>No illegal use</h3>
+              <p>Vehicles must not be used for any illegal, restricted, or unlawful activities under any circumstances.</p>
+            </div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-icon">🔒</div>
+            <div>
+              <h3>No re-renting to others</h3>
+              <p>Sub-letting or re-renting the vehicle to a third party is not permitted. Only the verified renter may drive.</p>
+            </div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-icon">⏱️</div>
+            <div>
+              <h3>Prior notice for extensions</h3>
+              <p>Any trip extension must be informed in advance via phone call or WhatsApp text before drop time.</p>
+            </div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-icon">🪪</div>
+            <div>
+              <h3>Valid documents required</h3>
+              <p>Carry an original Driving Licence and Aadhaar/PAN card. Minimum renter age is 21+ with a refundable deposit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Booking (Compact) -->
-    <section id="contact">
+    <section id="contact" class="reveal">
       <div class="wrap">
         <div class="booking-box">
           <div>
@@ -535,6 +678,10 @@
             <div class="field"><label for="name">NAME</label><input id="name" type="text" placeholder="Your name" required></div>
             <div class="field"><label for="phone">PHONE</label><input id="phone" type="tel" placeholder="Mobile number" required></div>
             <div class="field full"><label for="message">LOCATION / NOTES (OPTIONAL)</label><input id="message" type="text" placeholder="Pickup area or destination"></div>
+            <label class="rules-check">
+              <input id="rulesAgree" type="checkbox" required>
+              <span>I agree to the <a href="#rules">rental rules</a> (no smoking/drinking, prior notice for extensions, no re-renting or illegal use).</span>
+            </label>
             <button class="btn" type="submit">Send enquiry on WhatsApp ↗</button>
             <p class="form-note">Enquiry only — confirmed on WhatsApp.</p>
           </form>
@@ -543,7 +690,7 @@
     </section>
 
     <!-- Compact FAQ -->
-    <section id="faq">
+    <section id="faq" class="reveal">
       <div class="wrap">
         <div class="sec-head">
           <div>
@@ -620,18 +767,36 @@
       }
     }
 
-    // Auto-rotating hero image
-    const heroImages = ["thar-roxx-rain.png", "xl6-front-angle.png", "thar-roxx-showroom-angle.png", "xl6-action.png"];
+    // Auto-rotating hero image with dynamic label
+    const heroSlides = [
+      { src: "thar-roxx-rain.png", label: "Mahindra Thar ROXX · Auto Diesel" },
+      { src: "xl6-front-angle.png", label: "Maruti Suzuki XL6 · 6-Seater Captain" },
+      { src: "thar-roxx-showroom-angle.png", label: "Mahindra Thar ROXX · Ventilated Seats" },
+      { src: "xl6-action.png", label: "Maruti Suzuki XL6 · Dashcam Equipped" }
+    ];
     let heroIdx = 0;
     const heroSlide = document.getElementById("heroSlide");
+    const heroLabel = document.getElementById("heroLabel");
     setInterval(() => {
-      heroIdx = (heroIdx + 1) % heroImages.length;
+      heroIdx = (heroIdx + 1) % heroSlides.length;
       heroSlide.style.opacity = "0";
       setTimeout(() => {
-        heroSlide.src = heroImages[heroIdx];
+        heroSlide.src = heroSlides[heroIdx].src;
+        if (heroLabel) heroLabel.textContent = heroSlides[heroIdx].label;
         heroSlide.style.opacity = "1";
       }, 280);
     }, 3800);
+
+    // Smooth scroll-reveal animations
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(el => revealObs.observe(el));
 
     // Pre-select car from fleet buttons
     document.querySelectorAll("[data-car]").forEach(link => {
