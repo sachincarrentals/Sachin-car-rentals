@@ -186,17 +186,27 @@
     .g-item:hover img { transform: scale(1.04); }
     .hidden { display: none !important; }
 
-    /* Interactive Reviews */
-    .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    /* Interactive Reviews (Compact Horizontal Slider) */
+    .rev-grid {
+      display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding: 4px 2px 14px; -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin; scrollbar-color: #d1d5db transparent;
+    }
+    .rev-grid::-webkit-scrollbar { height: 6px; }
+    .rev-grid::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 999px; }
     .rev-card {
+      flex: 0 0 min(320px, 84vw); scroll-snap-align: start;
       background: var(--surface); border: 1px solid var(--line);
-      border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px;
+      border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px;
     }
     .rev-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
     .rev-name { font-weight: 750; font-size: 13px; }
     .rev-meta { font-size: 11px; color: var(--muted); }
     .rev-stars { color: var(--gold); font-size: 12px; letter-spacing: 1px; white-space: nowrap; }
-    .rev-text { margin: 0; font-size: 13px; color: #3c4147; }
+    .rev-text {
+      margin: 0; font-size: 12.5px; color: #3c4147;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
     .rev-tag { align-self: flex-start; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: #f3f4f6; padding: 3px 8px; border-radius: 999px; }
     .show-more-wrap { text-align: center; margin-top: 20px; }
 
@@ -312,7 +322,7 @@
     @media (max-width: 860px) {
       .navlinks { display: none; }
       .hero-card, .booking-box { grid-template-columns: 1fr; padding: 28px; }
-      .fleet-grid, .rev-grid { grid-template-columns: 1fr; }
+      .fleet-grid { grid-template-columns: 1fr; }
       .gallery-strip { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 520px) {
@@ -468,8 +478,10 @@
           </div>
         </div>
         <div class="rev-grid" id="reviewsGrid"></div>
-        <div class="show-more-wrap">
-          <button class="btn btn-ghost" type="button" id="toggleReviewsBtn" onclick="toggleMoreReviews()">Show all reviews</button>
+        <div class="show-more-wrap" style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-ghost" type="button" style="padding:8px 14px;font-size:12px;" onclick="scrollReviews(-1)">← Prev</button>
+          <span style="font-size:11px;color:var(--muted);font-weight:600;" id="revScrollHint">Swipe to read more</span>
+          <button class="btn btn-ghost" type="button" style="padding:8px 14px;font-size:12px;" onclick="scrollReviews(1)">Next →</button>
         </div>
       </div>
     </section>
@@ -755,8 +767,8 @@
 
     function renderReviews() {
       const filtered = activeReviewCat === "all" ? reviewsData : reviewsData.filter(r => r.car === activeReviewCat);
-      const visible = showAllReviews ? filtered : filtered.slice(0, 6);
-      document.getElementById("reviewsGrid").innerHTML = visible.map(r => `
+      const grid = document.getElementById("reviewsGrid");
+      grid.innerHTML = filtered.map(r => `
         <article class="rev-card">
           <div class="rev-top">
             <div><div class="rev-name">${r.name}</div><div class="rev-meta">${r.meta}</div></div>
@@ -766,25 +778,20 @@
           <span class="rev-tag">${r.label}</span>
         </article>
       `).join("");
-      const btn = document.getElementById("toggleReviewsBtn");
-      if (filtered.length <= 6) {
-        btn.classList.add("hidden");
-      } else {
-        btn.classList.remove("hidden");
-        btn.textContent = showAllReviews ? "Show fewer reviews" : `Show all ${filtered.length} reviews`;
-      }
+      grid.scrollLeft = 0;
+      const hint = document.getElementById("revScrollHint");
+      if (hint) hint.textContent = `${filtered.length} reviews · swipe or use arrows`;
     }
 
     function switchReviews(cat) {
       activeReviewCat = cat;
-      showAllReviews = false;
       document.querySelectorAll("[data-rtab]").forEach(b => b.classList.toggle("active", b.dataset.rtab === cat));
       renderReviews();
     }
 
-    function toggleMoreReviews() {
-      showAllReviews = !showAllReviews;
-      renderReviews();
+    function scrollReviews(dir) {
+      const grid = document.getElementById("reviewsGrid");
+      grid.scrollBy({ left: dir * 340, behavior: "smooth" });
     }
     renderReviews();
 
