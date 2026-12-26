@@ -70,7 +70,10 @@
     .price small { display:block; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.1em; }
     .price strong { font-size:15px; }
     .text-link { font-size:12px; font-weight:800; border-bottom:1px solid #9da2a8; padding-bottom:3px; }
+    .gallery-subhead { margin: 36px 0 16px; font-size: 18px; letter-spacing: -.03em; }
+    .gallery-subhead:first-of-type { margin-top: 0; }
     .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .gallery-grid-2 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
     .gallery-item { position:relative; aspect-ratio:4/3; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:var(--soft); cursor:pointer; }
     .gallery-item img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease; }
     .gallery-item:hover img { transform:scale(1.04); }
@@ -131,7 +134,7 @@
       .hero-visual { min-height:290px; } .visual-card { min-height:280px; }
       .section-head { display:block; } .section-head p, .section-head .review-summary { margin-top:12px; }
       .cars, .reviews-grid, .why-grid { grid-template-columns:1fr; }
-      .gallery-grid { grid-template-columns:repeat(2,1fr); }
+      .gallery-grid, .gallery-grid-2 { grid-template-columns:repeat(2,1fr); }
       section { padding:62px 0; } .booking-grid { gap:25px; }
     }
     @media(max-width:480px) {
@@ -142,7 +145,7 @@
       h1 { font-size:48px; }
       .hero-visual { min-height:245px; } .visual-card { min-height:245px; padding:20px; }
       .car-illustration { bottom:25px; } .visual-caption { left:20px; bottom:15px; }
-      .gallery-grid { grid-template-columns:1fr; }
+      .gallery-grid, .gallery-grid-2 { grid-template-columns:1fr; }
       form { grid-template-columns:1fr; padding:20px; } .field.full,.form-note,form .btn { grid-column:1; }
       .footer-row { align-items:flex-start; flex-direction:column; }
     }
@@ -201,13 +204,7 @@
           </article>
           <article class="car-card">
             <div class="car-art"><span class="tag">Bold & adventurous</span>
-              <svg viewBox="0 0 520 220" role="img" aria-label="Stylised SUV illustration">
-                <path d="M51 137 L74 112 L113 102 L150 63 Q159 53 181 53 L375 53 Q397 53 411 72 L450 111 L482 120 Q492 125 493 145 L488 168 L35 168 L31 150 Q34 140 51 137Z" fill="#272c31" stroke="#15181c" stroke-width="3"/>
-                <path d="M166 99 L184 62 Q190 59 202 59 L271 59 L271 99Z" fill="#c5cbd1"/><path d="M283 59 L370 59 Q389 60 401 78 L418 99 L283 99Z" fill="#c5cbd1"/><path d="M278 58 V101" stroke="#737a82" stroke-width="3"/>
-                <path d="M46 137 H482" stroke="#747b83" stroke-width="3"/><rect x="39" y="124" width="37" height="13" rx="4" fill="#e7eaed"/><rect x="460" y="124" width="27" height="13" rx="4" fill="#d5dbe0"/>
-                <circle cx="137" cy="165" r="31" fill="#15181c" stroke="#9299a1" stroke-width="5"/><circle cx="137" cy="165" r="12" fill="#c8cdd2"/><circle cx="411" cy="165" r="31" fill="#15181c" stroke="#9299a1" stroke-width="5"/><circle cx="411" cy="165" r="12" fill="#c8cdd2"/>
-                <path d="M452 72 Q478 72 478 98" fill="none" stroke="#15181c" stroke-width="7"/>
-              </svg>
+              <img src="thar-roxx-rain.png" alt="Mahindra Thar ROXX self-drive rental SUV">
             </div>
             <div class="car-info"><h3>Mahindra Thar ROXX</h3><p>A bold SUV for road trips, weekend escapes and memorable drives.</p><div class="car-bottom"><div class="price"><small>Rental price</small><strong>Ask for a quote</strong></div><a class="text-link" href="#contact" data-car="Mahindra Thar ROXX">Enquire ↗</a></div></div>
           </article>
@@ -219,11 +216,13 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Maruti Suzuki XL6</div>
-            <h2>XL6 Photo Gallery.</h2>
+            <div class="eyebrow">Photo Gallery</div>
+            <h2>Explore our cars.</h2>
           </div>
           <p>Tap any photo to view it full screen.</p>
         </div>
+
+        <h3 class="gallery-subhead">Maruti Suzuki XL6</h3>
         <div class="gallery-grid">
           <div class="gallery-item"><img src="xl6-front-angle.png" alt="Maruti Suzuki XL6 front three-quarter view" loading="lazy"></div>
           <div class="gallery-item"><img src="xl6-rear-angle.png" alt="Maruti Suzuki XL6 rear three-quarter view" loading="lazy"></div>
@@ -231,6 +230,14 @@
           <div class="gallery-item"><img src="xl6-rear.png" alt="Maruti Suzuki XL6 rear view" loading="lazy"></div>
           <div class="gallery-item"><img src="xl6-side.png" alt="Maruti Suzuki XL6 side profile" loading="lazy"></div>
           <div class="gallery-item"><img src="xl6-action.png" alt="Maruti Suzuki XL6 forest action shot" loading="lazy"></div>
+        </div>
+
+        <h3 class="gallery-subhead">Mahindra Thar ROXX</h3>
+        <div class="gallery-grid-2">
+          <div class="gallery-item"><img src="thar-roxx-rain.png" alt="Mahindra Thar ROXX rainy road front shot" loading="lazy"></div>
+          <div class="gallery-item"><img src="thar-roxx-showroom-angle.png" alt="Mahindra Thar ROXX showroom front three-quarter view" loading="lazy"></div>
+          <div class="gallery-item"><img src="thar-roxx-grille-closeup.png" alt="Mahindra Thar ROXX grille and headlamp close-up" loading="lazy"></div>
+          <div class="gallery-item"><img src="thar-roxx-front.png" alt="Mahindra Thar ROXX straight-on front shot" loading="lazy"></div>
         </div>
       </div>
     </section>
