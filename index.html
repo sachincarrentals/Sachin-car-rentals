@@ -438,7 +438,9 @@
         <form id="bookingForm">
           <div class="field full"><label for="car">SELECT A CAR</label><select id="car" required><option value="">Choose a car</option><option>Maruti Suzuki XL6</option><option>Mahindra Thar ROXX</option><option>Not decided yet</option></select></div>
           <div class="field"><label for="pickup">PICK-UP DATE</label><input id="pickup" type="date" required></div>
+          <div class="field"><label for="pickupTime">PICK-UP TIME</label><input id="pickupTime" type="time" required></div>
           <div class="field"><label for="dropoff">RETURN DATE</label><input id="dropoff" type="date" required></div>
+          <div class="field"><label for="dropoffTime">DROP TIME</label><input id="dropoffTime" type="time" required></div>
           <div class="field"><label for="name">YOUR NAME</label><input id="name" type="text" placeholder="Enter your name" required></div>
           <div class="field"><label for="phone">YOUR PHONE NUMBER</label><input id="phone" type="tel" placeholder="Enter mobile number" required></div>
           <div class="field full"><label for="message">ADDITIONAL DETAILS (OPTIONAL)</label><textarea id="message" placeholder="Pickup location, destination or any questions"></textarea></div>
@@ -524,7 +526,9 @@
       event.preventDefault();
       const car = document.getElementById("car").value;
       const pickup = document.getElementById("pickup").value;
+      const pickupTime = document.getElementById("pickupTime").value;
       const dropoff = document.getElementById("dropoff").value;
+      const dropoffTime = document.getElementById("dropoffTime").value;
       const name = document.getElementById("name").value.trim();
       const phone = document.getElementById("phone").value.trim();
       const message = document.getElementById("message").value.trim();
@@ -532,12 +536,16 @@
         alert("Return date must be the same as or later than the pick-up date.");
         return;
       }
+      if (dropoff === pickup && dropoffTime <= pickupTime) {
+        alert("Drop time must be later than the pick-up time on the same day.");
+        return;
+      }
       const text = [
         "Hello Sachin Car Rentals! I'd like to enquire about a self-drive rental.",
         "",
         "Car: " + car,
-        "Pick-up date: " + pickup,
-        "Return date: " + dropoff,
+        "Pick-up: " + pickup + " at " + pickupTime,
+        "Drop / Return: " + dropoff + " at " + dropoffTime,
         "Name: " + name,
         "Phone: " + phone,
         message ? "Additional details: " + message : "",
