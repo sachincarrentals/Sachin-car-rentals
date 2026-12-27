@@ -744,6 +744,49 @@
       .ai-panel { left: 10px; right: 10px; bottom: 128px; width: auto; height: min(440px, calc(100vh - 165px)); }
     }
 
+  
+    /* Animated Boy Avatar for Chiku */
+    .chiku-avatar {
+      width: 40px; height: 40px; border-radius: 50%; flex: 0 0 40px;
+      background: radial-gradient(circle at 30% 25%, #fff5dc, #e5c38b);
+      border: 1.5px solid rgba(216, 190, 146, 0.85);
+      display: grid; place-items: center; overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+    .chiku-avatar svg { width: 36px; height: 36px; display: block; }
+    .chiku-head { transform-origin: 20px 24px; animation: chikuIdle 3.2s ease-in-out infinite; }
+    .chiku-eyes { transform-origin: 20px 19px; animation: chikuBlink 4.6s infinite; }
+    .chiku-mouth { transform-origin: 20px 26px; transition: transform 0.12s ease; }
+    .ai-panel.speaking .chiku-head { animation: chikuBounce 0.55s ease-in-out infinite; }
+    .ai-panel.speaking .chiku-mouth { animation: chikuTalk 0.28s ease-in-out infinite; }
+    .ai-fab.speaking .chiku-head { animation: chikuBounce 0.55s ease-in-out infinite; }
+    @keyframes chikuIdle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-1.2px) rotate(1.2deg); }
+    }
+    @keyframes chikuBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+    @keyframes chikuBounce {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-2.2px) rotate(1.8deg); }
+    }
+    @keyframes chikuTalk {
+      0%, 100% { transform: scaleY(0.55); }
+      50% { transform: scaleY(1.45); }
+    }
+    .ai-lang-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 12px; background: #f3efe6; border-bottom: 1px solid var(--line);
+      font-size: 11px; color: var(--muted); font-weight: 600;
+    }
+    .ai-lang-select {
+      border: 1px solid #d5cfc2; background: #fff; color: var(--ink);
+      border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 700;
+      outline: none; cursor: pointer;
+    }
+
   </style>
 </head>
 <body>
@@ -1542,13 +1585,15 @@
       window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(text), "_blank", "noopener");
     });
   
-    // Chiku AI Rental Assistant (comprehensive Q&A + voice response & mic input)
+    // Chiku AI Rental Assistant (multilingual, respectful tone, boy-child voice & animation)
     (function () {
       function initChiku() {
         var aiToggle = document.getElementById("aiToggle");
         var aiPanel = document.getElementById("aiPanel");
         var aiClose = document.getElementById("aiClose");
         var aiVoiceToggle = document.getElementById("aiVoiceToggle");
+        var aiLangSelect = document.getElementById("aiLangSelect");
+        var aiStatusText = document.getElementById("aiStatusText");
         var aiMicBtn = document.getElementById("aiMicBtn");
         var aiMessages = document.getElementById("aiMessages");
         var aiForm = document.getElementById("aiForm");
@@ -1557,13 +1602,56 @@
 
         var voiceEnabled = true;
 
+        function setSpeaking(active) {
+          aiPanel.classList.toggle("speaking", active);
+          aiToggle.classList.toggle("speaking", active);
+        }
+
         function setAIOpen(open) {
           aiPanel.classList.toggle("open", open);
           aiPanel.setAttribute("aria-hidden", open ? "false" : "true");
           if (open) aiInput.focus();
           if (!open && "speechSynthesis" in window) {
             window.speechSynthesis.cancel();
+            setSpeaking(false);
           }
+        }
+
+        function detectLang(q) {
+          var sel = aiLangSelect ? aiLangSelect.value : "auto";
+          if (sel && sel !== "auto") return sel;
+          var s = String(q || "");
+          if (/[\u0900-\u097F]/.test(s)) {
+            if (/आहे|कृपया|कसे|गाडी|भाडे|पत्ता|कुठे|धन्यवाद/.test(s)) return "mr-IN";
+            return "hi-IN";
+          }
+          if (/[\u0C80-\u0CFF]/.test(s)) return "kn-IN";
+          if (/[\u0B80-\u0BFF]/.test(s)) return "ta-IN";
+          if (/[\u0C00-\u0C7F]/.test(s)) return "te-IN";
+          if (/[\u0A80-\u0AFF]/.test(s)) return "gu-IN";
+          if (/[\u0980-\u09FF]/.test(s)) return "bn-IN";
+          if (/[\u0A00-\u0A7F]/.test(s)) return "pa-IN";
+          if (/[\u0600-\u06FF]/.test(s)) return "ar-SA";
+          var low = s.toLowerCase();
+          if (/\b(hola|precio|direccion|reservar|gracias)\b/.test(low)) return "es-ES";
+          if (/\b(bonjour|prix|adresse|reserver|merci)\b/.test(low)) return "fr-FR";
+          return "en-IN";
+        }
+
+        function pickBoyChildVoice(langCode) {
+          if (!("speechSynthesis" in window)) return null;
+          var voices = window.speechSynthesis.getVoices() || [];
+          if (!voices.length) return null;
+          var prefix = (langCode || "en-IN").split("-")[0].toLowerCase();
+          var candidates = voices.filter(function (v) {
+            return (v.lang || "").toLowerCase().indexOf(prefix) === 0;
+          });
+          if (!candidates.length) candidates = voices;
+          // Prefer younger/child/boy-sounding voices if available
+          var boyMatch = candidates.find(function (v) {
+            return /child|kid|boy|junior|rishi|aarav|daniel|google uk english male/i.test(v.name || "");
+          });
+          return boyMatch || candidates[0];
         }
 
         function stripHtml(htmlStr) {
@@ -1572,17 +1660,23 @@
           return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
         }
 
-        function speakReply(htmlText) {
+        function speakReply(htmlText, langCode) {
           if (!voiceEnabled || !("speechSynthesis" in window)) return;
           try {
             window.speechSynthesis.cancel();
             var cleanText = stripHtml(htmlText).replace(/[↗•🚭✨🔒⏱️🪪📞📍📸]/g, "");
             var utter = new SpeechSynthesisUtterance(cleanText);
-            utter.lang = "en-IN";
-            utter.rate = 1.0;
-            utter.pitch = 1.0;
+            utter.lang = langCode || "en-IN";
+            var chosen = pickBoyChildVoice(utter.lang);
+            if (chosen) utter.voice = chosen;
+            // Higher pitch + slightly brisk, cheerful cadence for a boy-child voice
+            utter.pitch = 1.48;
+            utter.rate = 1.06;
+            utter.onstart = function () { setSpeaking(true); };
+            utter.onend = function () { setSpeaking(false); };
+            utter.onerror = function () { setSpeaking(false); };
             window.speechSynthesis.speak(utter);
-          } catch (err) {}
+          } catch (err) { setSpeaking(false); }
         }
 
         function appendAIMsg(text, sender) {
@@ -1593,91 +1687,94 @@
           aiMessages.scrollTop = aiMessages.scrollHeight;
         }
 
-        function getChikuReply(q) {
+        function classifyTopic(q) {
           var t = String(q || "").toLowerCase();
+          if (/address|location|where|map|pin|kalwa|kharegaon|90 feet|pickup|drop|delivery|majiwada|ghodbunder|hiranandani|wagle|station|पत्ता|कुठे|लोकेशन|ठिकाण/.test(t)) return "address";
+          if (/insta|instagram|social|reel|page|handle|follow|@|इंस्टा/.test(t)) return "instagram";
+          if (/contact|phone|call|number|mobile|whatsapp|reach|email|talk|owner|sachin|फोन|संपर्क|नंबर/.test(t)) return "contact";
+          if (/new year|2027|offer|discount|promo|jan|ऑफर/.test(t)) return "offer";
+          if (/price|rate|cost|charge|kitna|rupee|₹|fare|rent|km|package|hourly|daily|weekly|monthly|भाडे|किंमत|रेट/.test(t)) return "price";
+          if (/avail|free|slot|calendar|today|tomorrow|weekend|book|date|उपलब्ध|बुकिंग/.test(t)) return "availability";
+          if (/thar|suv|automatic|diesel/.test(t) && !/xl6|compare|better|vs/.test(t)) return "thar";
+          if (/xl6|6 seater|six seater|family|manual|petrol|dashcam|captain/.test(t) && !/thar|compare|better|vs/.test(t)) return "xl6";
+          if (/option|fleet|cars|which car|list|available cars|feature|spec|compare|better|vs|गाडी|फीचर/.test(t)) return "fleet";
+          if (/doc|licence|license|aadhaar|pan|age|deposit|id|security|refund|कागदपत्र|डिपॉझिट/.test(t)) return "docs";
+          if (/fuel|petrol|diesel|toll|fastag|level|mileage|इंधन|टोल/.test(t)) return "fuel";
+          if (/rule|policy|policies|smoke|smoking|drink|alcohol|extend|extension|late|illegal|re-rent|sub-let|condition|damage|नियम/.test(t)) return "rules";
+          if (/review|rating|trust|safe|feedback|customer|star|रिव्ह्यू/.test(t)) return "reviews";
+          if (/hour|timing|open|time|24|night|support|वेळ/.test(t)) return "hours";
+          return "fallback";
+        }
 
-          // Greeting / identity
-          if (/^(hi|hello|hey|hii|namaste|good morning|good afternoon|good evening)/.test(t) || /who are you|your name|chiku/.test(t)) {
-            return "Hi! I’m <strong>Chiku</strong>, the AI assistant for <strong>Sachin Car Rentals</strong> in Kalwa, Thane. I can tell you our prices, address, phone number, Instagram, car options &amp; features, availability, documents, and rules!";
+        var localizedReplies = {
+          "hi-IN": {
+            address: "आदरणीय महोदय/महोदया, हमारा पता है: <strong>90 Feet Rd, Kharegaon, Kalwa, Thane, Maharashtra 400605</strong>। Thane West, Kalwa, Majiwada और Ghodbunder Road पर पिकअप व ड्रॉप उपलब्ध है। <a href='https://maps.app.goo.gl/RHa7wFjqEC1bEa2V6?g_st=ac' target='_blank' rel='noopener'>Google Maps ↗</a>",
+            contact: "कृपया हमसे संपर्क करें:<br>• <strong>फ़ोन:</strong> <a href='tel:+918591572715'>+91 85915 72715</a><br>• <strong>WhatsApp:</strong> <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>चैट करें ↗</a><br>• 24/7 सहायता उपलब्ध है।",
+            instagram: "हमारा Instagram प्रोफ़ाइल है: <strong>@sachin_car_rentals</strong>। <a href='https://www.instagram.com/sachin_car_rentals/' target='_blank' rel='noopener'>Instagram देखें ↗</a>",
+            offer: "<strong>New Year 2027 Offer (1–7 Jan):</strong> XL6 ₹3,500/24 hrs, Thar ROXX ₹7,000/24 hrs (350 KM शामिल)। <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp पर बुक करें ↗</a>",
+            price: "हमारे किराये की दरें:<br>• <strong>Maruti Suzuki XL6:</strong> ₹3,500 / 24 hrs | ₹220 / hr<br>• <strong>Mahindra Thar ROXX:</strong> ₹7,000 / 24 hrs | ₹400 / hr<br>• प्रति 24 घंटे 350 KM शामिल।",
+            availability: "कृपया <a href='#fleet'>Fleet</a> में <strong>Check Availability</strong> दबाकर लाइव कैलेंडर देखें या <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp</a> पर पुष्टि करें।",
+            thar: "<strong>Mahindra Thar ROXX:</strong> 5-सीटर ऑटोमैटिक डीज़ल SUV, वेंटिलेटेड सीट्स, फ़ॉग लाइट्स व FASTag रेडी (₹7,000 / 24 hrs)।",
+            xl6: "<strong>Maruti Suzuki XL6:</strong> 6-सीटर मैनुअल पेट्रोल कार, कैप्टन सीट्स, फ्रंट व रियर डैशकैम और फ़ॉग लाइट्स (₹3,500 / 24 hrs)।",
+            fleet: "हमारे पास दो कारें हैं: <strong>Maruti Suzuki XL6</strong> (₹3,500/24 hrs) और <strong>Mahindra Thar ROXX</strong> (₹7,000/24 hrs)। <a href='#fleet'>विवरण देखें ↗</a>",
+            docs: "आवश्यक दस्तावेज़: मूल ड्राइविंग लाइसेंस, आधार/पैन कार्ड, न्यूनतम आयु 21+ और रिफ़ंडेबल सिक्योरिटी डिपॉज़िट।",
+            fuel: "ईंधन नीति: Same-to-same (जितना ईंधन लें, उतना ही वापस करें)। FASTag टोल वास्तविक अनुसार।",
+            rules: "नियम: कार में धूम्रपान/शराब मना है, कार साफ़ व मूल स्थिति में लौटाएँ, और समय बढ़ाने की सूचना पहले दें।",
+            reviews: "हमें 37 सत्यापित समीक्षाओं में <strong>4.9★</strong> रेटिंग मिली है। <a href='#reviews'>समीक्षाएँ देखें ↗</a>",
+            hours: "हम 24 घंटे उपलब्ध हैं और सक्रिय यात्रा के दौरान 24/7 सहायता देते हैं।",
+            fallback: "मैं <strong>Chiku</strong> हूँ। कृपया पता, संपर्क, Instagram, कार फ़ीचर्स, किराया या नियमों के बारे में पूछें, या <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp पर लिखें ↗</a>।"
+          },
+          "mr-IN": {
+            address: "नमस्कार, आमचा पत्ता: <strong>90 Feet Rd, Kharegaon, Kalwa, Thane, Maharashtra 400605</strong>. ठाणे, कळवा, माजिवडा व घोडबंदर रोड येथे पिकअप व ड्रॉप उपलब्ध आहे. <a href='https://maps.app.goo.gl/RHa7wFjqEC1bEa2V6?g_st=ac' target='_blank' rel='noopener'>Google Maps ↗</a>",
+            contact: "संपर्क तपशील:<br>• <strong>फोन:</strong> <a href='tel:+918591572715'>+91 85915 72715</a><br>• <strong>WhatsApp:</strong> <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>चॅट करा ↗</a>",
+            instagram: "आमचे Instagram पेज: <strong>@sachin_car_rentals</strong>. <a href='https://www.instagram.com/sachin_car_rentals/' target='_blank' rel='noopener'>Instagram पहा ↗</a>",
+            offer: "<strong>New Year 2027 Offer (1–7 Jan):</strong> XL6 ₹3,500/24 hrs, Thar ROXX ₹7,000/24 hrs (350 KM समाविष्ट). <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp वर बुक करा ↗</a>",
+            price: "भाडे दर:<br>• <strong>XL6:</strong> ₹3,500 / 24 hrs | ₹220 / hr<br>• <strong>Thar ROXX:</strong> ₹7,000 / 24 hrs | ₹400 / hr<br>• 24 तासांत 350 KM समाविष्ट.",
+            availability: "कृपया <a href='#fleet'>Fleet</a> मधील <strong>Check Availability</strong> वर क्लिक करा किंवा <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp</a> वर विचारा.",
+            thar: "<strong>Mahindra Thar ROXX:</strong> 5-सीटर ऑटोमॅटिक डिझेल SUV, व्हेंटिलेटेड सीट्स, फॉग लाइट्स (₹7,000/24 hrs).",
+            xl6: "<strong>Maruti Suzuki XL6:</strong> 6-सीटर मॅन्युअल पेट्रोल, कॅप्टन सीट्स, फ्रंट व रियर डॅशकॅम (₹3,500/24 hrs).",
+            fleet: "आमच्याकडे <strong>Maruti Suzuki XL6</strong> आणि <strong>Mahindra Thar ROXX</strong> उपलब्ध आहेत. <a href='#fleet'>तपशील पहा ↗</a>",
+            docs: "कागदपत्रे: मूळ ड्रायव्हिंग लायसन्स, आधार/पॅन कार्ड, वय 21+ आणि परत करण्यायोग्य डिपॉझिट.",
+            fuel: "इंधन धोरण: Same-to-same. FASTag टोल प्रत्यक्षानुसार.",
+            rules: "नियम: धूम्रपान/मद्यपान सक्त मनाई, गाडी मूळ स्थितीत परत करा, आणि मुदतवाढ आधी कळवा.",
+            reviews: "37 पडताळलेल्या पुनरावलोकनांमध्ये <strong>4.9★</strong> रेटिंग. <a href='#reviews'>रिव्ह्यू पहा ↗</a>",
+            hours: "आम्ही 24 तास उपलब्ध आहोत आणि प्रवासात 24/7 मदत देतो.",
+            fallback: "मी <strong>Chiku</strong> आहे. पत्ता, संपर्क, Instagram, गाड्या, दर किंवा नियमांबद्दल विचारा, किंवा <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp वर संपर्क साधा ↗</a>."
           }
+        };
 
-          // Address / Location / Pickup & Drop
-          if (/address|location|where|map|pin|kalwa|kharegaon|90 feet|pickup|drop|delivery|majiwada|ghodbunder|hiranandani|wagle|station/.test(t)) {
-            return "<strong>Address:</strong> 90 Feet Rd, Kharegaon, Kalwa, Thane, Maharashtra 400605.<br><strong>Pickup &amp; Drop:</strong> Available across Thane West, Kalwa, Majiwada, Ghodbunder Road, Hiranandani Estate, Wagle Estate &amp; Thane Railway Station.<br><a href='https://maps.app.goo.gl/RHa7wFjqEC1bEa2V6?g_st=ac' target='_blank' rel='noopener'>Open on Google Maps ↗</a>";
-          }
+        var englishReplies = {
+          address: "With respect, our address is <strong>90 Feet Rd, Kharegaon, Kalwa, Thane, Maharashtra 400605</strong>. Pickup &amp; drop is available across Thane West, Kalwa, Majiwada, Ghodbunder Road, Hiranandani Estate, Wagle Estate &amp; Thane Station. <a href='https://maps.app.goo.gl/RHa7wFjqEC1bEa2V6?g_st=ac' target='_blank' rel='noopener'>Google Maps ↗</a>",
+          contact: "Here are our contact details:<br>• <strong>Phone:</strong> <a href='tel:+918591572715'>+91 85915 72715</a><br>• <strong>WhatsApp:</strong> <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>Chat on WhatsApp ↗</a><br>• <strong>Website:</strong> sachincarrentals.in<br>• <strong>Support:</strong> 24/7 during active trips.",
+          instagram: "You can visit our Instagram profile at <strong>@sachin_car_rentals</strong>. <a href='https://www.instagram.com/sachin_car_rentals/' target='_blank' rel='noopener'>Open Instagram ↗</a>",
+          offer: "Our <strong>New Year 2027 Special Offer (1st Jan – 7th Jan)</strong> includes XL6 at ₹3,500/24 hrs (₹220/hr) and Thar ROXX at ₹7,000/24 hrs (₹400/hr) with 350 KM included. <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>Book on WhatsApp ↗</a>",
+          price: "Our current rental rates are:<br>• <strong>Maruti Suzuki XL6:</strong> ₹3,500 / 24 hrs | ₹220 / hr<br>• <strong>Mahindra Thar ROXX:</strong> ₹7,000 / 24 hrs | ₹400 / hr<br>• 350 KM included per 24 hours.",
+          availability: "Kindly tap <strong>Check Availability</strong> on either car in the <a href='#fleet'>Fleet section ↗</a> to view live booked and open dates, or confirm with us on <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp ↗</a>.",
+          thar: "<strong>Mahindra Thar ROXX:</strong> 5-seater Automatic Diesel SUV with ventilated seats, fog lights, tools &amp; kit, and FASTag readiness (₹7,000/24 hrs).",
+          xl6: "<strong>Maruti Suzuki XL6:</strong> 6-seater Manual Petrol family cruiser with captain seats, front &amp; rear dashcams, fog lights, and FASTag readiness (₹3,500/24 hrs).",
+          fleet: "We offer <strong>Maruti Suzuki XL6</strong> (6-seater manual petrol, ₹3,500/24 hrs) and <strong>Mahindra Thar ROXX</strong> (5-seater automatic diesel SUV, ₹7,000/24 hrs). <a href='#fleet'>Explore fleet ↗</a>",
+          docs: "Required documents: Original Driving Licence, Aadhaar or PAN card, minimum age 21+, and a minimal refundable security deposit.",
+          fuel: "Fuel follows a same-to-same policy—please return the car at the same fuel level. Highway FASTag tolls are settled at actuals.",
+          rules: "House rules: No smoking or drinking inside, return in neat original condition, no illegal use or re-renting, and inform extensions in advance.",
+          reviews: "Sachin Car Rentals holds a <strong>4.9★ rating across 37 verified reviews</strong>. <a href='#reviews'>Read reviews ↗</a>",
+          hours: "We are open 24 hours with 24/7 trip support on <a href='tel:+918591572715'>+91 85915 72715</a>.",
+          fallback: "I’m <strong>Chiku</strong>, happy to help you politely in any language! Please ask about our address, contact details, Instagram, cars, features, availability, documents, or rules, or <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>message us on WhatsApp ↗</a>."
+        };
 
-          // Contact details
-          if (/contact|phone|call|number|mobile|whatsapp|reach|email|talk|owner|sachin/.test(t) && !/insta/.test(t)) {
-            return "<strong>Contact Details — Sachin Car Rentals:</strong><br>• <strong>Phone / Call:</strong> <a href='tel:+918591572715'>+91 85915 72715</a><br>• <strong>WhatsApp:</strong> <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>Chat on WhatsApp ↗</a><br>• <strong>Website:</strong> sachincarrentals.in<br>• <strong>Support:</strong> 24/7 during active trips.";
-          }
-
-          // Instagram / Social Media
-          if (/insta|instagram|social|reel|page|handle|follow|@/.test(t)) {
-            return "Follow us on Instagram for latest car photos, reels &amp; offers:<br><strong>@sachin_car_rentals</strong><br><a href='https://www.instagram.com/sachin_car_rentals/' target='_blank' rel='noopener'>Open Instagram Profile ↗</a>";
-          }
-
-          // Prices / Offers
-          if (/new year|2027|offer|discount|promo|jan/.test(t)) {
-            return "<strong>New Year 2027 Special Offer (1st Jan – 7th Jan):</strong><br>• <strong>Mahindra Thar ROXX:</strong> ₹7,000 / 24 hrs | ₹400 / hr<br>• <strong>Maruti Suzuki XL6:</strong> ₹3,500 / 24 hrs | ₹220 / hr<br>• 350 KM included per 24 hrs.<br><a href='https://wa.me/918591572715?text=Hi%20Sachin%20Car%20Rentals%2C%20I%20want%20to%20book%20the%20New%20Year%202027%20offer.' target='_blank' rel='noopener'>Book on WhatsApp ↗</a>";
-          }
-          if (/price|rate|cost|charge|kitna|rupee|₹|fare|rent|km|package|hourly|daily|weekly|monthly/.test(t)) {
-            return "<strong>Rental Rates:</strong><br>• <strong>Maruti Suzuki XL6:</strong> ₹3,500 / 24 hrs | ₹220 / hr<br>• <strong>Mahindra Thar ROXX:</strong> ₹7,000 / 24 hrs | ₹400 / hr<br>• <strong>Packages:</strong> Hourly, Daily, Weekly &amp; Monthly (350 KM included per 24 hrs).<br><a href='#contact'>Jump to booking form ↗</a>";
-          }
-
-          // Car options & features
-          if (/option|fleet|cars|which car|list|available cars|feature|spec/.test(t) && !/avail/.test(t)) {
-            return "We have <strong>2 well-maintained self-drive cars</strong>:<br>1. <strong>Maruti Suzuki XL6</strong> (6-Seater, Manual, Petrol) — Captain seats, front &amp; rear dashcams, fog lights, tools &amp; kit. (₹3,500/24 hrs)<br>2. <strong>Mahindra Thar ROXX</strong> (5-Seater, Automatic, Diesel) — Ventilated seats, fog lights, tools &amp; kit. (₹7,000/24 hrs).<br><a href='#fleet'>Explore fleet &amp; photos ↗</a>";
-          }
-          if (/thar|suv|automatic|diesel/.test(t) && !/xl6|compare|better|vs/.test(t)) {
-            return "<strong>Mahindra Thar ROXX Features:</strong><br>• 5-seater Automatic Diesel SUV<br>• Ventilated seats, fog lights, tools &amp; kit, FASTag ready<br>• Rating: <strong>4.9★ (16 reviews)</strong><br>• Rate: ₹7,000 / 24 hrs | ₹400 / hr.<br><a href='#fleet'>View photos &amp; calendar ↗</a>";
-          }
-          if (/xl6|6 seater|six seater|family|manual|petrol|dashcam|captain/.test(t) && !/thar|compare|better|vs/.test(t)) {
-            return "<strong>Maruti Suzuki XL6 Features:</strong><br>• 6-seater Manual Petrol family cruiser<br>• Captain seats, front &amp; rear dashcams, fog lights, tools &amp; kit, FASTag ready<br>• Rating: <strong>4.95★ (21 reviews)</strong><br>• Rate: ₹3,500 / 24 hrs | ₹220 / hr.<br><a href='#fleet'>View photos &amp; calendar ↗</a>";
-          }
-          if (/compare|better|suggest|recommend|vs/.test(t)) {
-            return "<strong>Quick Recommendation:</strong><br>• <strong>Family / 6 people / highway comfort:</strong> Maruti Suzuki XL6 (captain seats + dashcams, ₹3,500/24 hrs).<br>• <strong>Weekend escape / automatic SUV feel:</strong> Mahindra Thar ROXX (diesel auto + ventilated seats, ₹7,000/24 hrs).";
-          }
-
-          // Availability / Calendar
-          if (/avail|free|slot|calendar|today|tomorrow|weekend|book|date/.test(t)) {
-            return "You can check <strong>live booked &amp; open dates</strong> right here! Tap <strong>Check Availability</strong> on either car in the <a href='#fleet'>Fleet section ↗</a>, or confirm instantly on <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp ↗</a>.";
-          }
-
-          // Documents / Deposit / Age
-          if (/doc|licence|license|aadhaar|pan|age|deposit|id|security|refund/.test(t)) {
-            return "<strong>Documents &amp; Deposit:</strong><br>• Original Driving Licence<br>• Aadhaar or PAN card<br>• Minimum renter age: <strong>21+</strong><br>• Minimal <strong>refundable security deposit</strong>.";
-          }
-
-          // Fuel / FASTag / Tolls
-          if (/fuel|petrol|diesel|toll|fastag|level|mileage/.test(t)) {
-            return "<strong>Fuel &amp; FASTag Policy:</strong><br>• Fuel follows a <strong>same-to-same (level-to-level)</strong> policy — return with the same fuel level received.<br>• Both cars are <strong>FASTag ready</strong>; highway tolls are settled at actuals.";
-          }
-
-          // Rules & Policies
-          if (/rule|policy|policies|smoke|smoking|drink|alcohol|extend|extension|late|illegal|re-rent|sub-let|condition|damage/.test(t)) {
-            return "<strong>Rules &amp; Policies:</strong><br>• No smoking or drinking inside the cars<br>• Return in neat, original, undamaged condition<br>• No illegal use &amp; no re-renting to others<br>• Inform trip extensions in advance via call or WhatsApp.";
-          }
-
-          // Reviews / Rating
-          if (/review|rating|trust|safe|feedback|customer|star/.test(t)) {
-            return "Sachin Car Rentals is rated <strong>4.9★ across 37 verified reviews</strong> (XL6: 4.95★ / 21 reviews, Thar ROXX: 4.9★ / 16 reviews). <a href='#reviews'>Read driver reviews ↗</a>";
-          }
-
-          // Hours / Support
-          if (/hour|timing|open|time|24|night|support/.test(t)) {
-            return "We are <strong>open 24 hours</strong> with <strong>24/7 support</strong> during active trips. Call or WhatsApp anytime at <a href='tel:+918591572715'>+91 85915 72715</a>.";
-          }
-
-          return "I’m Chiku! I can help with <strong>address, contact details, Instagram, car options &amp; features, prices, availability, documents, fuel/FASTag, and rules</strong>. For custom requests, <a href='https://wa.me/918591572715?text=" + encodeURIComponent("Hi Sachin Car Rentals, " + q) + "' target='_blank' rel='noopener'>ask on WhatsApp ↗</a>.";
+        function getChikuReply(q) {
+          var lang = detectLang(q);
+          var topic = classifyTopic(q);
+          var pack = localizedReplies[lang] || englishReplies;
+          return { text: pack[topic] || englishReplies[topic], lang: lang };
         }
 
         window.sendQuickAI = function (text) {
           setAIOpen(true);
           appendAIMsg(text, "user");
           setTimeout(function () {
-            var ans = getChikuReply(text);
-            appendAIMsg(ans, "bot");
-            speakReply(ans);
+            var res = getChikuReply(text);
+            appendAIMsg(res.text, "bot");
+            speakReply(res.text, res.lang);
           }, 220);
         };
 
@@ -1692,19 +1789,27 @@
           aiVoiceToggle.addEventListener("click", function () {
             voiceEnabled = !voiceEnabled;
             aiVoiceToggle.textContent = voiceEnabled ? "🔊" : "🔇";
+            if (aiStatusText) {
+              aiStatusText.textContent = voiceEnabled ? "Respectful boy-voice helper · Kalwa, Thane" : "Voice muted · Kalwa, Thane";
+            }
             if (!voiceEnabled && "speechSynthesis" in window) {
               window.speechSynthesis.cancel();
+              setSpeaking(false);
             }
           });
+        }
+        if (aiLangSelect && "speechSynthesis" in window) {
+          window.speechSynthesis.onvoiceschanged = function () {};
         }
         if (aiMicBtn) {
           var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
           if (SpeechRec) {
             var rec = new SpeechRec();
-            rec.lang = "en-IN";
             rec.interimResults = false;
             aiMicBtn.addEventListener("click", function () {
               try {
+                var sel = aiLangSelect ? aiLangSelect.value : "auto";
+                rec.lang = (sel && sel !== "auto") ? sel : "en-IN";
                 aiMicBtn.textContent = "⏺️";
                 rec.start();
               } catch (e) {
@@ -1741,17 +1846,67 @@
 
   <!-- Chiku AI Rental Assistant -->
   <button class="ai-fab" type="button" id="aiToggle" aria-label="Open Chiku AI Assistant">
-    <span class="ai-dot"></span>
+    <span class="chiku-avatar" style="width:28px;height:28px;flex:0 0 28px;"><svg viewBox="0 0 40 40" aria-hidden="true">
+  <g class="chiku-head">
+    <!-- Shirt / collar -->
+    <path d="M8 39c1.5-6.2 6-9.2 12-9.2s10.5 3 12 9.2" fill="#2c534b"/>
+    <path d="M16 30.2l4 4.2 4-4.2" fill="#d8be92"/>
+    <!-- Ears -->
+    <circle cx="9.2" cy="21" r="2.6" fill="#f3c69f"/>
+    <circle cx="30.8" cy="21" r="2.6" fill="#f3c69f"/>
+    <!-- Face -->
+    <rect x="10.5" y="10.5" width="19" height="20.5" rx="9.5" fill="#f6cda8"/>
+    <!-- Rosy cheeks -->
+    <circle cx="14.2" cy="23.2" r="1.6" fill="#e89b8b" opacity="0.55"/>
+    <circle cx="25.8" cy="23.2" r="1.6" fill="#e89b8b" opacity="0.55"/>
+    <!-- Eyes -->
+    <g class="chiku-eyes">
+      <circle cx="15.8" cy="19.8" r="1.8" fill="#13201e"/>
+      <circle cx="24.2" cy="19.8" r="1.8" fill="#13201e"/>
+      <circle cx="16.4" cy="19.1" r="0.65" fill="#fff"/>
+      <circle cx="24.8" cy="19.1" r="0.65" fill="#fff"/>
+    </g>
+    <!-- Friendly smile / mouth -->
+    <path class="chiku-mouth" d="M16.5 25.4c1.3 2.1 5.7 2.1 7 0c-1.2 0.7-5.8 0.7-7 0z" fill="#9e4d45"/>
+    <!-- Boyish swept hair -->
+    <path d="M9.8 18.5c0-6.8 4.4-11.2 10.6-11.2c6.5 0 10.4 4.3 10.4 11.1c-1.8-3.4-4.6-4.8-7.6-5.2c-2.2-0.3-3.6 1.2-5.4 2.3c-2.2 1.3-5.4 2.1-8 3z" fill="#1b2624"/>
+  </g>
+</svg></span>
     <span>Ask Chiku</span>
   </button>
 
   <aside class="ai-panel" id="aiPanel" aria-hidden="true" aria-label="Chiku — Sachin Car Rentals AI Assistant">
     <div class="ai-head">
       <div class="ai-head-info">
-        <img src="logo.png" alt="Chiku AI">
+        <div class="chiku-avatar"><svg viewBox="0 0 40 40" aria-hidden="true">
+  <g class="chiku-head">
+    <!-- Shirt / collar -->
+    <path d="M8 39c1.5-6.2 6-9.2 12-9.2s10.5 3 12 9.2" fill="#2c534b"/>
+    <path d="M16 30.2l4 4.2 4-4.2" fill="#d8be92"/>
+    <!-- Ears -->
+    <circle cx="9.2" cy="21" r="2.6" fill="#f3c69f"/>
+    <circle cx="30.8" cy="21" r="2.6" fill="#f3c69f"/>
+    <!-- Face -->
+    <rect x="10.5" y="10.5" width="19" height="20.5" rx="9.5" fill="#f6cda8"/>
+    <!-- Rosy cheeks -->
+    <circle cx="14.2" cy="23.2" r="1.6" fill="#e89b8b" opacity="0.55"/>
+    <circle cx="25.8" cy="23.2" r="1.6" fill="#e89b8b" opacity="0.55"/>
+    <!-- Eyes -->
+    <g class="chiku-eyes">
+      <circle cx="15.8" cy="19.8" r="1.8" fill="#13201e"/>
+      <circle cx="24.2" cy="19.8" r="1.8" fill="#13201e"/>
+      <circle cx="16.4" cy="19.1" r="0.65" fill="#fff"/>
+      <circle cx="24.8" cy="19.1" r="0.65" fill="#fff"/>
+    </g>
+    <!-- Friendly smile / mouth -->
+    <path class="chiku-mouth" d="M16.5 25.4c1.3 2.1 5.7 2.1 7 0c-1.2 0.7-5.8 0.7-7 0z" fill="#9e4d45"/>
+    <!-- Boyish swept hair -->
+    <path d="M9.8 18.5c0-6.8 4.4-11.2 10.6-11.2c6.5 0 10.4 4.3 10.4 11.1c-1.8-3.4-4.6-4.8-7.6-5.2c-2.2-0.3-3.6 1.2-5.4 2.3c-2.2 1.3-5.4 2.1-8 3z" fill="#1b2624"/>
+  </g>
+</svg></div>
         <div>
           <strong>Chiku · AI Assistant</strong>
-          <span>Voice &amp; text help · Kalwa, Thane</span>
+          <span id="aiStatusText">Respectful boy-voice helper · Kalwa, Thane</span>
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:6px;">
@@ -1759,9 +1914,27 @@
         <button class="ai-close" type="button" id="aiClose" aria-label="Close Chiku">×</button>
       </div>
     </div>
+    <div class="ai-lang-bar">
+      <span>Language / Voice:</span>
+      <select class="ai-lang-select" id="aiLangSelect" aria-label="Select Chiku language">
+        <option value="auto">Auto-Detect (Any Language)</option>
+        <option value="en-IN">English (India)</option>
+        <option value="hi-IN">हिन्दी (Hindi)</option>
+        <option value="mr-IN">मराठी (Marathi)</option>
+        <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+        <option value="ta-IN">தமிழ் (Tamil)</option>
+        <option value="te-IN">తెలుగు (Telugu)</option>
+        <option value="gu-IN">ગુજરાતી (Gujarati)</option>
+        <option value="bn-IN">বাংলা (Bengali)</option>
+        <option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option>
+        <option value="es-ES">Español</option>
+        <option value="fr-FR">Français</option>
+        <option value="ar-SA">العربية</option>
+      </select>
+    </div>
     <div class="ai-body" id="aiMessages">
       <div class="ai-msg bot">
-        Hi! I’m <strong>Chiku</strong>, your AI assistant for <strong>Sachin Car Rentals</strong>. Ask me anything about our <strong>address, contact details, Instagram, car options, features, prices, availability, documents, or rules</strong> — by typing or tapping the mic!
+        Namaste! I’m <strong>Chiku</strong>. It is a pleasure to help you with <strong>Sachin Car Rentals</strong>. Please feel free to ask in any language about our address, contact details, Instagram, car options, features, availability, documents, or rules.
       </div>
     </div>
     <div class="ai-chips">
@@ -1776,7 +1949,7 @@
     </div>
     <form class="ai-form" id="aiForm">
       <button class="ai-send" type="button" id="aiMicBtn" title="Speak your question" aria-label="Speak your question" style="background:var(--bg);color:var(--ink);border:1px solid #dedcd4;padding:0 11px;">🎤</button>
-      <input type="text" id="aiInput" placeholder="Ask Chiku anything..." autocomplete="off">
+      <input type="text" id="aiInput" placeholder="Ask Chiku in any language..." autocomplete="off">
       <button class="ai-send" type="submit">Send</button>
     </form>
   </aside>
