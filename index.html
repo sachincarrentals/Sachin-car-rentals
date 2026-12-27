@@ -659,159 +659,149 @@
       .cal-frame-wrap { height: 360px; }
     }
   
-    /* Smart AI Assistant Widget */
+    /* Chiku AI — Smart Full-Body Animated Assistant (v41) */
     .ai-fab {
       position: fixed; left: 20px; bottom: 20px; z-index: 65; pointer-events: auto;
-      display: inline-flex; align-items: center; gap: 9px;
-      background: linear-gradient(135deg, #162421 0%, #0f1917 100%);
-      color: #f1e5cd; border: 1px solid rgba(181, 141, 82, 0.55);
-      padding: 11px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      cursor: pointer; box-shadow: 0 12px 28px rgba(19, 32, 30, 0.28);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, #162421 0%, #0f1917 65%, #203732 100%);
+      color: #f6e7c8; border: 1.5px solid rgba(216, 190, 146, 0.65);
+      padding: 8px 18px 8px 8px; border-radius: 999px; font-size: 13.5px; font-weight: 800;
+      cursor: pointer; box-shadow: 0 14px 32px rgba(19, 32, 30, 0.34);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
     }
-    .ai-fab:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgba(19, 32, 30, 0.34); }
-    .ai-fab .ai-dot {
-      width: 9px; height: 9px; border-radius: 50%; background: #25D366;
-      box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.22);
+    .ai-fab:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 18px 38px rgba(19, 32, 30, 0.42); }
+    .ai-fab-avatar {
+      width: 38px; height: 38px; border-radius: 50%; flex: 0 0 38px;
+      background: radial-gradient(circle at 30% 25%, #fff8e8, #e6c68f);
+      border: 1.5px solid #d8be92; display: grid; place-items: center; overflow: hidden;
     }
-    .ai-panel {
-      position: fixed; left: 20px; bottom: 78px; z-index: 60;
-      width: min(365px, calc(100vw - 28px)); height: min(500px, calc(100vh - 110px));
-      background: var(--surface); border: 1px solid rgba(19, 32, 30, 0.14);
-      border-radius: 22px; box-shadow: 0 24px 60px rgba(10, 16, 15, 0.26);
-      display: none; flex-direction: column; overflow: hidden;
+    .ai-fab-avatar svg { width: 34px; height: 34px; display: block; }
+    .ai-fab-status {
+      width: 8px; height: 8px; border-radius: 50%; background: #25D366;
+      box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.24);
+      animation: chikuPulse 2s infinite;
     }
-    .ai-panel.open { display: flex; animation: fadeSlide 0.22s ease; }
-    .ai-head {
-      background: linear-gradient(135deg, #162421 0%, #0e1715 100%);
-      color: #fff; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .ai-head-info { display: flex; align-items: center; gap: 10px; }
-    .ai-head-info img {
-      width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
-      background: #fff; border: 1px solid rgba(181, 141, 82, 0.5);
-    }
-    .ai-head-info strong { display: block; font-size: 13.5px; line-height: 1.2; }
-    .ai-head-info span { font-size: 11px; color: #b9ccc7; }
-    .ai-close {
-      background: rgba(255,255,255,0.12); color: #fff; border: 0;
-      width: 30px; height: 30px; border-radius: 50%; font-size: 18px;
-      cursor: pointer; display: grid; place-items: center;
-    }
-    .ai-body {
-      flex: 1; overflow-y: auto; padding: 14px; background: #f8f6f2;
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .ai-msg {
-      max-width: 86%; padding: 9px 12px; border-radius: 14px;
-      font-size: 12.5px; line-height: 1.48; word-wrap: break-word;
-    }
-    .ai-msg.bot {
-      align-self: flex-start; background: #fff; color: var(--ink);
-      border: 1px solid var(--line); border-bottom-left-radius: 4px;
-    }
-    .ai-msg.user {
-      align-self: flex-end; background: var(--brand); color: #fff;
-      border-bottom-right-radius: 4px;
-    }
-    .ai-msg a { color: var(--sage); font-weight: 700; text-decoration: underline; }
-    .ai-chips {
-      display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px;
-      background: #fff; border-top: 1px solid var(--line);
-    }
-    .ai-chip {
-      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
-      padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
-      cursor: pointer; transition: all 0.15s ease;
-    }
-    .ai-chip:hover { background: var(--accent-soft); border-color: rgba(181, 141, 82, 0.45); }
-    .ai-form {
-      display: flex; gap: 8px; padding: 10px 12px; background: #fff;
-      border-top: 1px solid var(--line); border-radius: 0;
-    }
-    .ai-form input {
-      flex: 1; border: 1px solid #dedcd4; border-radius: 999px;
-      padding: 8px 14px; font-size: 12.5px; outline: none;
-    }
-    .ai-form input:focus { border-color: var(--sage); }
-    .ai-send {
-      background: var(--brand); color: #fff; border: 0;
-      padding: 0 15px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-      cursor: pointer;
-    }
-    @media (max-width: 560px) {
-      .ai-fab { left: 12px; bottom: 76px; padding: 10px 14px; font-size: 12.5px; }
-      .ai-panel { left: 10px; right: 10px; bottom: 128px; width: auto; height: min(440px, calc(100vh - 165px)); }
+    @keyframes chikuPulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.25); }
+      50% { box-shadow: 0 0 0 6px rgba(37, 211, 102, 0.05); }
     }
 
-  
-    /* Animated Boy Avatar for Chiku */
-    .chiku-avatar {
-      width: 40px; height: 40px; border-radius: 50%; flex: 0 0 40px;
-      background: radial-gradient(circle at 30% 25%, #fff5dc, #e5c38b);
-      border: 1.5px solid rgba(216, 190, 146, 0.85);
-      display: grid; place-items: center; overflow: hidden;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    /* Smart Panel (Glass + Soft Modern AI UI) */
+    .ai-panel {
+      position: fixed; left: 20px; bottom: 82px; z-index: 66;
+      width: min(392px, calc(100vw - 24px)); height: min(585px, calc(100vh - 108px));
+      background: #fbfaf7; border: 1px solid rgba(19, 32, 30, 0.11);
+      border-radius: 26px; box-shadow: 0 28px 72px rgba(10, 16, 15, 0.28);
+      display: none; flex-direction: column; overflow: hidden;
     }
-    .chiku-avatar svg { width: 36px; height: 36px; display: block; }
-    .chiku-head { transform-origin: 20px 24px; animation: chikuIdle 3.2s ease-in-out infinite; }
-    .chiku-eyes { transform-origin: 20px 19px; animation: chikuBlink 4.6s infinite; }
-    .chiku-mouth { transform-origin: 20px 26px; transition: transform 0.12s ease; }
-    .ai-panel.speaking .chiku-head { animation: chikuBounce 0.55s ease-in-out infinite; }
-    .ai-panel.speaking .chiku-mouth { animation: chikuTalk 0.28s ease-in-out infinite; }
-    .ai-fab.speaking .chiku-head { animation: chikuBounce 0.55s ease-in-out infinite; }
-    @keyframes chikuIdle {
+    .ai-panel.open { display: flex; animation: chikuPanelIn 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes chikuPanelIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .ai-head {
+      background: linear-gradient(135deg, #162421 0%, #0e1816 55%, #1d322d 100%);
+      color: #fff; padding: 12px 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .ai-head-info { display: flex; align-items: center; gap: 10px; }
+    .ai-head-info strong { display: block; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    .ai-head-actions { display: flex; align-items: center; gap: 6px; }
+    .ai-icon-btn {
+      background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.14);
+      width: 31px; height: 31px; border-radius: 50%; font-size: 14px;
+      cursor: pointer; display: grid; place-items: center; text-decoration: none;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+    .ai-icon-btn:hover { background: rgba(255,255,255,0.24); transform: translateY(-1px); }
+    .ai-icon-btn.call-btn { background: #25D366; border-color: #25D366; }
+
+    /* Joyful Full-Body Animated Boy Stage */
+    .chiku-stage {
+      background: linear-gradient(180deg, #f3ede0 0%, #faf8f2 100%);
+      border-bottom: 1px solid rgba(19, 32, 30, 0.08);
+      padding: 8px 14px; display: flex; align-items: center; gap: 12px;
+      position: relative; overflow: hidden;
+    }
+    .chiku-stage::after {
+      content: ""; position: absolute; right: -20px; top: -20px;
+      width: 90px; height: 90px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(181, 141, 82, 0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .chiku-fullbody-wrap {
+      width: 72px; height: 84px; flex: 0 0 72px;
+      display: grid; place-items: center; position: relative;
+    }
+    .chiku-fullbody-wrap svg { width: 70px; height: 82px; display: block; overflow: visible; }
+    .chiku-shadow { transform-origin: 40px 88px; animation: chikuShadow 2.4s ease-in-out infinite; }
+    .chiku-body-group { transform-origin: 40px 82px; animation: chikuJoyIdle 2.4s ease-in-out infinite; }
+    .chiku-arm-wave { transform-origin: 54px 48px; animation: chikuWave 2.8s ease-in-out infinite; }
+    .chiku-arm-left { transform-origin: 26px 48px; animation: chikuArmBob 2.4s ease-in-out infinite; }
+    .chiku-eyes { transform-origin: 40px 26px; animation: chikuBlink 4.4s infinite; }
+    .chiku-mouth { transform-origin: 40px 33px; }
+    .chiku-sparkle { animation: chikuSparkle 2.2s ease-in-out infinite; }
+    .ai-panel.speaking .chiku-body-group { animation: chikuTalkBounce 0.48s ease-in-out infinite; }
+    .ai-panel.speaking .chiku-mouth { animation: chikuTalkMouth 0.24s ease-in-out infinite; }
+    .ai-panel.speaking .chiku-arm-wave { animation: chikuExcitedWave 0.6s ease-in-out infinite; }
+    @keyframes chikuJoyIdle {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-1.2px) rotate(1.2deg); }
+      50% { transform: translateY(-3px) rotate(0.8deg); }
+    }
+    @keyframes chikuShadow {
+      0%, 100% { transform: scaleX(1); opacity: 0.22; }
+      50% { transform: scaleX(0.86); opacity: 0.14; }
+    }
+    @keyframes chikuWave {
+      0%, 60%, 100% { transform: rotate(0deg); }
+      15% { transform: rotate(-28deg); }
+      30% { transform: rotate(-6deg); }
+      45% { transform: rotate(-24deg); }
+    }
+    @keyframes chikuExcitedWave {
+      0%, 100% { transform: rotate(-8deg); }
+      50% { transform: rotate(-34deg); }
+    }
+    @keyframes chikuArmBob {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(6deg); }
     }
     @keyframes chikuBlink {
-      0%, 92%, 100% { transform: scaleY(1); }
-      95% { transform: scaleY(0.1); }
+      0%, 91%, 100% { transform: scaleY(1); }
+      94.5% { transform: scaleY(0.1); }
     }
-    @keyframes chikuBounce {
-      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
-      50% { transform: translateY(-2.2px) rotate(1.8deg); }
+    @keyframes chikuTalkBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3.5px); }
     }
-    @keyframes chikuTalk {
+    @keyframes chikuTalkMouth {
       0%, 100% { transform: scaleY(0.55); }
-      50% { transform: scaleY(1.45); }
+      50% { transform: scaleY(1.55); }
     }
-    .ai-lang-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 6px 12px; background: #f3efe6; border-bottom: 1px solid var(--line);
-      font-size: 11px; color: var(--muted); font-weight: 600;
+    @keyframes chikuSparkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .chiku-stage-copy { flex: 1; min-width: 0; position: relative; z-index: 1; }
+    .chiku-stage-copy strong { display: block; font-size: 13px; color: var(--ink); margin-bottom: 2px; }
+    .chiku-stage-copy span { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+    .chiku-lang-row {
+      margin-top: 6px; display: flex; align-items: center; gap: 6px;
     }
     .ai-lang-select {
       border: 1px solid #d5cfc2; background: #fff; color: var(--ink);
-      border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 700;
-      outline: none; cursor: pointer;
+      border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 700;
+      outline: none; cursor: pointer; max-width: 170px;
     }
 
-  
-    /* Gemini-Style Chiku Experience */
-    .ai-panel {
-      border-radius: 26px;
-      border: 1px solid rgba(19, 32, 30, 0.1);
-      box-shadow: 0 24px 64px rgba(10, 16, 15, 0.22);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
-    }
-    .ai-head {
-      background: linear-gradient(135deg, #162421 0%, #101b19 60%, #1c312c 100%);
-      padding: 14px 16px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
+    /* Smart Chat Canvas */
     .ai-body {
-      background: #faf9f6;
-      padding: 16px 14px;
-      gap: 12px;
-      scroll-behavior: smooth;
+      flex: 1; overflow-y: auto; padding: 14px; background: #fbfaf7;
+      display: flex; flex-direction: column; gap: 11px; scroll-behavior: smooth;
     }
     .ai-msg {
-      max-width: 88%;
-      padding: 11px 14px;
-      border-radius: 18px;
-      font-size: 13px;
-      line-height: 1.55;
+      max-width: 90%; padding: 10px 13px; border-radius: 18px;
+      font-size: 12.8px; line-height: 1.52; word-wrap: break-word;
       box-shadow: 0 2px 8px rgba(19, 32, 30, 0.04);
       animation: chikuMsgIn 0.22s ease;
     }
@@ -820,28 +810,40 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .ai-msg.bot {
-      background: #ffffff;
-      border: 1px solid rgba(19, 32, 30, 0.08);
-      border-bottom-left-radius: 6px;
+      align-self: flex-start; background: #fff; color: var(--ink);
+      border: 1px solid rgba(19, 32, 30, 0.08); border-bottom-left-radius: 5px;
     }
     .ai-msg.user {
-      background: linear-gradient(135deg, #1b2e2a 0%, #13201e 100%);
-      color: #fff;
-      border-bottom-right-radius: 6px;
+      align-self: flex-end; background: linear-gradient(135deg, #1b2e2a 0%, #13201e 100%);
+      color: #fff; border-bottom-right-radius: 5px;
     }
-    .ai-msg-actions {
-      display: flex; align-items: center; gap: 6px; margin-top: 7px;
+    .ai-msg a { color: var(--sage); font-weight: 700; text-decoration: underline; }
+
+    /* Smart Cards inside Chat */
+    .chiku-card {
+      margin-top: 8px; background: #f6f4ef; border: 1px solid rgba(19, 32, 30, 0.09);
+      border-radius: 13px; padding: 9px 11px; display: grid; gap: 5px; font-size: 12px;
     }
+    .chiku-card-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .chiku-card-row strong { color: var(--ink); }
+    .chiku-card-cta {
+      margin-top: 6px; display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; background: var(--brand); color: #fff !important; text-decoration: none !important;
+      padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    }
+    .chiku-card-cta.wa { background: #25D366; }
+
+    .ai-msg-actions { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
     .ai-mini-btn {
       border: 1px solid rgba(19, 32, 30, 0.1); background: #f6f4ef; color: #40504d;
-      padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700;
+      padding: 2px 9px; border-radius: 999px; font-size: 10px; font-weight: 700;
       cursor: pointer; transition: all 0.15s ease;
     }
-    .ai-mini-btn:hover { background: #eae5d8; color: var(--ink); }
+    .ai-mini-btn:hover { background: #eae4d6; color: var(--ink); }
     .ai-typing {
       display: inline-flex; align-items: center; gap: 4px; padding: 10px 14px;
       background: #fff; border: 1px solid rgba(19, 32, 30, 0.08);
-      border-radius: 18px; border-bottom-left-radius: 6px; align-self: flex-start;
+      border-radius: 18px; border-bottom-left-radius: 5px; align-self: flex-start;
     }
     .ai-typing span {
       width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
@@ -853,27 +855,46 @@
       0%, 80%, 100% { transform: scale(0.65); opacity: 0.45; }
       40% { transform: scale(1.1); opacity: 1; }
     }
-    .ai-suggestions {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; align-self: flex-start;
+    .ai-chips {
+      display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px;
+      padding: 8px 12px; background: #fff; border-top: 1px solid rgba(19, 32, 30, 0.07);
+      scrollbar-width: none;
     }
+    .ai-chips::-webkit-scrollbar { display: none; }
+    .ai-chip {
+      flex: 0 0 auto; border: 1px solid rgba(19, 32, 30, 0.1); background: #f6f4ef; color: var(--ink);
+      padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
+    }
+    .ai-chip:hover { background: var(--accent-soft); border-color: rgba(181, 141, 82, 0.5); }
+    .ai-chip.call-chip { background: #e9f8ef; border-color: #25D366; color: #14532d; }
+    .ai-suggestions { display: flex; flex-wrap: wrap; gap: 6px; align-self: flex-start; }
+
     .ai-form {
-      background: #fff; padding: 10px 12px; gap: 8px;
-      border-top: 1px solid rgba(19, 32, 30, 0.08);
+      display: flex; align-items: center; gap: 7px; padding: 10px 12px;
+      background: #fff; border-top: 1px solid rgba(19, 32, 30, 0.08); border-radius: 0;
     }
     .ai-form input {
-      background: #f6f4ef; border: 1px solid transparent; padding: 9px 14px;
-      transition: all 0.18s ease;
+      flex: 1; background: #f6f4ef; border: 1px solid transparent; border-radius: 999px;
+      padding: 9px 14px; font-size: 12.5px; outline: none; transition: all 0.18s ease;
     }
-    .ai-form input:focus {
-      background: #fff; border-color: var(--sage);
-      box-shadow: 0 0 0 3px rgba(56, 100, 91, 0.12);
+    .ai-form input:focus { background: #fff; border-color: var(--sage); box-shadow: 0 0 0 3px rgba(56, 100, 91, 0.12); }
+    .ai-mic {
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid #dedcd4;
+      background: #f6f4ef; color: var(--ink); cursor: pointer; display: grid; place-items: center; font-size: 14px;
     }
+    .ai-mic.listening { background: #fee2e2; border-color: #ef4444; animation: chikuPulse 1s infinite; }
     .ai-send {
       background: linear-gradient(135deg, #1b2e2a 0%, #13201e 100%);
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      color: #fff; border: 0; padding: 0 16px; height: 36px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; transition: transform 0.15s ease;
     }
     .ai-send:hover { transform: scale(1.03); }
 
+    @media (max-width: 560px) {
+      .ai-fab { left: 12px; bottom: 76px; padding: 6px 14px 6px 6px; font-size: 12.5px; }
+      .ai-panel { left: 10px; right: 10px; bottom: 130px; width: auto; height: min(500px, calc(100vh - 155px)); border-radius: 22px; }
+    }
   </style>
 </head>
 <body>
@@ -1672,15 +1693,17 @@
       window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(text), "_blank", "noopener");
     });
   
-    // Chiku AI Rental Assistant (multilingual, respectful tone, boy-child voice & animation)
+    // Chiku Smart AI Assistant (v41 — Full-body animated boy, fare calculator, smart cards, multilingual, soothing voice)
     (function () {
       function initChiku() {
         var aiToggle = document.getElementById("aiToggle");
         var aiPanel = document.getElementById("aiPanel");
         var aiClose = document.getElementById("aiClose");
         var aiVoiceToggle = document.getElementById("aiVoiceToggle");
+        var aiClearBtn = document.getElementById("aiClearBtn");
         var aiLangSelect = document.getElementById("aiLangSelect");
-        var aiStatusText = document.getElementById("aiStatusText");
+        var chikuMood = document.getElementById("chikuMood");
+        var chikuSub = document.getElementById("chikuSub");
         var aiMicBtn = document.getElementById("aiMicBtn");
         var aiMessages = document.getElementById("aiMessages");
         var aiForm = document.getElementById("aiForm");
@@ -1691,7 +1714,7 @@
 
         function setSpeaking(active) {
           aiPanel.classList.toggle("speaking", active);
-          aiToggle.classList.toggle("speaking", active);
+          if (chikuMood) chikuMood.textContent = active ? "Chiku is speaking..." : "Hello! I’m Chiku";
         }
 
         function setAIOpen(open) {
@@ -1717,28 +1740,19 @@
           if (/[\u0C00-\u0C7F]/.test(s)) return "te-IN";
           if (/[\u0A80-\u0AFF]/.test(s)) return "gu-IN";
           if (/[\u0980-\u09FF]/.test(s)) return "bn-IN";
-          if (/[\u0A00-\u0A7F]/.test(s)) return "pa-IN";
-          if (/[\u0600-\u06FF]/.test(s)) return "ar-SA";
-          var low = s.toLowerCase();
-          if (/\b(hola|precio|direccion|reservar|gracias)\b/.test(low)) return "es-ES";
-          if (/\b(bonjour|prix|adresse|reserver|merci)\b/.test(low)) return "fr-FR";
           return "en-IN";
         }
 
-        function pickBoyChildVoice(langCode) {
+        function pickVoice(langCode) {
           if (!("speechSynthesis" in window)) return null;
           var voices = window.speechSynthesis.getVoices() || [];
           if (!voices.length) return null;
           var prefix = (langCode || "en-IN").split("-")[0].toLowerCase();
-          var candidates = voices.filter(function (v) {
-            return (v.lang || "").toLowerCase().indexOf(prefix) === 0;
-          });
+          var candidates = voices.filter(function (v) { return (v.lang || "").toLowerCase().indexOf(prefix) === 0; });
           if (!candidates.length) candidates = voices;
-          // Prefer warm, soothing, authoritative voices
-          var calmMatch = candidates.find(function (v) {
-            return /rishi|daniel|google uk english male|samantha|moira|tessa|karen|veena|lekha/i.test(v.name || "");
-          });
-          return calmMatch || candidates[0];
+          return candidates.find(function (v) {
+            return /rishi|daniel|google uk english male|samantha|moira|tessa|veena|lekha/i.test(v.name || "");
+          }) || candidates[0];
         }
 
         function stripHtml(htmlStr) {
@@ -1751,179 +1765,183 @@
           if (!voiceEnabled || !("speechSynthesis" in window)) return;
           try {
             window.speechSynthesis.cancel();
-            var cleanText = stripHtml(htmlText).replace(/[↗•🚭✨🔒⏱️🪪📞📍📸]/g, "");
-            var utter = new SpeechSynthesisUtterance(cleanText);
-            utter.lang = langCode || "en-IN";
-            var chosen = pickBoyChildVoice(utter.lang);
-            if (chosen) utter.voice = chosen;
-            // Soothing yet authoritative cadence
-            utter.pitch = 0.96;
-            utter.rate = 0.94;
-            utter.onstart = function () { setSpeaking(true); };
-            utter.onend = function () { setSpeaking(false); };
-            utter.onerror = function () { setSpeaking(false); };
-            window.speechSynthesis.speak(utter);
+            var clean = stripHtml(htmlText).replace(/[↗•🚭✨🔒⏱️🪪📞📍📸💰🧮🚘📅]/g, "");
+            var u = new SpeechSynthesisUtterance(clean);
+            u.lang = langCode || "en-IN";
+            var chosen = pickVoice(u.lang);
+            if (chosen) u.voice = chosen;
+            u.pitch = 0.96;
+            u.rate = 0.94;
+            u.onstart = function () { setSpeaking(true); };
+            u.onend = function () { setSpeaking(false); };
+            u.onerror = function () { setSpeaking(false); };
+            window.speechSynthesis.speak(u);
           } catch (err) { setSpeaking(false); }
         }
 
-        function appendAIMsg(text, sender) {
-          var div = document.createElement("div");
-          div.className = "ai-msg " + sender;
-          div.innerHTML = text;
-          aiMessages.appendChild(div);
-          aiMessages.scrollTop = aiMessages.scrollHeight;
+        function smartFareCalc(q) {
+          var t = q.toLowerCase();
+          var numMatch = t.match(/(\d+)\s*(day|days|din|hr|hrs|hour|hours|ghanta)/);
+          if (!numMatch) return null;
+          var n = parseInt(numMatch[1], 10);
+          if (!n || n <= 0) return null;
+          var isHour = /hr|hour|ghanta/.test(numMatch[2]);
+          var wantThar = /thar|suv|auto|diesel/.test(t);
+          var wantXl6 = /xl6|6|six|family|petrol|manual/.test(t);
+          var xl6Total = isHour ? n * 220 : n * 3500;
+          var tharTotal = isHour ? n * 400 : n * 7000;
+          var unit = isHour ? (n + " hr" + (n > 1 ? "s" : "")) : (n + " day" + (n > 1 ? "s" : ""));
+          var kmNote = isHour ? "Fuel same-to-same" : (n * 350) + " KM included";
+          var rows = "";
+          if (wantXl6 && !wantThar) {
+            rows = "<div class='chiku-card-row'><span>Maruti Suzuki XL6 (" + unit + ")</span><strong>₹" + xl6Total.toLocaleString("en-IN") + "</strong></div>";
+          } else if (wantThar && !wantXl6) {
+            rows = "<div class='chiku-card-row'><span>Mahindra Thar ROXX (" + unit + ")</span><strong>₹" + tharTotal.toLocaleString("en-IN") + "</strong></div>";
+          } else {
+            rows = "<div class='chiku-card-row'><span>Maruti Suzuki XL6 (" + unit + ")</span><strong>₹" + xl6Total.toLocaleString("en-IN") + "</strong></div>" +
+                   "<div class='chiku-card-row'><span>Mahindra Thar ROXX (" + unit + ")</span><strong>₹" + tharTotal.toLocaleString("en-IN") + "</strong></div>";
+          }
+          var waTxt = encodeURIComponent("Hi Sachin Car Rentals, I want an estimate/booking for " + unit + ".");
+          return "Here is your instant fare estimate:<div class='chiku-card'>" + rows +
+            "<div style='font-size:11px;color:#5a6764;'>" + kmNote + " · Security deposit refundable</div>" +
+            "<a class='chiku-card-cta wa' href='https://wa.me/918591572715?text=" + waTxt + "' target='_blank' rel='noopener'>Confirm on WhatsApp ↗</a></div>";
         }
 
         function classifyTopic(q) {
           var t = String(q || "").toLowerCase();
-          if (/address|location|where|map|pin|kalwa|kharegaon|90 feet|pickup|drop|delivery|majiwada|ghodbunder|hiranandani|wagle|station|पत्ता|कुठे|लोकेशन|ठिकाण/.test(t)) return "address";
-          if (/insta|instagram|social|reel|page|handle|follow|@|इंस्टा/.test(t)) return "instagram";
           if (/^(call now|dial|call us|call)$/i.test(t) || /make a call|direct call|call directly/.test(t)) return "directcall";
-          if (/contact|phone|call|number|mobile|whatsapp|reach|email|talk|owner|sachin|फोन|संपर्क|नंबर/.test(t)) return "contact";
+          if (/estimate|calc|calculate|total|for\s+\d+\s*(day|hr|hour)/.test(t) && /\d+/.test(t)) return "calc";
+          if (/address|location|where|map|pin|kalwa|kharegaon|90 feet|pickup|drop|delivery|majiwada|ghodbunder|hiranandani|wagle|station|पत्ता|कुठे|लोकेशन/.test(t)) return "address";
+          if (/insta|instagram|social|reel|handle|follow|@|इंस्टा/.test(t)) return "instagram";
+          if (/contact|phone|call|number|mobile|whatsapp|reach|owner|sachin|फोन|संपर्क/.test(t)) return "contact";
           if (/new year|2027|offer|discount|promo|jan|ऑफर/.test(t)) return "offer";
           if (/price|rate|cost|charge|kitna|rupee|₹|fare|rent|km|package|hourly|daily|weekly|monthly|भाडे|किंमत|रेट/.test(t)) return "price";
           if (/avail|free|slot|calendar|today|tomorrow|weekend|book|date|उपलब्ध|बुकिंग/.test(t)) return "availability";
-          if (/thar|suv|automatic|diesel/.test(t) && !/xl6|compare|better|vs/.test(t)) return "thar";
-          if (/xl6|6 seater|six seater|family|manual|petrol|dashcam|captain/.test(t) && !/thar|compare|better|vs/.test(t)) return "xl6";
-          if (/option|fleet|cars|which car|list|available cars|feature|spec|compare|better|vs|गाडी|फीचर/.test(t)) return "fleet";
+          if (/compare|better|suggest|recommend|vs/.test(t)) return "compare";
+          if (/thar|suv|automatic|diesel/.test(t)) return "thar";
+          if (/xl6|6 seater|six seater|family|manual|petrol|dashcam|captain/.test(t)) return "xl6";
+          if (/option|fleet|cars|which car|list|feature|spec|गाडी|फीचर/.test(t)) return "fleet";
           if (/doc|licence|license|aadhaar|pan|age|deposit|id|security|refund|कागदपत्र|डिपॉझिट/.test(t)) return "docs";
           if (/fuel|petrol|diesel|toll|fastag|level|mileage|इंधन|टोल/.test(t)) return "fuel";
-          if (/rule|policy|policies|smoke|smoking|drink|alcohol|extend|extension|late|illegal|re-rent|sub-let|condition|damage|नियम/.test(t)) return "rules";
-          if (/review|rating|trust|safe|feedback|customer|star|रिव्ह्यू/.test(t)) return "reviews";
+          if (/rule|policy|policies|smoke|smoking|drink|alcohol|extend|extension|late|illegal|re-rent|condition|damage|नियम/.test(t)) return "rules";
+          if (/review|rating|trust|safe|feedback|star|रिव्ह्यू/.test(t)) return "reviews";
           if (/hour|timing|open|time|24|night|support|वेळ/.test(t)) return "hours";
           return "fallback";
         }
 
-        var localizedReplies = {
-          "hi-IN": {
-            address: "आदरणीय महोदय/महोदया, हमारा पता है: <strong>90 Feet Rd, Kharegaon, Kalwa, Thane, Maharashtra 400605</strong>। Thane West, Kalwa, Majiwada और Ghodbunder Road पर पिकअप व ड्रॉप उपलब्ध है। <a href='https://maps.app.goo.gl/RHa7wFjqEC1bEa2V6?g_st=ac' target='_blank' rel='noopener'>Google Maps ↗</a>",
-            directcall: "तुरंत कॉल करने के लिए नीचे टैप करें: <br><a href='tel:+918591572715'>📞 +91 85915 72715 पर कॉल करें ↗</a>",
-            contact: "कृपया हमसे संपर्क करें:<br>• <strong>फ़ोन:</strong> <a href='tel:+918591572715'>+91 85915 72715</a><br>• <strong>WhatsApp:</strong> <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>चैट करें ↗</a><br>• 24/7 सहायता उपलब्ध है।",
-            instagram: "हमारा Instagram प्रोफ़ाइल है: <strong>@sachin_car_rentals</strong>। <a href='https://www.instagram.com/sachin_car_rentals/' target='_blank' rel='noopener'>Instagram देखें ↗</a>",
-            offer: "<strong>New Year 2027 Offer (1–7 Jan):</strong> XL6 ₹3,500/24 hrs, Thar ROXX ₹7,000/24 hrs (350 KM शामिल)। <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp पर बुक करें ↗</a>",
-            price: "हमारे किराये की दरें:<br>• <strong>Maruti Suzuki XL6:</strong> ₹3,500 / 24 hrs | ₹220 / hr<br>• <strong>Mahindra Thar ROXX:</strong> ₹7,000 / 24 hrs | ₹400 / hr<br>• प्रति 24 घंटे 350 KM शामिल।",
-            availability: "कृपया <a href='#fleet'>Fleet</a> में <strong>Check Availability</strong> दबाकर लाइव कैलेंडर देखें या <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp</a> पर पुष्टि करें।",
-            thar: "<strong>Mahindra Thar ROXX:</strong> 5-सीटर ऑटोमैटिक डीज़ल SUV, वेंटिलेटेड सीट्स, फ़ॉग लाइट्स व FASTag रेडी (₹7,000 / 24 hrs)।",
-            xl6: "<strong>Maruti Suzuki XL6:</strong> 6-सीटर मैनुअल पेट्रोल कार, कैप्टन सीट्स, फ्रंट व रियर डैशकैम और फ़ॉग लाइट्स (₹3,500 / 24 hrs)।",
-            fleet: "हमारे पास दो कारें हैं: <strong>Maruti Suzuki XL6</strong> (₹3,500/24 hrs) और <strong>Mahindra Thar ROXX</strong> (₹7,000/24 hrs)। <a href='#fleet'>विवरण देखें ↗</a>",
-            docs: "आवश्यक दस्तावेज़: मूल ड्राइविंग लाइसेंस, आधार/पैन कार्ड, न्यूनतम आयु 21+ और रिफ़ंडेबल सिक्योरिटी डिपॉज़िट।",
-            fuel: "ईंधन नीति: Same-to-same (जितना ईंधन लें, उतना ही वापस करें)। FASTag टोल वास्तविक अनुसार।",
-            rules: "नियम: कार में धूम्रपान/शराब मना है, कार साफ़ व मूल स्थिति में लौटाएँ, और समय बढ़ाने की सूचना पहले दें।",
-            reviews: "हमें 37 सत्यापित समीक्षाओं में <strong>4.9★</strong> रेटिंग मिली है। <a href='#reviews'>समीक्षाएँ देखें ↗</a>",
-            hours: "हम 24 घंटे उपलब्ध हैं और सक्रिय यात्रा के दौरान 24/7 सहायता देते हैं।",
-            fallback: "मैं <strong>Chiku</strong> हूँ। कृपया पता, संपर्क, Instagram, कार फ़ीचर्स, किराया या नियमों के बारे में पूछें, या <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp पर लिखें ↗</a>।"
-          },
-          "mr-IN": {
-            address: "नमस्कार, आमचा पत्ता: <strong>90 Feet Rd, Kharegaon, Kalwa, Thane, Maharashtra 400605</strong>. ठाणे, कळवा, माजिवडा व घोडबंदर रोड येथे पिकअप व ड्रॉप उपलब्ध आहे. <a href='https://maps.app.goo.gl/RHa7wFjqEC1bEa2V6?g_st=ac' target='_blank' rel='noopener'>Google Maps ↗</a>",
-            directcall: "थेट कॉल करण्यासाठी खाली टॅप करा: <br><a href='tel:+918591572715'>📞 +91 85915 72715 वर कॉल करा ↗</a>",
-            contact: "संपर्क तपशील:<br>• <strong>फोन:</strong> <a href='tel:+918591572715'>+91 85915 72715</a><br>• <strong>WhatsApp:</strong> <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>चॅट करा ↗</a>",
-            instagram: "आमचे Instagram पेज: <strong>@sachin_car_rentals</strong>. <a href='https://www.instagram.com/sachin_car_rentals/' target='_blank' rel='noopener'>Instagram पहा ↗</a>",
-            offer: "<strong>New Year 2027 Offer (1–7 Jan):</strong> XL6 ₹3,500/24 hrs, Thar ROXX ₹7,000/24 hrs (350 KM समाविष्ट). <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp वर बुक करा ↗</a>",
-            price: "भाडे दर:<br>• <strong>XL6:</strong> ₹3,500 / 24 hrs | ₹220 / hr<br>• <strong>Thar ROXX:</strong> ₹7,000 / 24 hrs | ₹400 / hr<br>• 24 तासांत 350 KM समाविष्ट.",
-            availability: "कृपया <a href='#fleet'>Fleet</a> मधील <strong>Check Availability</strong> वर क्लिक करा किंवा <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp</a> वर विचारा.",
-            thar: "<strong>Mahindra Thar ROXX:</strong> 5-सीटर ऑटोमॅटिक डिझेल SUV, व्हेंटिलेटेड सीट्स, फॉग लाइट्स (₹7,000/24 hrs).",
-            xl6: "<strong>Maruti Suzuki XL6:</strong> 6-सीटर मॅन्युअल पेट्रोल, कॅप्टन सीट्स, फ्रंट व रियर डॅशकॅम (₹3,500/24 hrs).",
-            fleet: "आमच्याकडे <strong>Maruti Suzuki XL6</strong> आणि <strong>Mahindra Thar ROXX</strong> उपलब्ध आहेत. <a href='#fleet'>तपशील पहा ↗</a>",
-            docs: "कागदपत्रे: मूळ ड्रायव्हिंग लायसन्स, आधार/पॅन कार्ड, वय 21+ आणि परत करण्यायोग्य डिपॉझिट.",
-            fuel: "इंधन धोरण: Same-to-same. FASTag टोल प्रत्यक्षानुसार.",
-            rules: "नियम: धूम्रपान/मद्यपान सक्त मनाई, गाडी मूळ स्थितीत परत करा, आणि मुदतवाढ आधी कळवा.",
-            reviews: "37 पडताळलेल्या पुनरावलोकनांमध्ये <strong>4.9★</strong> रेटिंग. <a href='#reviews'>रिव्ह्यू पहा ↗</a>",
-            hours: "आम्ही 24 तास उपलब्ध आहोत आणि प्रवासात 24/7 मदत देतो.",
-            fallback: "मी <strong>Chiku</strong> आहे. पत्ता, संपर्क, Instagram, गाड्या, दर किंवा नियमांबद्दल विचारा, किंवा <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp वर संपर्क साधा ↗</a>."
-          }
+        var hiPack = {
+          address: "हमारा पता: <strong>90 Feet Rd, Kharegaon, Kalwa, Thane 400605</strong>। Kalwa, Thane West, Majiwada व Ghodbunder Road पर पिकअप/ड्रॉप उपलब्ध है।<div class='chiku-card'><a class='chiku-card-cta' href='https://maps.app.goo.gl/RHa7wFjqEC1bEa2V6?g_st=ac' target='_blank' rel='noopener'>Google Maps खोलें ↗</a></div>",
+          directcall: "कॉल कनेक्ट कर रहे हैं...<div class='chiku-card'><a class='chiku-card-cta wa' href='tel:+918591572715'>📞 +91 85915 72715 पर कॉल करें</a></div>",
+          contact: "संपर्क विवरण:<div class='chiku-card'><div class='chiku-card-row'><span>फ़ोन</span><strong>+91 85915 72715</strong></div><div class='chiku-card-row'><span>सहायता</span><strong>24/7 (Active Trips)</strong></div><a class='chiku-card-cta wa' href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp चैट ↗</a></div>",
+          price: "हमारी दरें:<div class='chiku-card'><div class='chiku-card-row'><span>Maruti Suzuki XL6</span><strong>₹3,500/24h · ₹220/h</strong></div><div class='chiku-card-row'><span>Mahindra Thar ROXX</span><strong>₹7,000/24h · ₹400/h</strong></div><div style='font-size:11px;color:#5a6764;'>350 KM / 24 hrs शामिल</div></div>",
+          docs: "आवश्यक दस्तावेज़: मूल ड्राइविंग लाइसेंस, आधार/पैन कार्ड, आयु 21+ और रिफ़ंडेबल सिक्योरिटी डिपॉज़िट।"
+        };
+        var mrPack = {
+          address: "आमचा पत्ता: <strong>90 Feet Rd, Kharegaon, Kalwa, Thane 400605</strong>. ठाणे, कळवा, माजिवडा व घोडबंदर रोड येथे पिकअप/ड्रॉप उपलब्ध आहे.<div class='chiku-card'><a class='chiku-card-cta' href='https://maps.app.goo.gl/RHa7wFjqEC1bEa2V6?g_st=ac' target='_blank' rel='noopener'>Google Maps पहा ↗</a></div>",
+          directcall: "कॉल जोडत आहोत...<div class='chiku-card'><a class='chiku-card-cta wa' href='tel:+918591572715'>📞 +91 85915 72715 वर कॉल करा</a></div>",
+          contact: "संपर्क तपशील:<div class='chiku-card'><div class='chiku-card-row'><span>फोन</span><strong>+91 85915 72715</strong></div><a class='chiku-card-cta wa' href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp चॅट ↗</a></div>",
+          price: "भाडे दर:<div class='chiku-card'><div class='chiku-card-row'><span>Maruti Suzuki XL6</span><strong>₹3,500/24h · ₹220/h</strong></div><div class='chiku-card-row'><span>Mahindra Thar ROXX</span><strong>₹7,000/24h · ₹400/h</strong></div></div>",
+          docs: "कागदपत्रे: मूळ ड्रायव्हिंग लायसन्स, आधार/पॅन कार्ड, वय 21+ आणि परत करण्यायोग्य डिपॉझिट."
+        };
+        var enPack = {
+          address: "Our base is <strong>90 Feet Rd, Kharegaon, Kalwa, Thane 400605</strong>. Doorstep pickup &amp; drop is available across Thane West, Kalwa, Majiwada, Ghodbunder Road, Hiranandani Estate &amp; Thane Station.<div class='chiku-card'><a class='chiku-card-cta' href='https://maps.app.goo.gl/RHa7wFjqEC1bEa2V6?g_st=ac' target='_blank' rel='noopener'>Open Google Maps ↗</a></div>",
+          directcall: "Opening the dialer for Sachin Car Rentals:<div class='chiku-card'><a class='chiku-card-cta wa' href='tel:+918591572715'>📞 Call +91 85915 72715</a></div>",
+          contact: "Reach Sachin Car Rentals anytime:<div class='chiku-card'><div class='chiku-card-row'><span>Phone</span><strong>+91 85915 72715</strong></div><div class='chiku-card-row'><span>Instagram</span><strong>@sachin_car_rentals</strong></div><div class='chiku-card-row'><span>Support</span><strong>24/7 during trips</strong></div><a class='chiku-card-cta wa' href='https://wa.me/918591572715' target='_blank' rel='noopener'>Chat on WhatsApp ↗</a></div>",
+          instagram: "Follow <strong>@sachin_car_rentals</strong> for reels, car updates &amp; offers.<div class='chiku-card'><a class='chiku-card-cta' href='https://www.instagram.com/sachin_car_rentals/' target='_blank' rel='noopener'>Open Instagram ↗</a></div>",
+          offer: "<strong>New Year 2027 Special Offer (Jan 1 – Jan 7)</strong><div class='chiku-card'><div class='chiku-card-row'><span>Mahindra Thar ROXX</span><strong>₹7,000/24h · ₹400/h</strong></div><div class='chiku-card-row'><span>Maruti Suzuki XL6</span><strong>₹3,500/24h · ₹220/h</strong></div><div style='font-size:11px;color:#5a6764;'>350 KM included per 24 hrs</div><a class='chiku-card-cta wa' href='https://wa.me/918591572715?text=Hi%20Sachin%20Car%20Rentals%2C%20I%20want%20to%20book%20the%20New%20Year%202027%20offer.' target='_blank' rel='noopener'>Lock Offer on WhatsApp ↗</a></div>",
+          price: "Transparent self-drive rates:<div class='chiku-card'><div class='chiku-card-row'><span>Maruti Suzuki XL6</span><strong>₹3,500/24h · ₹220/h</strong></div><div class='chiku-card-row'><span>Mahindra Thar ROXX</span><strong>₹7,000/24h · ₹400/h</strong></div><div style='font-size:11px;color:#5a6764;'>350 KM included per 24 hrs · Minimal refundable deposit</div></div>",
+          availability: "Tap <strong>Check Availability</strong> on either car in the Fleet section to see the live Google Calendar, or confirm your slot right now:<div class='chiku-card'><a class='chiku-card-cta wa' href='https://wa.me/918591572715?text=Hi%2C%20please%20share%20car%20availability.' target='_blank' rel='noopener'>Check on WhatsApp ↗</a></div>",
+          compare: "Here’s a quick comparison:<div class='chiku-card'><div class='chiku-card-row'><span><strong>XL6</strong> (6-seat · Manual · Petrol)</span><strong>₹3,500/24h</strong></div><div style='font-size:11px;color:#5a6764;'>Best for families, captain seats &amp; front/rear dashcams</div><div class='chiku-card-row' style='margin-top:4px;'><span><strong>Thar ROXX</strong> (5-seat · Auto · Diesel)</span><strong>₹7,000/24h</strong></div><div style='font-size:11px;color:#5a6764;'>Best for weekend SUV trips &amp; ventilated seats</div></div>",
+          thar: "<strong>Mahindra Thar ROXX</strong> — 5-seater Automatic Diesel SUV with ventilated seats, fog lights, tools &amp; kit, and FASTag ready. Rated <strong>4.9★ (16 reviews)</strong>.<div class='chiku-card'><div class='chiku-card-row'><span>24 Hours / Hourly</span><strong>₹7,000 / ₹400</strong></div><a class='chiku-card-cta' href='#fleet'>View Photos &amp; Calendar ↗</a></div>",
+          xl6: "<strong>Maruti Suzuki XL6</strong> — 6-seater Manual Petrol cruiser with captain seats, front &amp; rear dashcams, fog lights, and FASTag ready. Rated <strong>4.95★ (21 reviews)</strong>.<div class='chiku-card'><div class='chiku-card-row'><span>24 Hours / Hourly</span><strong>₹3,500 / ₹220</strong></div><a class='chiku-card-cta' href='#fleet'>View Photos &amp; Calendar ↗</a></div>",
+          fleet: "We have 2 well-maintained cars ready in Kalwa, Thane:<div class='chiku-card'><div class='chiku-card-row'><span>Maruti Suzuki XL6</span><strong>₹3,500/24h</strong></div><div class='chiku-card-row'><span>Mahindra Thar ROXX</span><strong>₹7,000/24h</strong></div><a class='chiku-card-cta' href='#fleet'>Open Fleet Gallery ↗</a></div>",
+          docs: "Required documents:<div class='chiku-card'><div>• Original Driving Licence</div><div>• Aadhaar or PAN card</div><div>• Minimum age: <strong>21+</strong></div><div>• Minimal refundable security deposit</div></div>",
+          fuel: "Fuel follows a <strong>same-to-same</strong> policy (return at the same fuel level received). Both cars are <strong>FASTag ready</strong>; highway tolls are settled at actuals.",
+          rules: "Simple house rules:<div class='chiku-card'><div>• No smoking or drinking inside</div><div>• Return in neat, original condition</div><div>• No illegal use or re-renting</div><div>• Inform extensions in advance</div></div>",
+          reviews: "Sachin Car Rentals is rated <strong>4.9★ across 37 verified reviews</strong> (XL6: 4.95★, Thar ROXX: 4.9★). <a href='#reviews'>Read reviews ↗</a>",
+          hours: "We are open <strong>24 hours</strong> with active trip support anytime on <a href='tel:+918591572715'>+91 85915 72715</a>.",
+          fallback: "I’m <strong>Chiku</strong>! Try asking <em>“Estimate fare for 2 days XL6”</em>, <em>“Compare XL6 vs Thar ROXX”</em>, or tap below to connect directly:<div class='chiku-card'><a class='chiku-card-cta wa' href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp Sachin Car Rentals ↗</a></div>"
         };
 
-        var englishReplies = {
-          address: "With respect, our address is <strong>90 Feet Rd, Kharegaon, Kalwa, Thane, Maharashtra 400605</strong>. Pickup &amp; drop is available across Thane West, Kalwa, Majiwada, Ghodbunder Road, Hiranandani Estate, Wagle Estate &amp; Thane Station. <a href='https://maps.app.goo.gl/RHa7wFjqEC1bEa2V6?g_st=ac' target='_blank' rel='noopener'>Google Maps ↗</a>",
-          directcall: "Tap below to call Sachin Car Rentals directly:<br><a href='tel:+918591572715'>📞 Call +91 85915 72715 ↗</a>",
-          contact: "Here are our contact details:<br>• <strong>Phone:</strong> <a href='tel:+918591572715'>+91 85915 72715</a><br>• <strong>WhatsApp:</strong> <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>Chat on WhatsApp ↗</a><br>• <strong>Website:</strong> sachincarrentals.in<br>• <strong>Support:</strong> 24/7 during active trips.",
-          instagram: "You can visit our Instagram profile at <strong>@sachin_car_rentals</strong>. <a href='https://www.instagram.com/sachin_car_rentals/' target='_blank' rel='noopener'>Open Instagram ↗</a>",
-          offer: "Our <strong>New Year 2027 Special Offer (1st Jan – 7th Jan)</strong> includes XL6 at ₹3,500/24 hrs (₹220/hr) and Thar ROXX at ₹7,000/24 hrs (₹400/hr) with 350 KM included. <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>Book on WhatsApp ↗</a>",
-          price: "Our current rental rates are:<br>• <strong>Maruti Suzuki XL6:</strong> ₹3,500 / 24 hrs | ₹220 / hr<br>• <strong>Mahindra Thar ROXX:</strong> ₹7,000 / 24 hrs | ₹400 / hr<br>• 350 KM included per 24 hours.",
-          availability: "Kindly tap <strong>Check Availability</strong> on either car in the <a href='#fleet'>Fleet section ↗</a> to view live booked and open dates, or confirm with us on <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp ↗</a>.",
-          thar: "<strong>Mahindra Thar ROXX:</strong> 5-seater Automatic Diesel SUV with ventilated seats, fog lights, tools &amp; kit, and FASTag readiness (₹7,000/24 hrs).",
-          xl6: "<strong>Maruti Suzuki XL6:</strong> 6-seater Manual Petrol family cruiser with captain seats, front &amp; rear dashcams, fog lights, and FASTag readiness (₹3,500/24 hrs).",
-          fleet: "We offer <strong>Maruti Suzuki XL6</strong> (6-seater manual petrol, ₹3,500/24 hrs) and <strong>Mahindra Thar ROXX</strong> (5-seater automatic diesel SUV, ₹7,000/24 hrs). <a href='#fleet'>Explore fleet ↗</a>",
-          docs: "Required documents: Original Driving Licence, Aadhaar or PAN card, minimum age 21+, and a minimal refundable security deposit.",
-          fuel: "Fuel follows a same-to-same policy—please return the car at the same fuel level. Highway FASTag tolls are settled at actuals.",
-          rules: "House rules: No smoking or drinking inside, return in neat original condition, no illegal use or re-renting, and inform extensions in advance.",
-          reviews: "Sachin Car Rentals holds a <strong>4.9★ rating across 37 verified reviews</strong>. <a href='#reviews'>Read reviews ↗</a>",
-          hours: "We are open 24 hours with 24/7 trip support on <a href='tel:+918591572715'>+91 85915 72715</a>.",
-          fallback: "I’m <strong>Chiku</strong>, happy to help you politely in any language! Please ask about our address, contact details, Instagram, cars, features, availability, documents, or rules, or <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>message us on WhatsApp ↗</a>."
-        };
-
-        function getChikuReply(q) {
-          var lang = detectLang(q);
-          var topic = classifyTopic(q);
-          var pack = localizedReplies[lang] || englishReplies;
-          return { text: pack[topic] || englishReplies[topic], lang: lang };
-        }
-
-        var followUpsMap = {
-          price: ["Check availability", "Documents required", "Call now"],
-          offer: ["Check availability", "XL6 vs Thar ROXX", "Call now"],
-          fleet: ["What are the prices?", "Check availability", "Documents required"],
-          xl6: ["What are the prices?", "Check availability", "Compare XL6 vs Thar"],
-          thar: ["What are the prices?", "Check availability", "Compare XL6 vs Thar"],
-          address: ["Pickup and drop areas", "Contact details", "Call now"],
+        var followUps = {
+          price: ["Estimate fare for 2 days", "Compare XL6 vs Thar ROXX", "Call now"],
+          calc: ["Check availability", "Documents required", "Call now"],
+          offer: ["Check availability", "Compare XL6 vs Thar ROXX", "Call now"],
+          fleet: ["What are the prices?", "Compare XL6 vs Thar ROXX", "Check availability"],
+          compare: ["What are the prices?", "Check availability", "Call now"],
+          xl6: ["Estimate fare for 2 days XL6", "Check availability", "Call now"],
+          thar: ["Estimate fare for 2 days Thar", "Check availability", "Call now"],
+          address: ["Contact details", "Documents required", "Call now"],
           docs: ["Rules and policies", "Fuel and FASTag", "Call now"],
           availability: ["What are the prices?", "Documents required", "Call now"],
           rules: ["Fuel and FASTag", "Documents required", "Call now"],
-          fuel: ["Rules and policies", "What are the prices?", "Call now"],
-          contact: ["What is your address?", "Instagram profile", "Call now"],
-          instagram: ["What are the prices?", "Check availability", "Call now"]
+          contact: ["Address & pickup", "Instagram profile", "Call now"]
         };
 
-        function appendBotWithActions(htmlText, langCode, topic) {
-          var div = document.createElement("div");
-          div.className = "ai-msg bot";
-          div.innerHTML = htmlText;
+        function getReply(q) {
+          var lang = detectLang(q);
+          var topic = classifyTopic(q);
+          if (topic === "calc") {
+            var calcHtml = smartFareCalc(q);
+            if (calcHtml) return { text: calcHtml, lang: lang, topic: topic };
+          }
+          var pack = lang === "hi-IN" ? hiPack : (lang === "mr-IN" ? mrPack : enPack);
+          return { text: pack[topic] || enPack[topic] || enPack.fallback, lang: lang, topic: topic };
+        }
+
+        function appendMsg(text, who) {
+          var d = document.createElement("div");
+          d.className = "ai-msg " + who;
+          d.innerHTML = text;
+          aiMessages.appendChild(d);
+          aiMessages.scrollTop = aiMessages.scrollHeight;
+        }
+
+        function appendBot(text, lang, topic) {
+          var d = document.createElement("div");
+          d.className = "ai-msg bot";
+          d.innerHTML = text;
 
           var actions = document.createElement("div");
           actions.className = "ai-msg-actions";
-
           var copyBtn = document.createElement("button");
           copyBtn.type = "button";
           copyBtn.className = "ai-mini-btn";
           copyBtn.textContent = "Copy";
           copyBtn.onclick = function () {
             if (navigator.clipboard) {
-              navigator.clipboard.writeText(stripHtml(htmlText)).then(function () {
+              navigator.clipboard.writeText(stripHtml(text)).then(function () {
                 copyBtn.textContent = "Copied!";
-                setTimeout(function () { copyBtn.textContent = "Copy"; }, 1400);
+                setTimeout(function () { copyBtn.textContent = "Copy"; }, 1200);
               });
             }
           };
-
-          var replayBtn = document.createElement("button");
-          replayBtn.type = "button";
-          replayBtn.className = "ai-mini-btn";
-          replayBtn.textContent = "🔊 Listen";
-          replayBtn.onclick = function () { speakReply(htmlText, langCode); };
-
+          var listenBtn = document.createElement("button");
+          listenBtn.type = "button";
+          listenBtn.className = "ai-mini-btn";
+          listenBtn.textContent = "🔊 Listen";
+          listenBtn.onclick = function () { speakReply(text, lang); };
           actions.appendChild(copyBtn);
-          actions.appendChild(replayBtn);
-          div.appendChild(actions);
-          aiMessages.appendChild(div);
+          actions.appendChild(listenBtn);
+          d.appendChild(actions);
+          aiMessages.appendChild(d);
 
-          // Render smart follow-up suggestion chips
-          var sugs = followUpsMap[topic];
-          if (sugs && sugs.length) {
-            var oldSug = aiMessages.querySelector(".ai-suggestions");
-            if (oldSug) oldSug.remove();
-            var sugWrap = document.createElement("div");
-            sugWrap.className = "ai-suggestions";
-            sugs.forEach(function (label) {
+          var sugs = followUps[topic];
+          if (sugs) {
+            var prev = aiMessages.querySelector(".ai-suggestions");
+            if (prev) prev.remove();
+            var wrap = document.createElement("div");
+            wrap.className = "ai-suggestions";
+            sugs.forEach(function (lbl) {
               var b = document.createElement("button");
               b.type = "button";
               b.className = "ai-chip";
-              b.textContent = label;
-              b.onclick = function () { window.sendQuickAI(label); };
-              sugWrap.appendChild(b);
+              b.textContent = lbl;
+              b.onclick = function () { window.sendQuickAI(lbl); };
+              wrap.appendChild(b);
             });
-            aiMessages.appendChild(sugWrap);
+            aiMessages.appendChild(wrap);
           }
-
           aiMessages.scrollTop = aiMessages.scrollHeight;
         }
 
@@ -1935,82 +1953,67 @@
           aiMessages.appendChild(t);
           aiMessages.scrollTop = aiMessages.scrollHeight;
         }
-
         function hideTyping() {
           var t = document.getElementById("chikuTyping");
           if (t) t.remove();
         }
 
-        var aiClearBtn = document.getElementById("aiClearBtn");
-        if (aiClearBtn) {
-          aiClearBtn.addEventListener("click", function () {
-            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-            setSpeaking(false);
-            aiMessages.innerHTML = '<div class="ai-msg bot">Namaste! I’m <strong>Chiku</strong>. Ready for a fresh chat — ask me anything about <strong>Sachin Car Rentals</strong> in any language.</div>';
-          });
-        }
-
         window.sendQuickAI = function (text) {
           setAIOpen(true);
-          var oldSug = aiMessages.querySelector(".ai-suggestions");
-          if (oldSug) oldSug.remove();
-          appendAIMsg(text, "user");
+          var prev = aiMessages.querySelector(".ai-suggestions");
+          if (prev) prev.remove();
+          appendMsg(text, "user");
           showTyping();
-          var topic = classifyTopic(text);
           setTimeout(function () {
             hideTyping();
-            var res = getChikuReply(text);
-            appendBotWithActions(res.text, res.lang, topic);
+            var res = getReply(text);
+            appendBot(res.text, res.lang, res.topic);
             speakReply(res.text, res.lang);
-            if (topic === "directcall") {
-              window.location.href = "tel:+918591572715";
-            }
-          }, 420);
+            if (res.topic === "directcall") window.location.href = "tel:+918591572715";
+          }, 380);
         };
 
         aiToggle.addEventListener("click", function (e) {
           e.preventDefault();
           setAIOpen(!aiPanel.classList.contains("open"));
         });
-        if (aiClose) {
-          aiClose.addEventListener("click", function () { setAIOpen(false); });
-        }
+        if (aiClose) aiClose.addEventListener("click", function () { setAIOpen(false); });
         if (aiVoiceToggle) {
           aiVoiceToggle.addEventListener("click", function () {
             voiceEnabled = !voiceEnabled;
             aiVoiceToggle.textContent = voiceEnabled ? "🔊" : "🔇";
-
             if (!voiceEnabled && "speechSynthesis" in window) {
               window.speechSynthesis.cancel();
               setSpeaking(false);
             }
           });
         }
-        if (aiLangSelect && "speechSynthesis" in window) {
-          window.speechSynthesis.onvoiceschanged = function () {};
+        if (aiClearBtn) {
+          aiClearBtn.addEventListener("click", function () {
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+            setSpeaking(false);
+            aiMessages.innerHTML = "<div class='ai-msg bot'>Namaste! I’m <strong>Chiku</strong>. Fresh chat ready—ask me about prices, fare estimates, <strong>XL6 vs Thar ROXX</strong>, address, or booking!</div>";
+          });
         }
         if (aiMicBtn) {
-          var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-          if (SpeechRec) {
-            var rec = new SpeechRec();
+          var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (SR) {
+            var rec = new SR();
             rec.interimResults = false;
             aiMicBtn.addEventListener("click", function () {
               try {
                 var sel = aiLangSelect ? aiLangSelect.value : "auto";
                 rec.lang = (sel && sel !== "auto") ? sel : "en-IN";
-                aiMicBtn.textContent = "⏺️";
+                aiMicBtn.classList.add("listening");
                 rec.start();
-              } catch (e) {
-                aiMicBtn.textContent = "🎤";
-              }
+              } catch (e) { aiMicBtn.classList.remove("listening"); }
             });
             rec.onresult = function (ev) {
-              var transcript = ev.results[0][0].transcript;
-              aiMicBtn.textContent = "🎤";
-              window.sendQuickAI(transcript);
+              aiMicBtn.classList.remove("listening");
+              window.sendQuickAI(ev.results[0][0].transcript);
             };
-            rec.onerror = function () { aiMicBtn.textContent = "🎤"; };
-            rec.onend = function () { aiMicBtn.textContent = "🎤"; };
+            rec.onerror = function () { aiMicBtn.classList.remove("listening"); };
+            rec.onend = function () { aiMicBtn.classList.remove("listening"); };
           } else {
             aiMicBtn.style.display = "none";
           }
@@ -2023,122 +2026,182 @@
           window.sendQuickAI(q);
         });
       }
-
       if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", initChiku);
       } else {
         initChiku();
       }
     })();
+
   </script>
 
-  <!-- Chiku AI Rental Assistant -->
+  <!-- Chiku AI Smart Assistant (v41) -->
   <button class="ai-fab" type="button" id="aiToggle" aria-label="Open Chiku AI Assistant">
-    <span class="chiku-avatar" style="width:28px;height:28px;flex:0 0 28px;"><svg viewBox="0 0 40 40" aria-hidden="true">
-  <g class="chiku-head">
-    <!-- Shirt / collar -->
-    <path d="M8 39c1.5-6.2 6-9.2 12-9.2s10.5 3 12 9.2" fill="#2c534b"/>
-    <path d="M16 30.2l4 4.2 4-4.2" fill="#d8be92"/>
-    <!-- Ears -->
-    <circle cx="9.2" cy="21" r="2.6" fill="#f3c69f"/>
-    <circle cx="30.8" cy="21" r="2.6" fill="#f3c69f"/>
-    <!-- Face -->
-    <rect x="10.5" y="10.5" width="19" height="20.5" rx="9.5" fill="#f6cda8"/>
-    <!-- Rosy cheeks -->
-    <circle cx="14.2" cy="23.2" r="1.6" fill="#e89b8b" opacity="0.55"/>
-    <circle cx="25.8" cy="23.2" r="1.6" fill="#e89b8b" opacity="0.55"/>
-    <!-- Eyes -->
-    <g class="chiku-eyes">
-      <circle cx="15.8" cy="19.8" r="1.8" fill="#13201e"/>
-      <circle cx="24.2" cy="19.8" r="1.8" fill="#13201e"/>
-      <circle cx="16.4" cy="19.1" r="0.65" fill="#fff"/>
-      <circle cx="24.8" cy="19.1" r="0.65" fill="#fff"/>
+    <span class="ai-fab-avatar"><svg viewBox="0 0 80 96" aria-hidden="true">
+  <!-- Ground shadow -->
+  <ellipse class="chiku-shadow" cx="40" cy="89" rx="19" ry="4" fill="#13201e"/>
+  <!-- Sparkles -->
+  <path class="chiku-sparkle" d="M12 18l1.6 3.4L17 23l-3.4 1.6L12 28l-1.6-3.4L7 23l3.4-1.6z" fill="#b58d52"/>
+  <path class="chiku-sparkle" d="M68 12l1.2 2.6L72 15.8l-2.8 1.2L68 19.6l-1.2-2.6L64 15.8l2.8-1.2z" fill="#38645b" style="animation-delay:0.8s"/>
+  <g class="chiku-body-group">
+    <!-- Sneakers -->
+    <rect x="27" y="80" width="12" height="7" rx="3.5" fill="#13201e"/>
+    <rect x="27" y="84" width="12" height="3" rx="1.5" fill="#fff"/>
+    <rect x="41" y="80" width="12" height="7" rx="3.5" fill="#13201e"/>
+    <rect x="41" y="84" width="12" height="3" rx="1.5" fill="#fff"/>
+    <!-- Legs / Shorts -->
+    <rect x="29.5" y="69" width="7" height="12" rx="3" fill="#f3c69f"/>
+    <rect x="43.5" y="69" width="7" height="12" rx="3" fill="#f3c69f"/>
+    <path d="M27 59h26l-2 13h-9l-2-5l-2 5h-9z" fill="#2c3e3a"/>
+    <!-- Left arm -->
+    <g class="chiku-arm-left">
+      <rect x="19" y="45" width="7.5" height="18" rx="3.75" fill="#f3c69f" transform="rotate(14 23 48)"/>
+      <circle cx="19.5" cy="62" r="3.6" fill="#f6cda8"/>
     </g>
-    <!-- Friendly smile / mouth -->
-    <path class="chiku-mouth" d="M16.5 25.4c1.3 2.1 5.7 2.1 7 0c-1.2 0.7-5.8 0.7-7 0z" fill="#9e4d45"/>
-    <!-- Boyish swept hair -->
-    <path d="M9.8 18.5c0-6.8 4.4-11.2 10.6-11.2c6.5 0 10.4 4.3 10.4 11.1c-1.8-3.4-4.6-4.8-7.6-5.2c-2.2-0.3-3.6 1.2-5.4 2.3c-2.2 1.3-5.4 2.1-8 3z" fill="#1b2624"/>
+    <!-- Right waving arm -->
+    <g class="chiku-arm-wave">
+      <rect x="53.5" y="34" width="7.5" height="19" rx="3.75" fill="#f3c69f" transform="rotate(26 57 48)"/>
+      <circle cx="62" cy="33.5" r="3.8" fill="#f6cda8"/>
+    </g>
+    <!-- Torso / T-shirt -->
+    <rect x="26" y="42" width="28" height="20" rx="8" fill="#2f5b52"/>
+    <path d="M34 42l6 6l6-6" fill="#d8be92"/>
+    <circle cx="40" cy="54" r="2.6" fill="#f5efe3" opacity="0.85"/>
+    <!-- Neck -->
+    <rect x="36.5" y="36" width="7" height="7" rx="3" fill="#f3c69f"/>
+    <!-- Ears -->
+    <circle cx="23.5" cy="27" r="3.4" fill="#f3c69f"/>
+    <circle cx="56.5" cy="27" r="3.4" fill="#f3c69f"/>
+    <!-- Head -->
+    <rect x="24.5" y="11" width="31" height="28" rx="14" fill="#f6cda8"/>
+    <!-- Rosy cheeks -->
+    <circle cx="30" cy="30.5" r="2.6" fill="#eb9b8b" opacity="0.58"/>
+    <circle cx="50" cy="30.5" r="2.6" fill="#eb9b8b" opacity="0.58"/>
+    <!-- Joyful eyes -->
+    <g class="chiku-eyes">
+      <circle cx="33.5" cy="25.5" r="2.7" fill="#13201e"/>
+      <circle cx="46.5" cy="25.5" r="2.7" fill="#13201e"/>
+      <circle cx="34.4" cy="24.5" r="1" fill="#fff"/>
+      <circle cx="47.4" cy="24.5" r="1" fill="#fff"/>
+    </g>
+    <!-- Big joyful smile -->
+    <path class="chiku-mouth" d="M34.2 31.8c2.2 3.8 9.4 3.8 11.6 0c-2 1.1-9.6 1.1-11.6 0z" fill="#a8433b"/>
+    <!-- Hair -->
+    <path d="M23.8 23.5c0-9.6 6.8-15.6 16.5-15.6c9.6 0 15.8 6 15.8 15.2c-2.6-4.5-6.6-6.2-11.2-6.8c-3.5-0.4-5.8 1.6-8.4 3.2c-3.4 2-8.2 3.1-12.7 4z" fill="#1a2523"/>
   </g>
 </svg></span>
     <span>Ask Chiku</span>
+    <span class="ai-fab-status"></span>
   </button>
 
-  <aside class="ai-panel" id="aiPanel" aria-hidden="true" aria-label="Chiku — Sachin Car Rentals AI Assistant">
+  <aside class="ai-panel" id="aiPanel" aria-hidden="true" aria-label="Chiku">
     <div class="ai-head">
       <div class="ai-head-info">
-        <div class="chiku-avatar"><svg viewBox="0 0 40 40" aria-hidden="true">
-  <g class="chiku-head">
-    <!-- Shirt / collar -->
-    <path d="M8 39c1.5-6.2 6-9.2 12-9.2s10.5 3 12 9.2" fill="#2c534b"/>
-    <path d="M16 30.2l4 4.2 4-4.2" fill="#d8be92"/>
-    <!-- Ears -->
-    <circle cx="9.2" cy="21" r="2.6" fill="#f3c69f"/>
-    <circle cx="30.8" cy="21" r="2.6" fill="#f3c69f"/>
-    <!-- Face -->
-    <rect x="10.5" y="10.5" width="19" height="20.5" rx="9.5" fill="#f6cda8"/>
-    <!-- Rosy cheeks -->
-    <circle cx="14.2" cy="23.2" r="1.6" fill="#e89b8b" opacity="0.55"/>
-    <circle cx="25.8" cy="23.2" r="1.6" fill="#e89b8b" opacity="0.55"/>
-    <!-- Eyes -->
-    <g class="chiku-eyes">
-      <circle cx="15.8" cy="19.8" r="1.8" fill="#13201e"/>
-      <circle cx="24.2" cy="19.8" r="1.8" fill="#13201e"/>
-      <circle cx="16.4" cy="19.1" r="0.65" fill="#fff"/>
-      <circle cx="24.8" cy="19.1" r="0.65" fill="#fff"/>
+        <strong>Chiku</strong>
+      </div>
+      <div class="ai-head-actions">
+        <a class="ai-icon-btn call-btn" href="tel:+918591572715" title="Call Sachin Car Rentals" aria-label="Call Sachin Car Rentals">📞</a>
+        <button class="ai-icon-btn" type="button" id="aiVoiceToggle" title="Toggle voice" aria-label="Toggle voice">🔊</button>
+        <button class="ai-icon-btn" type="button" id="aiClearBtn" title="New chat" aria-label="New chat">↻</button>
+        <button class="ai-icon-btn" type="button" id="aiClose" aria-label="Close Chiku">×</button>
+      </div>
+    </div>
+
+    <div class="chiku-stage">
+      <div class="chiku-fullbody-wrap"><svg viewBox="0 0 80 96" aria-hidden="true">
+  <!-- Ground shadow -->
+  <ellipse class="chiku-shadow" cx="40" cy="89" rx="19" ry="4" fill="#13201e"/>
+  <!-- Sparkles -->
+  <path class="chiku-sparkle" d="M12 18l1.6 3.4L17 23l-3.4 1.6L12 28l-1.6-3.4L7 23l3.4-1.6z" fill="#b58d52"/>
+  <path class="chiku-sparkle" d="M68 12l1.2 2.6L72 15.8l-2.8 1.2L68 19.6l-1.2-2.6L64 15.8l2.8-1.2z" fill="#38645b" style="animation-delay:0.8s"/>
+  <g class="chiku-body-group">
+    <!-- Sneakers -->
+    <rect x="27" y="80" width="12" height="7" rx="3.5" fill="#13201e"/>
+    <rect x="27" y="84" width="12" height="3" rx="1.5" fill="#fff"/>
+    <rect x="41" y="80" width="12" height="7" rx="3.5" fill="#13201e"/>
+    <rect x="41" y="84" width="12" height="3" rx="1.5" fill="#fff"/>
+    <!-- Legs / Shorts -->
+    <rect x="29.5" y="69" width="7" height="12" rx="3" fill="#f3c69f"/>
+    <rect x="43.5" y="69" width="7" height="12" rx="3" fill="#f3c69f"/>
+    <path d="M27 59h26l-2 13h-9l-2-5l-2 5h-9z" fill="#2c3e3a"/>
+    <!-- Left arm -->
+    <g class="chiku-arm-left">
+      <rect x="19" y="45" width="7.5" height="18" rx="3.75" fill="#f3c69f" transform="rotate(14 23 48)"/>
+      <circle cx="19.5" cy="62" r="3.6" fill="#f6cda8"/>
     </g>
-    <!-- Friendly smile / mouth -->
-    <path class="chiku-mouth" d="M16.5 25.4c1.3 2.1 5.7 2.1 7 0c-1.2 0.7-5.8 0.7-7 0z" fill="#9e4d45"/>
-    <!-- Boyish swept hair -->
-    <path d="M9.8 18.5c0-6.8 4.4-11.2 10.6-11.2c6.5 0 10.4 4.3 10.4 11.1c-1.8-3.4-4.6-4.8-7.6-5.2c-2.2-0.3-3.6 1.2-5.4 2.3c-2.2 1.3-5.4 2.1-8 3z" fill="#1b2624"/>
+    <!-- Right waving arm -->
+    <g class="chiku-arm-wave">
+      <rect x="53.5" y="34" width="7.5" height="19" rx="3.75" fill="#f3c69f" transform="rotate(26 57 48)"/>
+      <circle cx="62" cy="33.5" r="3.8" fill="#f6cda8"/>
+    </g>
+    <!-- Torso / T-shirt -->
+    <rect x="26" y="42" width="28" height="20" rx="8" fill="#2f5b52"/>
+    <path d="M34 42l6 6l6-6" fill="#d8be92"/>
+    <circle cx="40" cy="54" r="2.6" fill="#f5efe3" opacity="0.85"/>
+    <!-- Neck -->
+    <rect x="36.5" y="36" width="7" height="7" rx="3" fill="#f3c69f"/>
+    <!-- Ears -->
+    <circle cx="23.5" cy="27" r="3.4" fill="#f3c69f"/>
+    <circle cx="56.5" cy="27" r="3.4" fill="#f3c69f"/>
+    <!-- Head -->
+    <rect x="24.5" y="11" width="31" height="28" rx="14" fill="#f6cda8"/>
+    <!-- Rosy cheeks -->
+    <circle cx="30" cy="30.5" r="2.6" fill="#eb9b8b" opacity="0.58"/>
+    <circle cx="50" cy="30.5" r="2.6" fill="#eb9b8b" opacity="0.58"/>
+    <!-- Joyful eyes -->
+    <g class="chiku-eyes">
+      <circle cx="33.5" cy="25.5" r="2.7" fill="#13201e"/>
+      <circle cx="46.5" cy="25.5" r="2.7" fill="#13201e"/>
+      <circle cx="34.4" cy="24.5" r="1" fill="#fff"/>
+      <circle cx="47.4" cy="24.5" r="1" fill="#fff"/>
+    </g>
+    <!-- Big joyful smile -->
+    <path class="chiku-mouth" d="M34.2 31.8c2.2 3.8 9.4 3.8 11.6 0c-2 1.1-9.6 1.1-11.6 0z" fill="#a8433b"/>
+    <!-- Hair -->
+    <path d="M23.8 23.5c0-9.6 6.8-15.6 16.5-15.6c9.6 0 15.8 6 15.8 15.2c-2.6-4.5-6.6-6.2-11.2-6.8c-3.5-0.4-5.8 1.6-8.4 3.2c-3.4 2-8.2 3.1-12.7 4z" fill="#1a2523"/>
   </g>
 </svg></div>
-        <div>
-          <strong>Chiku</strong>
+      <div class="chiku-stage-copy">
+        <strong id="chikuMood">Hello! I’m Chiku</strong>
+        <span id="chikuSub">Ask anything about prices, cars, dates, or instant booking.</span>
+        <div class="chiku-lang-row">
+          <select class="ai-lang-select" id="aiLangSelect" aria-label="Language">
+            <option value="auto">Auto Language</option>
+            <option value="en-IN">English (India)</option>
+            <option value="hi-IN">हिन्दी (Hindi)</option>
+            <option value="mr-IN">मराठी (Marathi)</option>
+            <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+            <option value="ta-IN">தமிழ் (Tamil)</option>
+            <option value="te-IN">తెలుగు (Telugu)</option>
+            <option value="gu-IN">ગુજરાતી (Gujarati)</option>
+            <option value="bn-IN">বাংলা (Bengali)</option>
+          </select>
         </div>
       </div>
-      <div style="display:flex;align-items:center;gap:5px;">
-        <a class="ai-close" href="tel:+918591572715" title="Call Sachin Car Rentals" aria-label="Call Sachin Car Rentals" style="font-size:13px;background:#25D366;color:#fff;text-decoration:none;">📞</a>
-        <button class="ai-close" type="button" id="aiVoiceToggle" title="Toggle voice responses" aria-label="Toggle voice responses" style="font-size:14px;">🔊</button>
-        <button class="ai-close" type="button" id="aiClearBtn" title="New chat" aria-label="New chat" style="font-size:13px;">↻</button>
-        <button class="ai-close" type="button" id="aiClose" aria-label="Close Chiku">×</button>
-      </div>
     </div>
-    <div class="ai-lang-bar">
-      <span>Language / Voice:</span>
-      <select class="ai-lang-select" id="aiLangSelect" aria-label="Select Chiku language">
-        <option value="auto">Auto-Detect (Any Language)</option>
-        <option value="en-IN">English (India)</option>
-        <option value="hi-IN">हिन्दी (Hindi)</option>
-        <option value="mr-IN">मराठी (Marathi)</option>
-        <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
-        <option value="ta-IN">தமிழ் (Tamil)</option>
-        <option value="te-IN">తెలుగు (Telugu)</option>
-        <option value="gu-IN">ગુજરાતી (Gujarati)</option>
-        <option value="bn-IN">বাংলা (Bengali)</option>
-        <option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option>
-        <option value="es-ES">Español</option>
-        <option value="fr-FR">Français</option>
-        <option value="ar-SA">العربية</option>
-      </select>
-    </div>
+
     <div class="ai-body" id="aiMessages">
       <div class="ai-msg bot">
-        Namaste! I’m <strong>Chiku</strong>. It is a pleasure to help you with <strong>Sachin Car Rentals</strong>. Please feel free to ask in any language about our address, contact details, Instagram, car options, features, availability, documents, or rules.
+        Namaste! I’m <strong>Chiku</strong>. Tell me your trip plan, dates, or budget—I can calculate your fare, compare <strong>XL6 vs Thar ROXX</strong>, share our address, or connect you straight to a call.
       </div>
     </div>
+
     <div class="ai-chips">
-      <button class="ai-chip" type="button" onclick="sendQuickAI('What are the prices?')">Prices</button>
-      <button class="ai-chip" type="button" onclick="sendQuickAI('Check car availability')">Availability</button>
-      <button class="ai-chip" type="button" onclick="sendQuickAI('Car options and features')">Cars</button>
-      <button class="ai-chip" type="button" onclick="sendQuickAI('What is your address?')">Address</button>
-      <button class="ai-chip" type="button" onclick="sendQuickAI('Documents required')">Documents</button>
-      <button class="ai-chip" type="button" onclick="sendQuickAI('Call now')" style="background:#e9f8ef;border-color:#25D366;color:#14532d;">📞 Call Now</button>
+      <button class="ai-chip" type="button" onclick="sendQuickAI('What are the prices?')">💰 Prices</button>
+      <button class="ai-chip" type="button" onclick="sendQuickAI('Estimate fare for 2 days XL6')">🧮 Fare Calc</button>
+      <button class="ai-chip" type="button" onclick="sendQuickAI('Compare XL6 vs Thar ROXX')">🚘 XL6 vs Thar</button>
+      <button class="ai-chip" type="button" onclick="sendQuickAI('Check availability')">📅 Availability</button>
+      <button class="ai-chip" type="button" onclick="sendQuickAI('Address & pickup')">📍 Address</button>
+      <button class="ai-chip" type="button" onclick="sendQuickAI('Documents required')">🪪 Docs</button>
+      <button class="ai-chip call-chip" type="button" onclick="sendQuickAI('Call now')">📞 Call Now</button>
     </div>
+
     <form class="ai-form" id="aiForm">
-      <button class="ai-send" type="button" id="aiMicBtn" title="Speak your question" aria-label="Speak your question" style="background:var(--bg);color:var(--ink);border:1px solid #dedcd4;padding:0 11px;">🎤</button>
-      <input type="text" id="aiInput" placeholder="Ask Chiku in any language..." autocomplete="off">
+      <button class="ai-mic" type="button" id="aiMicBtn" title="Speak" aria-label="Speak">🎤</button>
+      <input type="text" id="aiInput" placeholder="Ask Chiku anything..." autocomplete="off">
       <button class="ai-send" type="submit">Send</button>
     </form>
   </aside>
+
 </body>
 </html>
