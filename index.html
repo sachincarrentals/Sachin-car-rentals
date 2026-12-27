@@ -787,6 +787,93 @@
       outline: none; cursor: pointer;
     }
 
+  
+    /* Gemini-Style Chiku Experience */
+    .ai-panel {
+      border-radius: 26px;
+      border: 1px solid rgba(19, 32, 30, 0.1);
+      box-shadow: 0 24px 64px rgba(10, 16, 15, 0.22);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .ai-head {
+      background: linear-gradient(135deg, #162421 0%, #101b19 60%, #1c312c 100%);
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .ai-body {
+      background: #faf9f6;
+      padding: 16px 14px;
+      gap: 12px;
+      scroll-behavior: smooth;
+    }
+    .ai-msg {
+      max-width: 88%;
+      padding: 11px 14px;
+      border-radius: 18px;
+      font-size: 13px;
+      line-height: 1.55;
+      box-shadow: 0 2px 8px rgba(19, 32, 30, 0.04);
+      animation: chikuMsgIn 0.22s ease;
+    }
+    @keyframes chikuMsgIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ai-msg.bot {
+      background: #ffffff;
+      border: 1px solid rgba(19, 32, 30, 0.08);
+      border-bottom-left-radius: 6px;
+    }
+    .ai-msg.user {
+      background: linear-gradient(135deg, #1b2e2a 0%, #13201e 100%);
+      color: #fff;
+      border-bottom-right-radius: 6px;
+    }
+    .ai-msg-actions {
+      display: flex; align-items: center; gap: 6px; margin-top: 7px;
+    }
+    .ai-mini-btn {
+      border: 1px solid rgba(19, 32, 30, 0.1); background: #f6f4ef; color: #40504d;
+      padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .ai-mini-btn:hover { background: #eae5d8; color: var(--ink); }
+    .ai-typing {
+      display: inline-flex; align-items: center; gap: 4px; padding: 10px 14px;
+      background: #fff; border: 1px solid rgba(19, 32, 30, 0.08);
+      border-radius: 18px; border-bottom-left-radius: 6px; align-self: flex-start;
+    }
+    .ai-typing span {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+      animation: chikuDot 1.1s infinite ease-in-out;
+    }
+    .ai-typing span:nth-child(2) { animation-delay: 0.18s; }
+    .ai-typing span:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes chikuDot {
+      0%, 80%, 100% { transform: scale(0.65); opacity: 0.45; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+    .ai-suggestions {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; align-self: flex-start;
+    }
+    .ai-form {
+      background: #fff; padding: 10px 12px; gap: 8px;
+      border-top: 1px solid rgba(19, 32, 30, 0.08);
+    }
+    .ai-form input {
+      background: #f6f4ef; border: 1px solid transparent; padding: 9px 14px;
+      transition: all 0.18s ease;
+    }
+    .ai-form input:focus {
+      background: #fff; border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(56, 100, 91, 0.12);
+    }
+    .ai-send {
+      background: linear-gradient(135deg, #1b2e2a 0%, #13201e 100%);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .ai-send:hover { transform: scale(1.03); }
+
   </style>
 </head>
 <body>
@@ -1772,17 +1859,113 @@
           return { text: pack[topic] || englishReplies[topic], lang: lang };
         }
 
+        var followUpsMap = {
+          price: ["Check availability", "Documents required", "Call now"],
+          offer: ["Check availability", "XL6 vs Thar ROXX", "Call now"],
+          fleet: ["What are the prices?", "Check availability", "Documents required"],
+          xl6: ["What are the prices?", "Check availability", "Compare XL6 vs Thar"],
+          thar: ["What are the prices?", "Check availability", "Compare XL6 vs Thar"],
+          address: ["Pickup and drop areas", "Contact details", "Call now"],
+          docs: ["Rules and policies", "Fuel and FASTag", "Call now"],
+          availability: ["What are the prices?", "Documents required", "Call now"],
+          rules: ["Fuel and FASTag", "Documents required", "Call now"],
+          fuel: ["Rules and policies", "What are the prices?", "Call now"],
+          contact: ["What is your address?", "Instagram profile", "Call now"],
+          instagram: ["What are the prices?", "Check availability", "Call now"]
+        };
+
+        function appendBotWithActions(htmlText, langCode, topic) {
+          var div = document.createElement("div");
+          div.className = "ai-msg bot";
+          div.innerHTML = htmlText;
+
+          var actions = document.createElement("div");
+          actions.className = "ai-msg-actions";
+
+          var copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "ai-mini-btn";
+          copyBtn.textContent = "Copy";
+          copyBtn.onclick = function () {
+            if (navigator.clipboard) {
+              navigator.clipboard.writeText(stripHtml(htmlText)).then(function () {
+                copyBtn.textContent = "Copied!";
+                setTimeout(function () { copyBtn.textContent = "Copy"; }, 1400);
+              });
+            }
+          };
+
+          var replayBtn = document.createElement("button");
+          replayBtn.type = "button";
+          replayBtn.className = "ai-mini-btn";
+          replayBtn.textContent = "🔊 Listen";
+          replayBtn.onclick = function () { speakReply(htmlText, langCode); };
+
+          actions.appendChild(copyBtn);
+          actions.appendChild(replayBtn);
+          div.appendChild(actions);
+          aiMessages.appendChild(div);
+
+          // Render smart follow-up suggestion chips
+          var sugs = followUpsMap[topic];
+          if (sugs && sugs.length) {
+            var oldSug = aiMessages.querySelector(".ai-suggestions");
+            if (oldSug) oldSug.remove();
+            var sugWrap = document.createElement("div");
+            sugWrap.className = "ai-suggestions";
+            sugs.forEach(function (label) {
+              var b = document.createElement("button");
+              b.type = "button";
+              b.className = "ai-chip";
+              b.textContent = label;
+              b.onclick = function () { window.sendQuickAI(label); };
+              sugWrap.appendChild(b);
+            });
+            aiMessages.appendChild(sugWrap);
+          }
+
+          aiMessages.scrollTop = aiMessages.scrollHeight;
+        }
+
+        function showTyping() {
+          var t = document.createElement("div");
+          t.className = "ai-typing";
+          t.id = "chikuTyping";
+          t.innerHTML = "<span></span><span></span><span></span>";
+          aiMessages.appendChild(t);
+          aiMessages.scrollTop = aiMessages.scrollHeight;
+        }
+
+        function hideTyping() {
+          var t = document.getElementById("chikuTyping");
+          if (t) t.remove();
+        }
+
+        var aiClearBtn = document.getElementById("aiClearBtn");
+        if (aiClearBtn) {
+          aiClearBtn.addEventListener("click", function () {
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+            setSpeaking(false);
+            aiMessages.innerHTML = '<div class="ai-msg bot">Namaste! I’m <strong>Chiku</strong>. Ready for a fresh chat — ask me anything about <strong>Sachin Car Rentals</strong> in any language.</div>';
+          });
+        }
+
         window.sendQuickAI = function (text) {
           setAIOpen(true);
+          var oldSug = aiMessages.querySelector(".ai-suggestions");
+          if (oldSug) oldSug.remove();
           appendAIMsg(text, "user");
+          showTyping();
+          var topic = classifyTopic(text);
           setTimeout(function () {
+            hideTyping();
             var res = getChikuReply(text);
-            appendAIMsg(res.text, "bot");
+            appendBotWithActions(res.text, res.lang, topic);
             speakReply(res.text, res.lang);
-            if (classifyTopic(text) === "directcall") {
+            if (topic === "directcall") {
               window.location.href = "tel:+918591572715";
             }
-          }, 220);
+          }, 420);
         };
 
         aiToggle.addEventListener("click", function (e) {
@@ -1913,9 +2096,10 @@
           <strong>Chiku</strong>
         </div>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <a class="ai-close" href="tel:+918591572715" title="Call Sachin Car Rentals" aria-label="Call Sachin Car Rentals" style="font-size:14px;background:#25D366;color:#fff;text-decoration:none;">📞</a>
-        <button class="ai-close" type="button" id="aiVoiceToggle" title="Toggle voice responses" aria-label="Toggle voice responses" style="font-size:15px;">🔊</button>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <a class="ai-close" href="tel:+918591572715" title="Call Sachin Car Rentals" aria-label="Call Sachin Car Rentals" style="font-size:13px;background:#25D366;color:#fff;text-decoration:none;">📞</a>
+        <button class="ai-close" type="button" id="aiVoiceToggle" title="Toggle voice responses" aria-label="Toggle voice responses" style="font-size:14px;">🔊</button>
+        <button class="ai-close" type="button" id="aiClearBtn" title="New chat" aria-label="New chat" style="font-size:13px;">↻</button>
         <button class="ai-close" type="button" id="aiClose" aria-label="Close Chiku">×</button>
       </div>
     </div>
