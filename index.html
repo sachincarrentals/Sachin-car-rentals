@@ -1647,11 +1647,11 @@
             return (v.lang || "").toLowerCase().indexOf(prefix) === 0;
           });
           if (!candidates.length) candidates = voices;
-          // Prefer younger/child/boy-sounding voices if available
-          var boyMatch = candidates.find(function (v) {
-            return /child|kid|boy|junior|rishi|aarav|daniel|google uk english male/i.test(v.name || "");
+          // Prefer warm, soothing, authoritative voices
+          var calmMatch = candidates.find(function (v) {
+            return /rishi|daniel|google uk english male|samantha|moira|tessa|karen|veena|lekha/i.test(v.name || "");
           });
-          return boyMatch || candidates[0];
+          return calmMatch || candidates[0];
         }
 
         function stripHtml(htmlStr) {
@@ -1669,9 +1669,9 @@
             utter.lang = langCode || "en-IN";
             var chosen = pickBoyChildVoice(utter.lang);
             if (chosen) utter.voice = chosen;
-            // Higher pitch + slightly brisk, cheerful cadence for a boy-child voice
-            utter.pitch = 1.48;
-            utter.rate = 1.06;
+            // Soothing yet authoritative cadence
+            utter.pitch = 0.96;
+            utter.rate = 0.94;
             utter.onstart = function () { setSpeaking(true); };
             utter.onend = function () { setSpeaking(false); };
             utter.onerror = function () { setSpeaking(false); };
@@ -1691,6 +1691,7 @@
           var t = String(q || "").toLowerCase();
           if (/address|location|where|map|pin|kalwa|kharegaon|90 feet|pickup|drop|delivery|majiwada|ghodbunder|hiranandani|wagle|station|पत्ता|कुठे|लोकेशन|ठिकाण/.test(t)) return "address";
           if (/insta|instagram|social|reel|page|handle|follow|@|इंस्टा/.test(t)) return "instagram";
+          if (/^(call now|dial|call us|call)$/i.test(t) || /make a call|direct call|call directly/.test(t)) return "directcall";
           if (/contact|phone|call|number|mobile|whatsapp|reach|email|talk|owner|sachin|फोन|संपर्क|नंबर/.test(t)) return "contact";
           if (/new year|2027|offer|discount|promo|jan|ऑफर/.test(t)) return "offer";
           if (/price|rate|cost|charge|kitna|rupee|₹|fare|rent|km|package|hourly|daily|weekly|monthly|भाडे|किंमत|रेट/.test(t)) return "price";
@@ -1709,6 +1710,7 @@
         var localizedReplies = {
           "hi-IN": {
             address: "आदरणीय महोदय/महोदया, हमारा पता है: <strong>90 Feet Rd, Kharegaon, Kalwa, Thane, Maharashtra 400605</strong>। Thane West, Kalwa, Majiwada और Ghodbunder Road पर पिकअप व ड्रॉप उपलब्ध है। <a href='https://maps.app.goo.gl/RHa7wFjqEC1bEa2V6?g_st=ac' target='_blank' rel='noopener'>Google Maps ↗</a>",
+            directcall: "तुरंत कॉल करने के लिए नीचे टैप करें: <br><a href='tel:+918591572715'>📞 +91 85915 72715 पर कॉल करें ↗</a>",
             contact: "कृपया हमसे संपर्क करें:<br>• <strong>फ़ोन:</strong> <a href='tel:+918591572715'>+91 85915 72715</a><br>• <strong>WhatsApp:</strong> <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>चैट करें ↗</a><br>• 24/7 सहायता उपलब्ध है।",
             instagram: "हमारा Instagram प्रोफ़ाइल है: <strong>@sachin_car_rentals</strong>। <a href='https://www.instagram.com/sachin_car_rentals/' target='_blank' rel='noopener'>Instagram देखें ↗</a>",
             offer: "<strong>New Year 2027 Offer (1–7 Jan):</strong> XL6 ₹3,500/24 hrs, Thar ROXX ₹7,000/24 hrs (350 KM शामिल)। <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp पर बुक करें ↗</a>",
@@ -1726,6 +1728,7 @@
           },
           "mr-IN": {
             address: "नमस्कार, आमचा पत्ता: <strong>90 Feet Rd, Kharegaon, Kalwa, Thane, Maharashtra 400605</strong>. ठाणे, कळवा, माजिवडा व घोडबंदर रोड येथे पिकअप व ड्रॉप उपलब्ध आहे. <a href='https://maps.app.goo.gl/RHa7wFjqEC1bEa2V6?g_st=ac' target='_blank' rel='noopener'>Google Maps ↗</a>",
+            directcall: "थेट कॉल करण्यासाठी खाली टॅप करा: <br><a href='tel:+918591572715'>📞 +91 85915 72715 वर कॉल करा ↗</a>",
             contact: "संपर्क तपशील:<br>• <strong>फोन:</strong> <a href='tel:+918591572715'>+91 85915 72715</a><br>• <strong>WhatsApp:</strong> <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>चॅट करा ↗</a>",
             instagram: "आमचे Instagram पेज: <strong>@sachin_car_rentals</strong>. <a href='https://www.instagram.com/sachin_car_rentals/' target='_blank' rel='noopener'>Instagram पहा ↗</a>",
             offer: "<strong>New Year 2027 Offer (1–7 Jan):</strong> XL6 ₹3,500/24 hrs, Thar ROXX ₹7,000/24 hrs (350 KM समाविष्ट). <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp वर बुक करा ↗</a>",
@@ -1745,6 +1748,7 @@
 
         var englishReplies = {
           address: "With respect, our address is <strong>90 Feet Rd, Kharegaon, Kalwa, Thane, Maharashtra 400605</strong>. Pickup &amp; drop is available across Thane West, Kalwa, Majiwada, Ghodbunder Road, Hiranandani Estate, Wagle Estate &amp; Thane Station. <a href='https://maps.app.goo.gl/RHa7wFjqEC1bEa2V6?g_st=ac' target='_blank' rel='noopener'>Google Maps ↗</a>",
+          directcall: "Tap below to call Sachin Car Rentals directly:<br><a href='tel:+918591572715'>📞 Call +91 85915 72715 ↗</a>",
           contact: "Here are our contact details:<br>• <strong>Phone:</strong> <a href='tel:+918591572715'>+91 85915 72715</a><br>• <strong>WhatsApp:</strong> <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>Chat on WhatsApp ↗</a><br>• <strong>Website:</strong> sachincarrentals.in<br>• <strong>Support:</strong> 24/7 during active trips.",
           instagram: "You can visit our Instagram profile at <strong>@sachin_car_rentals</strong>. <a href='https://www.instagram.com/sachin_car_rentals/' target='_blank' rel='noopener'>Open Instagram ↗</a>",
           offer: "Our <strong>New Year 2027 Special Offer (1st Jan – 7th Jan)</strong> includes XL6 at ₹3,500/24 hrs (₹220/hr) and Thar ROXX at ₹7,000/24 hrs (₹400/hr) with 350 KM included. <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>Book on WhatsApp ↗</a>",
@@ -1775,6 +1779,9 @@
             var res = getChikuReply(text);
             appendAIMsg(res.text, "bot");
             speakReply(res.text, res.lang);
+            if (classifyTopic(text) === "directcall") {
+              window.location.href = "tel:+918591572715";
+            }
           }, 220);
         };
 
@@ -1789,9 +1796,7 @@
           aiVoiceToggle.addEventListener("click", function () {
             voiceEnabled = !voiceEnabled;
             aiVoiceToggle.textContent = voiceEnabled ? "🔊" : "🔇";
-            if (aiStatusText) {
-              aiStatusText.textContent = voiceEnabled ? "Respectful boy-voice helper · Kalwa, Thane" : "Voice muted · Kalwa, Thane";
-            }
+
             if (!voiceEnabled && "speechSynthesis" in window) {
               window.speechSynthesis.cancel();
               setSpeaking(false);
@@ -1905,11 +1910,11 @@
   </g>
 </svg></div>
         <div>
-          <strong>Chiku · AI Assistant</strong>
-          <span id="aiStatusText">Respectful boy-voice helper · Kalwa, Thane</span>
+          <strong>Chiku</strong>
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:6px;">
+        <a class="ai-close" href="tel:+918591572715" title="Call Sachin Car Rentals" aria-label="Call Sachin Car Rentals" style="font-size:14px;background:#25D366;color:#fff;text-decoration:none;">📞</a>
         <button class="ai-close" type="button" id="aiVoiceToggle" title="Toggle voice responses" aria-label="Toggle voice responses" style="font-size:15px;">🔊</button>
         <button class="ai-close" type="button" id="aiClose" aria-label="Close Chiku">×</button>
       </div>
@@ -1939,13 +1944,11 @@
     </div>
     <div class="ai-chips">
       <button class="ai-chip" type="button" onclick="sendQuickAI('What are the prices?')">Prices</button>
-      <button class="ai-chip" type="button" onclick="sendQuickAI('What is your address?')">Address</button>
-      <button class="ai-chip" type="button" onclick="sendQuickAI('Contact details')">Contact</button>
-      <button class="ai-chip" type="button" onclick="sendQuickAI('Instagram profile')">Instagram</button>
-      <button class="ai-chip" type="button" onclick="sendQuickAI('Car options and features')">Cars &amp; Features</button>
       <button class="ai-chip" type="button" onclick="sendQuickAI('Check car availability')">Availability</button>
-      <button class="ai-chip" type="button" onclick="sendQuickAI('Rules and policies')">Rules &amp; Policy</button>
+      <button class="ai-chip" type="button" onclick="sendQuickAI('Car options and features')">Cars</button>
+      <button class="ai-chip" type="button" onclick="sendQuickAI('What is your address?')">Address</button>
       <button class="ai-chip" type="button" onclick="sendQuickAI('Documents required')">Documents</button>
+      <button class="ai-chip" type="button" onclick="sendQuickAI('Call now')" style="background:#e9f8ef;border-color:#25D366;color:#14532d;">📞 Call Now</button>
     </div>
     <form class="ai-form" id="aiForm">
       <button class="ai-send" type="button" id="aiMicBtn" title="Speak your question" aria-label="Speak your question" style="background:var(--bg);color:var(--ink);border:1px solid #dedcd4;padding:0 11px;">🎤</button>
