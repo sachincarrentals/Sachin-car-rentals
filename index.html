@@ -661,7 +661,7 @@
   
     /* Smart AI Assistant Widget */
     .ai-fab {
-      position: fixed; left: 20px; bottom: 20px; z-index: 46;
+      position: fixed; left: 20px; bottom: 20px; z-index: 65; pointer-events: auto;
       display: inline-flex; align-items: center; gap: 9px;
       background: linear-gradient(135deg, #162421 0%, #0f1917 100%);
       color: #f1e5cd; border: 1px solid rgba(181, 141, 82, 0.55);
@@ -1542,81 +1542,97 @@
       window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(text), "_blank", "noopener");
     });
   
-    // Smart AI Rental Assistant (zero-backend, runs instantly on GitHub Pages)
-    const aiToggle = document.getElementById("aiToggle");
-    const aiPanel = document.getElementById("aiPanel");
-    const aiClose = document.getElementById("aiClose");
-    const aiMessages = document.getElementById("aiMessages");
-    const aiForm = document.getElementById("aiForm");
-    const aiInput = document.getElementById("aiInput");
+    // Isolated AI Rental Assistant binding (prevents earlier script errors from blocking clicks)
+    (function () {
+      function initAI() {
+        var aiToggle = document.getElementById("aiToggle");
+        var aiPanel = document.getElementById("aiPanel");
+        var aiClose = document.getElementById("aiClose");
+        var aiMessages = document.getElementById("aiMessages");
+        var aiForm = document.getElementById("aiForm");
+        var aiInput = document.getElementById("aiInput");
+        if (!aiToggle || !aiPanel || !aiMessages || !aiForm || !aiInput) return;
 
-    function setAIOpen(open) {
-      aiPanel.classList.toggle("open", open);
-      aiPanel.setAttribute("aria-hidden", open ? "false" : "true");
-      if (open) aiInput.focus();
-    }
-    aiToggle.addEventListener("click", () => setAIOpen(!aiPanel.classList.contains("open")));
-    aiClose.addEventListener("click", () => setAIOpen(false));
+        function setAIOpen(open) {
+          aiPanel.classList.toggle("open", open);
+          aiPanel.setAttribute("aria-hidden", open ? "false" : "true");
+          if (open) aiInput.focus();
+        }
 
-    function appendAIMsg(text, sender) {
-      const div = document.createElement("div");
-      div.className = "ai-msg " + sender;
-      div.innerHTML = text;
-      aiMessages.appendChild(div);
-      aiMessages.scrollTop = aiMessages.scrollHeight;
-    }
+        function appendAIMsg(text, sender) {
+          var div = document.createElement("div");
+          div.className = "ai-msg " + sender;
+          div.innerHTML = text;
+          aiMessages.appendChild(div);
+          aiMessages.scrollTop = aiMessages.scrollHeight;
+        }
 
-    function getAIReply(q) {
-      const t = q.toLowerCase();
-      if (/price|rate|cost|charge|kitna|rupee|₹|fare|rent/.test(t)) {
-        return "Here are our current rates:<br>• <strong>Maruti Suzuki XL6:</strong> ₹3,500 / 24 hrs | ₹220 / hr<br>• <strong>Mahindra Thar ROXX:</strong> ₹7,000 / 24 hrs | ₹400 / hr<br>• <strong>350 KM included</strong> per 24 hrs.<br><br>Want to book? <a href='#contact' onclick='setAIOpen(false)'>Jump to the booking form ↗</a>";
-      }
-      if (/new year|2027|offer|discount|promo|jan/.test(t)) {
-        return "Our <strong>New Year 2027 Special Offer</strong> is valid <strong>1st Jan – 7th Jan</strong>:<br>• <strong>Thar ROXX:</strong> ₹7,000/24 hrs (₹400/hr)<br>• <strong>XL6:</strong> ₹3,500/24 hrs (₹220/hr)<br>• 350 KM included per 24 hrs.<br>Slots are limited—<a href='https://wa.me/918591572715?text=Hi%20Sachin%20Car%20Rentals%2C%20I%20want%20to%20book%20the%20New%20Year%202027%20offer.' target='_blank' rel='noopener'>WhatsApp us to lock your slot ↗</a>";
-      }
-      if (/thar|suv|automatic|diesel/.test(t) && !/xl6|compare|better/.test(t)) {
-        return "The <strong>Mahindra Thar ROXX</strong> is our 5-seater <strong>automatic diesel SUV</strong> with ventilated seats, fog lights, and tools &amp; kit—perfect for weekend escapes and relaxed city driving.<br>Rate: ₹7,000 / 24 hrs (₹400 / hr). <a href='#fleet' onclick='setAIOpen(false)'>View photos &amp; calendar ↗</a>";
-      }
-      if (/xl6|6 seater|six seater|family|manual|petrol/.test(t) && !/thar|compare|better/.test(t)) {
-        return "The <strong>Maruti Suzuki XL6</strong> is our 6-seater <strong>manual petrol family cruiser</strong> with captain seats, front &amp; rear dashcams, and fog lights.<br>Rate: ₹3,500 / 24 hrs (₹220 / hr). <a href='#fleet' onclick='setAIOpen(false)'>View photos &amp; calendar ↗</a>";
-      }
-      if (/compare|better|which car|suggest|recommend|vs/.test(t)) {
-        return "Quick pick:<br>• <strong>Family / 6 people / budget highway trip:</strong> Go with the <strong>Maruti Suzuki XL6</strong> (captain seats + dashcams, ₹3,500/24 hrs).<br>• <strong>Weekend getaway / automatic SUV vibe:</strong> Go with the <strong>Mahindra Thar ROXX</strong> (diesel auto + ventilated seats, ₹7,000/24 hrs).";
-      }
-      if (/doc|licence|license|aadhaar|pan|age|deposit|id/.test(t)) {
-        return "To rent a car, you need:<br>• <strong>Original Driving Licence</strong><br>• <strong>Aadhaar or PAN card</strong><br>• Minimum age <strong>21+</strong><br>• Minimal <strong>refundable security deposit</strong>.";
-      }
-      if (/pickup|drop|delivery|location|where|kalwa|thane|majiwada|ghodbunder/.test(t)) {
-        return "We are based in <strong>Kalwa, Thane (Maharashtra)</strong> and provide convenient <strong>pickup &amp; drop service</strong> across Thane West, Majiwada, Ghodbunder Road, Hiranandani Estate, Wagle Estate, and Thane Station.<br><a href='https://maps.app.goo.gl/RHa7wFjqEC1bEa2V6?g_st=ac' target='_blank' rel='noopener'>Open on Google Maps ↗</a>";
-      }
-      if (/fuel|petrol|diesel|toll|fastag/.test(t)) {
-        return "Fuel follows a <strong>same-to-same (level-to-level)</strong> policy—return the car at the same fuel level you received it. Both cars are <strong>FASTag ready</strong> and highway tolls are settled at actuals.";
-      }
-      if (/rule|smoke|drink|alcohol|extend|extension|late/.test(t)) {
-        return "House rules are simple:<br>• 🚭 No smoking or drinking inside the car<br>• ✨ Return in neat, original condition<br>• 🔒 No illegal use or re-renting<br>• ⏱️ Inform extensions in advance via call/WhatsApp.";
-      }
-      if (/avail|free|slot|calendar|today|tomorrow|weekend/.test(t)) {
-        return "You can check live booked/open dates anytime! Click <strong>Check Availability</strong> on either car card in the <a href='#fleet' onclick='setAIOpen(false)'>Fleet section ↗</a>, or message us on <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp ↗</a>.";
-      }
-      if (/contact|phone|call|number|whatsapp|insta/.test(t)) {
-        return "Reach us directly:<br>• <strong>Phone / WhatsApp:</strong> <a href='tel:+918591572715'>+91 85915 72715</a><br>• <strong>WhatsApp Chat:</strong> <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>Chat now ↗</a><br>• <strong>Instagram:</strong> <a href='https://www.instagram.com/sachin_car_rentals/' target='_blank' rel='noopener'>@sachin_car_rentals ↗</a>";
-      }
-      return "I can help with prices, the New Year 2027 offer, XL6 vs Thar ROXX, documents, pickup areas, fuel/FASTag, or rules! For exact slot confirmation, <a href='https://wa.me/918591572715?text=" + encodeURIComponent("Hi Sachin Car Rentals, " + q) + "' target='_blank' rel='noopener'>send this question to WhatsApp ↗</a>.";
-    }
+        function getAIReply(q) {
+          var t = String(q || "").toLowerCase();
+          if (/price|rate|cost|charge|kitna|rupee|₹|fare|rent/.test(t)) {
+            return "Here are our current rates:<br>• <strong>Maruti Suzuki XL6:</strong> ₹3,500 / 24 hrs | ₹220 / hr<br>• <strong>Mahindra Thar ROXX:</strong> ₹7,000 / 24 hrs | ₹400 / hr<br>• <strong>350 KM included</strong> per 24 hrs.<br><br>Want to book? <a href='#contact'>Jump to the booking form ↗</a>";
+          }
+          if (/new year|2027|offer|discount|promo|jan/.test(t)) {
+            return "Our <strong>New Year 2027 Special Offer</strong> is valid <strong>1st Jan – 7th Jan</strong>:<br>• <strong>Thar ROXX:</strong> ₹7,000/24 hrs (₹400/hr)<br>• <strong>XL6:</strong> ₹3,500/24 hrs (₹220/hr)<br>• 350 KM included per 24 hrs.<br>Slots are limited—<a href='https://wa.me/918591572715?text=Hi%20Sachin%20Car%20Rentals%2C%20I%20want%20to%20book%20the%20New%20Year%202027%20offer.' target='_blank' rel='noopener'>WhatsApp us to lock your slot ↗</a>";
+          }
+          if (/thar|suv|automatic|diesel/.test(t) && !/xl6|compare|better/.test(t)) {
+            return "The <strong>Mahindra Thar ROXX</strong> is our 5-seater <strong>automatic diesel SUV</strong> with ventilated seats, fog lights, and tools &amp; kit—perfect for weekend escapes and relaxed city driving.<br>Rate: ₹7,000 / 24 hrs (₹400 / hr). <a href='#fleet'>View photos &amp; calendar ↗</a>";
+          }
+          if (/xl6|6 seater|six seater|family|manual|petrol/.test(t) && !/thar|compare|better/.test(t)) {
+            return "The <strong>Maruti Suzuki XL6</strong> is our 6-seater <strong>manual petrol family cruiser</strong> with captain seats, front &amp; rear dashcams, and fog lights.<br>Rate: ₹3,500 / 24 hrs (₹220 / hr). <a href='#fleet'>View photos &amp; calendar ↗</a>";
+          }
+          if (/compare|better|which car|suggest|recommend|vs/.test(t)) {
+            return "Quick pick:<br>• <strong>Family / 6 people / budget highway trip:</strong> Go with the <strong>Maruti Suzuki XL6</strong> (captain seats + dashcams, ₹3,500/24 hrs).<br>• <strong>Weekend getaway / automatic SUV vibe:</strong> Go with the <strong>Mahindra Thar ROXX</strong> (diesel auto + ventilated seats, ₹7,000/24 hrs).";
+          }
+          if (/doc|licence|license|aadhaar|pan|age|deposit|id/.test(t)) {
+            return "To rent a car, you need:<br>• <strong>Original Driving Licence</strong><br>• <strong>Aadhaar or PAN card</strong><br>• Minimum age <strong>21+</strong><br>• Minimal <strong>refundable security deposit</strong>.";
+          }
+          if (/pickup|drop|delivery|location|where|kalwa|thane|majiwada|ghodbunder/.test(t)) {
+            return "We are based in <strong>Kalwa, Thane (Maharashtra)</strong> and provide convenient <strong>pickup &amp; drop service</strong> across Thane West, Majiwada, Ghodbunder Road, Hiranandani Estate, Wagle Estate, and Thane Station.<br><a href='https://maps.app.goo.gl/RHa7wFjqEC1bEa2V6?g_st=ac' target='_blank' rel='noopener'>Open on Google Maps ↗</a>";
+          }
+          if (/fuel|petrol|diesel|toll|fastag/.test(t)) {
+            return "Fuel follows a <strong>same-to-same (level-to-level)</strong> policy—return the car at the same fuel level you received it. Both cars are <strong>FASTag ready</strong> and highway tolls are settled at actuals.";
+          }
+          if (/rule|smoke|drink|alcohol|extend|extension|late/.test(t)) {
+            return "House rules are simple:<br>• 🚭 No smoking or drinking inside the car<br>• ✨ Return in neat, original condition<br>• 🔒 No illegal use or re-renting<br>• ⏱️ Inform extensions in advance via call/WhatsApp.";
+          }
+          if (/avail|free|slot|calendar|today|tomorrow|weekend/.test(t)) {
+            return "You can check live booked/open dates anytime! Click <strong>Check Availability</strong> on either car card in the <a href='#fleet'>Fleet section ↗</a>, or message us on <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>WhatsApp ↗</a>.";
+          }
+          if (/contact|phone|call|number|whatsapp|insta/.test(t)) {
+            return "Reach us directly:<br>• <strong>Phone / WhatsApp:</strong> <a href='tel:+918591572715'>+91 85915 72715</a><br>• <strong>WhatsApp Chat:</strong> <a href='https://wa.me/918591572715' target='_blank' rel='noopener'>Chat now ↗</a><br>• <strong>Instagram:</strong> <a href='https://www.instagram.com/sachin_car_rentals/' target='_blank' rel='noopener'>@sachin_car_rentals ↗</a>";
+          }
+          return "I can help with prices, the New Year 2027 offer, XL6 vs Thar ROXX, documents, pickup areas, fuel/FASTag, or rules! For exact slot confirmation, <a href='https://wa.me/918591572715?text=" + encodeURIComponent("Hi Sachin Car Rentals, " + q) + "' target='_blank' rel='noopener'>send this question to WhatsApp ↗</a>.";
+        }
 
-    function sendQuickAI(text) {
-      appendAIMsg(text, "user");
-      setTimeout(() => appendAIMsg(getAIReply(text), "bot"), 260);
-    }
+        window.sendQuickAI = function (text) {
+          setAIOpen(true);
+          appendAIMsg(text, "user");
+          setTimeout(function () { appendAIMsg(getAIReply(text), "bot"); }, 220);
+        };
 
-    aiForm.addEventListener("submit", e => {
-      e.preventDefault();
-      const q = aiInput.value.trim();
-      if (!q) return;
-      aiInput.value = "";
-      sendQuickAI(q);
-    });
+        aiToggle.addEventListener("click", function (e) {
+          e.preventDefault();
+          setAIOpen(!aiPanel.classList.contains("open"));
+        });
+        if (aiClose) {
+          aiClose.addEventListener("click", function () { setAIOpen(false); });
+        }
+        aiForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var q = aiInput.value.trim();
+          if (!q) return;
+          aiInput.value = "";
+          window.sendQuickAI(q);
+        });
+      }
 
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initAI);
+      } else {
+        initAI();
+      }
+    })();
   </script>
 
   <!-- Smart AI Rental Assistant -->
