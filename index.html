@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://sachincarrentals.in/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314201e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Inter,Arial,sans-serif' font-size='22' font-weight='800' letter-spacing='-1'%3ESCR%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="logo.png">
   <title>Sachin Car Rentals | Self-Drive Cars in Thane</title>
   <!-- LocalBusiness / AutoRental JSON-LD Schema -->
   <script type="application/ld+json">
@@ -24,6 +24,7 @@
     "description": "Clean, well-maintained self-drive cars in Thane. Maruti Suzuki XL6 & Mahindra Thar ROXX with hourly, daily, weekly, and monthly plans, minimal refundable deposit, FASTag ready, and 24/7 trip support.",
     "url": "https://sachincarrentals.in/",
     "image": "https://sachincarrentals.in/thar-roxx-rain.png",
+    "logo": "https://sachincarrentals.in/logo.png",
     "telephone": "+91-85915-72715",
     "hasMap": "https://maps.app.goo.gl/RHa7wFjqEC1bEa2V6?g_st=ac",
     "sameAs": [
@@ -137,10 +138,10 @@
     }
     .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -0.03em; font-size: 15px; }
     .brand-mark {
-      width: 36px; height: 36px; border-radius: 11px;
-      background: linear-gradient(135deg, #1d302c 0%, #0f1a18 100%);
-      color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 800;
-      letter-spacing: -0.02em; box-shadow: 0 6px 14px rgba(19, 32, 30, 0.18);
+      width: 42px; height: 42px; border-radius: 50%;
+      object-fit: cover; display: block; background: #fff;
+      border: 1px solid rgba(19, 32, 30, 0.12);
+      box-shadow: 0 4px 12px rgba(19, 32, 30, 0.12);
     }
     .brand small {
       display: block; color: var(--muted); font-size: 9px; font-weight: 700;
@@ -662,7 +663,7 @@
   <header id="siteHeader">
     <div class="wrap nav">
       <a class="brand" href="#home">
-        <span class="brand-mark">SCR</span>
+        <img class="brand-mark" src="logo.png" alt="Sachin Car Rentals logo">
         <span>SACHIN CAR RENTALS<small>SELF-DRIVE · THANE</small></span>
       </a>
       <nav class="navlinks">
