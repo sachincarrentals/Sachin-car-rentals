@@ -1,52 +1,175 @@
-<!-- Primary SEO Meta Tags -->
-<title>Sachin Car Rentals | Self-Drive Cars in Thane</title>
-<meta name="description" content="Rent clean, well-maintained self-drive cars in Thane with Sachin Car Rentals. Flexible hourly, daily, weekly, and monthly plans with easy pickup and drop across Kalwa & Thane.">
-<link rel="canonical" href="https://sachincarrentals.in/">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- Favicons (Replaces the blue globe in Google Search) -->
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <!-- Primary SEO Meta Tags -->
+  <title>Sachin Car Rentals | Self-Drive Cars in Thane</title>
+  <meta name="description" content="Rent clean, well-maintained self-drive cars in Thane with Sachin Car Rentals. Flexible hourly, daily, weekly, and monthly plans with easy pickup and drop across Kalwa & Thane.">
+  <link rel="canonical" href="https://sachincarrentals.in/">
 
-<!-- Open Graph / WhatsApp / Social Share Preview -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://sachincarrentals.in/">
-<meta property="og:title" content="Sachin Car Rentals | Self-Drive Cars in Thane">
-<meta property="og:description" content="Clean, well-maintained self-drive cars in Thane. Hourly, daily, weekly & monthly rentals with easy pickup and drop.">
-<meta property="og:image" content="https://sachincarrentals.in/og-image.jpg">
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-<!-- AutoRental / LocalBusiness JSON-LD Schema -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "AutoRental",
-  "name": "Sachin Car Rentals",
-  "url": "https://sachincarrentals.in/",
-  "logo": "https://sachincarrentals.in/favicon-192x192.png",
-  "image": "https://sachincarrentals.in/og-image.jpg",
-  "telephone": "+91XXXXXXXXXX",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "90 Feet Rd, Kharegaon, Kalwa",
-    "addressLocality": "Thane",
-    "addressRegion": "MH",
-    "postalCode": "400605",
-    "addressCountry": "IN"
-  },
-  "areaServed": {
-    "@type": "City",
-    "name": "Thane"
-  },
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": [
-      "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
-    ],
-    "opens": "00:00",
-    "closes": "23:59"
-  },
-  "sameAs": [
-    "https://www.instagram.com/sachin_car_rentals/"
-  ]
-}
-</script>
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sachincarrentals.in/">
+  <meta property="og:title" content="Sachin Car Rentals | Self-Drive Cars in Thane">
+  <meta property="og:description" content="Clean, well-maintained self-drive cars in Thane. Hourly, daily, weekly & monthly rentals with easy pickup and drop.">
+  <meta property="og:image" content="https://sachincarrentals.in/og-image.jpg">
+
+  <!-- AutoRental JSON-LD Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRental",
+    "name": "Sachin Car Rentals",
+    "url": "https://sachincarrentals.in/",
+    "logo": "https://sachincarrentals.in/favicon-192x192.png",
+    "image": "https://sachincarrentals.in/og-image.jpg",
+    "telephone": "+91XXXXXXXXXX",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "90 Feet Rd, Kharegaon, Kalwa",
+      "addressLocality": "Thane",
+      "addressRegion": "MH",
+      "postalCode": "400605",
+      "addressCountry": "IN"
+    },
+    "areaServed": {
+      "@type": "City",
+      "name": "Thane"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+      ],
+      "opens": "00:00",
+      "closes": "23:59"
+    },
+    "sameAs": [
+      "https://www.instagram.com/sachin_car_rentals/"
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #111827;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #f97316;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 76px;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 24px 18px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-size: 1.25rem; font-weight: 700; }
+    .nav-links a { color: var(--muted); text-decoration: none; margin-left: 16px; font-size: 0.95rem; }
+    .hero { padding: 44px 0 28px; }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.15; margin-bottom: 12px; }
+    .hero p { color: var(--muted); max-width: 62ch; margin-bottom: 22px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 12px 18px; border-radius: 10px;
+      text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { border: 1px solid var(--border); color: var(--text); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    }
+    .card h3 { margin-bottom: 6px; font-size: 1.1rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+    .section { margin-top: 40px; }
+    .section h2 { font-size: 1.35rem; margin-bottom: 12px; }
+    footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 10px;
+      padding: 10px 14px; background: rgba(15, 23, 42, 0.96); border-top: 1px solid var(--border);
+    }
+    .sticky-bar a { flex: 1; text-align: center; padding: 11px; border-radius: 10px; text-decoration: none; font-weight: 700; }
+    .call-btn { background: #1e293b; color: #fff; border: 1px solid var(--border); }
+    .wa-btn { background: #16a34a; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Sachin Car Rentals</div>
+      <nav class="nav-links">
+        <a href="#fleet">Fleet</a>
+        <a href="#policies">Policies</a>
+        <a href="https://www.instagram.com/sachin_car_rentals/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Self-Drive Cars in Thane, Ready When You Are</h1>
+        <p>Flexible hourly, daily, weekly, and monthly rentals with pickup and drop near 90 Feet Rd, Kharegaon, Kalwa (400605) and across Thane.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://wa.me/91XXXXXXXXXX?text=Hi%20Sachin%20Car%20Rentals%2C%20I%20want%20to%20book%20a%20car." target="_blank" rel="noopener">Book on WhatsApp</a>
+          <a class="btn btn-secondary" href="tel:+91XXXXXXXXXX">Call Now</a>
+        </div>
+      </section>
+
+      <section id="fleet" class="section">
+        <h2>Popular Rentals</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>6-Seater MPV (XL6 Class)</h3>
+            <p>Captain seats, spacious boot, front &amp; rear dashcam. Ideal for family trips and airport transfers.</p>
+            <a class="btn btn-secondary" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20availability%20and%20rates%20for%206-seater%20MPV%3F" target="_blank" rel="noopener">Check Rates</a>
+          </article>
+          <article class="card">
+            <h3>Lifestyle SUV (Thar ROXX Class)</h3>
+            <p>Automatic comfort, ventilated seats, and road-trip capability for weekend getaways.</p>
+            <a class="btn btn-secondary" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20availability%20and%20rates%20for%20SUV%3F" target="_blank" rel="noopener">Check Rates</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="policies" class="section">
+        <h2>Quick Rental Info</h2>
+        <div class="card">
+          <p><strong>Documents:</strong> Valid Driving Licence + Government ID proof.</p>
+          <p><strong>Service Area:</strong> Kalwa, Kharegaon, Thane West/East, and nearby pickup points.</p>
+          <p style="margin-bottom:0;"><strong>Support:</strong> Open 24/7 via call or WhatsApp.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Sachin Car Rentals • 90 Feet Rd, Kharegaon, Kalwa, Thane 400605</p>
+    </footer>
+  </div>
+
+  <div class="sticky-bar">
+    <a class="call-btn" href="tel:+91XXXXXXXXXX">Call Now</a>
+    <a class="wa-btn" href="https://wa.me/91XXXXXXXXXX?text=Hi%20Sachin%20Car%20Rentals%2C%20I%20need%20car%20rental%20details." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <!-- Paste your Chiku chat widget script here once verified -->
+</body>
+</html>
